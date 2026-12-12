@@ -25,6 +25,8 @@ public class ShizukuSettings {
     public static final String NIGHT_MODE = "night_mode";
     public static final String LANGUAGE = "language";
     public static final String KEEP_START_ON_BOOT = "start_on_boot";
+    /** Dynamic color (Monet): take the palette from the system wallpaper. */
+    public static final String USE_SYSTEM_COLOR = "use_system_color";
 
     private static SharedPreferences sPreferences;
 
@@ -91,6 +93,15 @@ public class ShizukuSettings {
             defValue = AppCompatDelegate.MODE_NIGHT_YES;
         }
         return getPreferences().getInt(NIGHT_MODE, defValue);
+    }
+
+    public static boolean isUsingSystemColor() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                && getPreferences().getBoolean(USE_SYSTEM_COLOR, false);
+    }
+
+    public static void setUsingSystemColor(boolean value) {
+        getPreferences().edit().putBoolean(USE_SYSTEM_COLOR, value).apply();
     }
 
     public static Locale getLocale() {

@@ -1,34 +1,50 @@
 package moe.shizuku.manager.authorization
 
-import android.app.Dialog
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.text.method.LinkMovementMethod
-import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppActivity
-import moe.shizuku.manager.databinding.ConfirmationDialogBinding
-import moe.shizuku.manager.ktx.toHtml
+import moe.shizuku.manager.ui.MiuixGlassDialog
+import moe.shizuku.manager.ui.ShizukuTheme
+import moe.shizuku.manager.ui.enableBlurBehind
+import moe.shizuku.manager.ui.htmlToPlainText
 import moe.shizuku.manager.utils.Logger.LOGGER
-import rikka.core.res.resolveColor
-import rikka.html.text.HtmlCompat
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
 import rikka.shizuku.server.ktx.workerHandler
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 
 class RequestPermissionActivity : AppActivity() {
 
-    private lateinit var dialog: Dialog
+    private var settled = false
 
-    private fun setResult(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean) {
+    /** Drives the [MiuixGlassDialog] exit animation before the activity finishes. */
+    private var dialogVisible by mutableStateOf(true)
+
+    private fun dispatchResult(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean) {
         val data = Bundle()
         data.putBoolean(REQUEST_PERMISSION_REPLY_ALLOWED, allowed)
         data.putBoolean(REQUEST_PERMISSION_REPLY_IS_ONETIME, onetime)
@@ -39,28 +55,17 @@ class RequestPermissionActivity : AppActivity() {
         }
     }
 
+    private fun settle(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean) {
+        if (settled) return
+        settled = true
+        dispatchResult(requestUid, requestPid, requestCode, allowed, onetime)
+        // The result is already delivered; the window closes once the exit animation is over.
+        dialogVisible = false
+        window?.decorView?.postDelayed({ finish() }, 900)
+    }
+
     private fun checkSelfPermission(): Boolean {
-        val permission = Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED
-        if (permission) return true
-
-        val icon = getDrawable(R.drawable.ic_system_icon)
-        icon?.setTint(theme.resolveColor(android.R.attr.colorAccent))
-
-        val dialog = MaterialAlertDialogBuilder(this)
-                .setIcon(icon)
-                .setTitle("Shizuku: ${getString(R.string.app_management_dialog_adb_is_limited_title)}")
-                .setMessage(getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()).toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
-                .setPositiveButton(android.R.string.ok, null)
-                .setOnDismissListener { finish() }
-                .create()
-        dialog.setOnShowListener {
-            (it as AlertDialog).findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()
-        }
-        try {
-            dialog.show()
-        } catch (ignored: Throwable) {
-        }
-        return false
+        return Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED
     }
 
     private fun waitForBinder(): Boolean {
@@ -87,6 +92,8 @@ class RequestPermissionActivity : AppActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        window?.enableBlurBehind()
+
         if (!waitForBinder()) {
             finish()
             return
@@ -100,8 +107,18 @@ class RequestPermissionActivity : AppActivity() {
             finish()
             return
         }
+
         if (!checkSelfPermission()) {
-            setResult(uid, pid, requestCode, allowed = false, onetime = true)
+            showPanel(
+                title = getString(R.string.app_management_dialog_adb_is_limited_title),
+                message = htmlToPlainText(
+                    getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()),
+                ),
+                primaryText = getString(android.R.string.ok),
+                onPrimary = { settle(uid, pid, requestCode, allowed = false, onetime = true) },
+                secondaryText = null,
+                onSecondary = {},
+            )
             return
         }
 
@@ -111,25 +128,101 @@ class RequestPermissionActivity : AppActivity() {
             ai.packageName
         }
 
-        val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
-            button1.setOnClickListener {
-                setResult(uid, pid, requestCode, allowed = true, onetime = false)
-                dialog.dismiss()
-            }
-            button3.setOnClickListener {
-                setResult(uid, pid, requestCode, allowed = false, onetime = true)
-                dialog.dismiss()
-            }
-            title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,
-                    label, getString(R.string.permission_group_description)))
-        }
+        showPanel(
+            title = htmlToPlainText(
+                getString(
+                    R.string.permission_warning_template,
+                    label,
+                    getString(R.string.permission_group_description),
+                ),
+            ),
+            message = null,
+            primaryText = getString(R.string.grant_dialog_button_allow_always),
+            onPrimary = { settle(uid, pid, requestCode, allowed = true, onetime = false) },
+            secondaryText = getString(R.string.grant_dialog_button_deny),
+            onSecondary = { settle(uid, pid, requestCode, allowed = false, onetime = true) },
+        )
 
-        dialog = MaterialAlertDialogBuilder(this)
-                .setView(binding.root)
-                .setCancelable(false)
-                .setOnDismissListener { finish() }
-                .create()
-        dialog.setCanceledOnTouchOutside(false)
-        dialog.show()
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    settle(uid, pid, requestCode, allowed = false, onetime = true)
+                }
+            },
+        )
+    }
+
+    private fun showPanel(
+        title: String,
+        message: String?,
+        primaryText: String,
+        onPrimary: () -> Unit,
+        secondaryText: String?,
+        onSecondary: () -> Unit,
+    ) {
+        setContentView(
+            ComposeView(this).apply {
+                setContent {
+                    ShizukuTheme {
+                        MiuixGlassDialog(
+                            onDismissRequest = onSecondary,
+                            show = dialogVisible,
+                            title = title,
+                            onDismissFinished = { if (!isFinishing) finish() },
+                        ) {
+                            PermissionDialogContent(
+                                message = message,
+                                primaryText = primaryText,
+                                onPrimary = onPrimary,
+                                secondaryText = secondaryText,
+                                onSecondary = onSecondary,
+                            )
+                        }
+                    }
+                }
+            },
+        )
+        window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+    }
+}
+
+@Composable
+private fun PermissionDialogContent(
+    message: String?,
+    primaryText: String,
+    onPrimary: () -> Unit,
+    secondaryText: String?,
+    onSecondary: () -> Unit,
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (message != null) {
+            Text(
+                text = message,
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceContainerVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        GlassDialogButton(
+            onClick = onPrimary,
+            modifier = Modifier.fillMaxWidth(),
+            role = GlassDialogButtonRole.Primary,
+        ) {
+            Text(text = primaryText, style = MiuixTheme.textStyles.button)
+        }
+        if (secondaryText != null) {
+            GlassDialogButton(
+                onClick = onSecondary,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = secondaryText, style = MiuixTheme.textStyles.button)
+            }
+        }
     }
 }

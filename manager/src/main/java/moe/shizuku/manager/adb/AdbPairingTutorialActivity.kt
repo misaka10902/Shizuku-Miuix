@@ -11,27 +11,50 @@ import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-import androidx.core.view.isGone
-import androidx.core.view.isVisible
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import moe.shizuku.manager.AppConstants
-import moe.shizuku.manager.app.AppBarActivity
-import moe.shizuku.manager.databinding.AdbPairingTutorialActivityBinding
+import moe.shizuku.manager.R
+import moe.shizuku.manager.app.AppActivity
+import moe.shizuku.manager.ui.CardActionButton
+import moe.shizuku.manager.ui.CardSpacing
+import moe.shizuku.manager.ui.MiuixPage
+import moe.shizuku.manager.ui.PageListPadding
+import moe.shizuku.manager.ui.SettingsCard
+import moe.shizuku.manager.ui.ShizukuTheme
+import moe.shizuku.manager.ui.TopBarGlassAction
+import moe.shizuku.manager.ui.htmlText
+import moe.shizuku.manager.ui.pageScroll
 import rikka.compatibility.DeviceCompatibility
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @RequiresApi(Build.VERSION_CODES.R)
-class AdbPairingTutorialActivity : AppBarActivity() {
+class AdbPairingTutorialActivity : AppActivity() {
 
-    private lateinit var binding: AdbPairingTutorialActivityBinding
-
-    private var notificationEnabled: Boolean = false
+    private var notificationEnabled by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val context = this
 
-        binding = AdbPairingTutorialActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
 
         notificationEnabled = isNotificationEnabled()
 
@@ -39,52 +62,21 @@ class AdbPairingTutorialActivity : AppBarActivity() {
             startPairingService()
         }
 
-        binding.apply {
-            syncNotificationEnabled()
-
-            if (DeviceCompatibility.isMiui()) {
-                miui.isVisible = true
-            }
-
-            developerOptions.setOnClickListener {
-                val intent = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                intent.putExtra(":settings:fragment_args_key", "toggle_adb_wireless")
-                try {
-                    context.startActivity(intent)
-                } catch (e: ActivityNotFoundException) {
+        setContentView(
+            ComposeView(this).apply {
+                setContent {
+                    ShizukuTheme {
+                        PairingTutorialScreen(
+                            notificationEnabled = notificationEnabled,
+                            isMiui = DeviceCompatibility.isMiui(),
+                            onBack = { finish() },
+                            onDeveloperOptions = { openDeveloperOptions() },
+                            onNotificationAction = { openNotificationSettings() },
+                        )
+                    }
                 }
-            }
-
-            notificationOptions.setOnClickListener {
-                val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                intent.putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-                try {
-                    context.startActivity(intent)
-                } catch (e: ActivityNotFoundException) {
-                }
-            }
-        }
-    }
-
-    private fun syncNotificationEnabled() {
-        binding.apply {
-            step1.isVisible = notificationEnabled
-            step2.isVisible = notificationEnabled
-            step3.isVisible = notificationEnabled
-            network.isVisible = notificationEnabled
-            notification.isVisible = notificationEnabled
-            notificationDisabled.isGone = notificationEnabled
-        }
-    }
-
-    private fun isNotificationEnabled(): Boolean {
-        val context = this
-
-        val nm = context.getSystemService(NotificationManager::class.java)
-        val channel = nm.getNotificationChannel(AdbPairingService.notificationChannel)
-        return nm.areNotificationsEnabled() &&
-                (channel == null || channel.importance != NotificationManager.IMPORTANCE_NONE)
+            },
+        )
     }
 
     override fun onResume() {
@@ -93,12 +85,36 @@ class AdbPairingTutorialActivity : AppBarActivity() {
         val newNotificationEnabled = isNotificationEnabled()
         if (newNotificationEnabled != notificationEnabled) {
             notificationEnabled = newNotificationEnabled
-            syncNotificationEnabled()
-
             if (newNotificationEnabled) {
                 startPairingService()
             }
         }
+    }
+
+    private fun openDeveloperOptions() {
+        val intent = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        intent.putExtra(":settings:fragment_args_key", "toggle_adb_wireless")
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+        }
+    }
+
+    private fun openNotificationSettings() {
+        val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        intent.putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+        }
+    }
+
+    private fun isNotificationEnabled(): Boolean {
+        val nm = getSystemService(NotificationManager::class.java)
+        val channel = nm.getNotificationChannel(AdbPairingService.notificationChannel)
+        return nm.areNotificationsEnabled() &&
+            (channel == null || channel.importance != NotificationManager.IMPORTANCE_NONE)
     }
 
     private fun startPairingService() {
@@ -108,8 +124,8 @@ class AdbPairingTutorialActivity : AppBarActivity() {
         } catch (e: Throwable) {
             Log.e(AppConstants.TAG, "startForegroundService", e)
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                && e is ForegroundServiceStartNotAllowedException
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                e is ForegroundServiceStartNotAllowedException
             ) {
                 val mode = getSystemService(AppOpsManager::class.java)
                     .noteOpNoThrow("android:start_foreground", android.os.Process.myUid(), packageName, null, null)
@@ -120,4 +136,132 @@ class AdbPairingTutorialActivity : AppBarActivity() {
             }
         }
     }
+}
+
+@Composable
+private fun PairingTutorialScreen(
+    notificationEnabled: Boolean,
+    isMiui: Boolean,
+    onBack: () -> Unit,
+    onDeveloperOptions: () -> Unit,
+    onNotificationAction: () -> Unit,
+) {
+    MiuixPage(
+        title = stringResource(R.string.adb_pairing),
+        navigationIcon = {
+            TopBarGlassAction(
+                symbol = MiuixIcons.Symbol.ChevronBackward,
+                description = null,
+                onClick = onBack,
+            )
+        },
+    ) { scene, topPadding, scrollBehavior, backdrop ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .pageScroll(scrollBehavior),
+            contentPadding = PageListPadding(topPadding),
+            verticalArrangement = Arrangement.spacedBy(CardSpacing),
+        ) {
+            if (notificationEnabled) {
+                item(key = "notification") {
+                    SettingsCard {
+                        Section(
+                            text = stringResource(R.string.adb_pairing_tutorial_content_notification),
+                        )
+                    }
+                }
+                item(key = "system") {
+                    SettingsCard {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Section(
+                                text = stringResource(R.string.adb_pairing_tutorial_content_network),
+                                extra = stringResource(
+                                    R.string.adb_pairing_tutorial_content_network_limation_not_foreground,
+                                ),
+                            )
+                            if (isMiui) {
+                                SectionDivider()
+                                Section(
+                                    text = stringResource(R.string.adb_pairing_tutorial_content_miui),
+                                    extra = stringResource(R.string.adb_pairing_tutorial_content_miui_2),
+                                )
+                            }
+                        }
+                    }
+                }
+                item(key = "steps") {
+                    SettingsCard {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Section(
+                                text = "① " + stringResource(R.string.adb_pairing_tutorial_content_steps),
+                                extra = stringResource(R.string.adb_pairing_tutorial_content_left_is_clickable),
+                                actionText = stringResource(R.string.development_settings),
+                                onAction = onDeveloperOptions,
+                            )
+                            SectionDivider()
+                            Section(
+                                text = "② " + stringResource(
+                                    R.string.adb_pairing_tutorial_content_enter_pairing_code,
+                                ),
+                            )
+                            SectionDivider()
+                            Section(
+                                text = "③ " + stringResource(R.string.adb_pairing_tutorial_content_finish),
+                            )
+                        }
+                    }
+                }
+            } else {
+                item(key = "blocked") {
+                    SettingsCard {
+                        Section(
+                            text = stringResource(
+                                R.string.adb_pairing_tutorial_content_notification_blocked,
+                            ),
+                            actionText = stringResource(R.string.notification_settings),
+                            onAction = onNotificationAction,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Section(
+    text: String,
+    extra: String? = null,
+    actionText: String? = null,
+    onAction: (() -> Unit)? = null,
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = htmlText(text),
+            style = MiuixTheme.textStyles.body2,
+            color = MiuixTheme.colorScheme.onSurfaceContainer,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (extra != null) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = htmlText(extra),
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        if (actionText != null && onAction != null) {
+            Spacer(Modifier.height(16.dp))
+            CardActionButton(text = actionText, onClick = onAction)
+        }
+    }
+}
+
+@Composable
+private fun SectionDivider() {
+    Spacer(Modifier.height(12.dp))
+    HorizontalDivider()
+    Spacer(Modifier.height(12.dp))
 }

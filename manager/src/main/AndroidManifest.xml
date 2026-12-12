@@ -67,6 +67,7 @@
 
         <activity
             android:name=".MainActivity"
+            android:configChanges="uiMode"
             android:banner="@mipmap/banner"
             android:exported="true">
             <intent-filter>
@@ -81,15 +82,19 @@
         </activity>
         <activity
             android:name=".management.ApplicationManagementActivity"
+            android:configChanges="uiMode"
             android:label="@string/home_app_management_title" />
         <activity
             android:name=".adb.AdbPairingTutorialActivity"
+            android:configChanges="uiMode"
             android:label="@string/adb_pairing" />
         <activity
             android:name=".shell.ShellTutorialActivity"
+            android:configChanges="uiMode"
             android:label="@string/home_terminal_title" />
         <activity
             android:name=".settings.SettingsActivity"
+            android:configChanges="uiMode"
             android:exported="false"
             android:label="@string/settings_title">
             <intent-filter>
@@ -98,9 +103,11 @@
         </activity>
         <activity
             android:name=".starter.StarterActivity"
+            android:configChanges="uiMode"
             android:label="@string/starter" />
         <activity
             android:name=".authorization.RequestPermissionActivity"
+            android:configChanges="uiMode"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="true"
@@ -114,6 +121,7 @@
         </activity>
         <activity
             android:name=".legacy.ShellRequestHandlerActivity"
+            android:configChanges="uiMode"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="true"
@@ -126,6 +134,7 @@
         </activity>
         <activity
             android:name=".legacy.LegacyIsNotSupportedActivity"
+            android:configChanges="uiMode"
             android:excludeFromRecents="true"
             android:exported="true"
             android:permission="moe.shizuku.manager.permission.API"

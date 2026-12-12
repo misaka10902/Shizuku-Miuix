@@ -1,12 +1,8 @@
-import java.nio.file.Paths
-import com.android.build.gradle.internal.tasks.CompileArtProfileTask
 
 plugins {
     id('com.android.application')
-    id('org.jetbrains.kotlin.android')
+    id('org.jetbrains.kotlin.plugin.compose')
     id('dev.rikka.tools.refine')
-    id('dev.rikka.tools.autoresconfig')
-    id('dev.rikka.tools.materialthemebuilder')
 }
 
 android {
@@ -24,6 +20,7 @@ android {
     buildFeatures {
         buildConfig true
         viewBinding true
+        compose true
         prefab true
     }
     signingConfigs {
@@ -47,10 +44,12 @@ android {
             version = "3.31.0+"
         }
     }
-    kotlinOptions {
-        jvmTarget = "21"
+    kotlin {
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+        }
     }
-    packagingOptions {
+    packaging {
         jniLibs {
             useLegacyPackaging true
         }
@@ -66,76 +65,46 @@ android {
     }
 }
 
-autoResConfig {
-    generatedClassFullName = "rikka.shizuku.manager.ShizukuLocales"
-    generateRes = false
-    generatedArrayFirstItem = "SYSTEM"
-    generateLocaleConfig = true
-}
-
-materialThemeBuilder {
-    themes {
-        shizuku {
-            primaryColor = "#3F51B5"
-            lightThemeFormat = "Theme.Material3.Light.%s"
-            lightThemeParent = "Theme.Material3.Light.Rikka"
-            darkThemeFormat = "Theme.Material3.Dark.%s"
-            darkThemeParent = "Theme.Material3.Dark.Rikka"
-        }
-    }
-    generatePalette = true
-    generateTextColors = true
-}
-
-def collapseReleaseResourceNames = task('collapseReleaseResourceNames').doLast {
-    def aapt2 = Paths.get(project.android.sdkDirectory.path, 'build-tools', project.android.buildToolsVersion, 'aapt2')
-    def zip = Paths.get(project.buildDir.path, 'intermediates',
-            'optimized_processed_res', 'release', 'optimizeReleaseResources', 'resources-release-optimize.ap_')
-    def optimized = new File("${zip}.opt")
-    def cmd = exec {
-        commandLine aapt2, 'optimize', '--collapse-resource-names',
-                '--resources-config-path', 'aapt2-resources.cfg',
-                '-o', optimized, zip
-        ignoreExitValue false
-    }
-    if (cmd.exitValue == 0) {
-        delete(zip)
-        optimized.renameTo("$zip")
-    }
-}
-
 afterEvaluate {
-    tasks.getByName('optimizeReleaseResources').finalizedBy(collapseReleaseResourceNames)
-    tasks.getByName('preReleaseBuild').dependsOn(':shell:assembleRelease')
-    tasks.getByName('preDebugBuild').dependsOn(':shell:assembleDebug')
+    tasks.getByName('preReleaseBuild').dependsOn(':shell:copyRishDexRelease')
+    tasks.getByName('preDebugBuild').dependsOn(':shell:copyRishDexDebug')
 }
 
-android.applicationVariants.configureEach { variant ->
-    variant.outputs.configureEach {
-        outputFileName = "shizuku-v${variant.versionName}-${variant.name}.apk"
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def buildType = variant.buildType
+        def variantName = variant.name
+        def suffix = variantName.capitalize()
 
-        variant.assembleProvider.get().doLast {
-            def outDir = new File(rootDir, "out")
-            def mappingDir = new File(outDir, "mapping").absolutePath
-            def apkDir = new File(outDir, "apk").absolutePath
+        def apkTask = tasks.register("collect${suffix}Apk", Copy) {
+            from(layout.buildDirectory.dir("outputs/apk/${buildType}")) {
+                include '*.apk'
+                rename { "shizuku-v${rootProject.ext.versionName}-${variantName}.apk" }
+            }
+            into new File(rootDir, "out/apk")
+        }
 
-            if (variant.getBuildType().isMinifyEnabled()) {
-                copy {
-                    from variant.mappingFileProvider.get()
-                    into mappingDir
-                    rename { String fileName -> "mapping-${variant.versionName}.txt" }
-                }
-                copy {
-                    from outputFile
-                    into apkDir
-                }
+        def mapTask = tasks.register("collect${suffix}Mapping", Copy) {
+            from(layout.buildDirectory.dir("outputs/mapping/${buildType}")) {
+                include 'mapping.txt'
+                rename { "mapping-${rootProject.ext.versionName}.txt" }
+            }
+            into new File(rootDir, "out/mapping")
+        }
+
+        tasks.matching { it.name == "assemble${suffix}" }.configureEach {
+            finalizedBy apkTask
+            if (buildType == 'release') {
+                finalizedBy mapTask
             }
         }
     }
 }
 
-tasks.withType(CompileArtProfileTask.class).configureEach {
-    enabled = false
+tasks.configureEach {
+    if (name.contains('ArtProfile')) {
+        enabled = false
+    }
 }
 configurations.configureEach {
     exclude group: 'androidx.appcompat', module: 'appcompat'
@@ -143,6 +112,19 @@ configurations.configureEach {
 }
 
 dependencies {
+    implementation platform('androidx.compose:compose-bom:2026.11.01')
+    implementation 'androidx.compose.runtime:runtime-livedata'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06'
+    implementation 'top.yukonga.miuix.kmp:miuix-core-android:0.9.5-rc06'
+    implementation 'top.yukonga.miuix.kmp:miuix-material-android:0.9.5-rc06'
+    implementation 'top.yukonga.miuix.kmp:miuix-glass-android:0.9.5-rc06'
+    implementation 'top.yukonga.miuix.kmp:miuix-blur-android:0.9.5-rc06'
+    implementation 'top.yukonga.miuix.kmp:miuix-squircle-android:0.9.5-rc06'
+    implementation 'top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06'
+    implementation 'top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06'
+
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
 

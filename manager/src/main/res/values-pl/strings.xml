@@ -6,7 +6,7 @@
     <string name="home_status_service_not_running">%1$s nie działa</string>
     <string name="home_status_service_is_running">%1$s działa</string>
     <string name="home_adb_button_view_command">Zobacz komendę</string>
-    <string name="home_adb_description">Dla urządzeń bez roota musisz użyć adb aby uruchomić Shizuku (wymaga podłączenia do komputera). Ten proces musi być powtarzany za każdym razem kiedy urządzenie jest uruchamiane ponownie. <b><a href="%1$s">Przeczytaj o tym artykuł</a></b>.</string>
+    <string name="home_adb_description">Dla urządzeń bez roota musisz użyć ADB aby uruchomić Shizuku (wymaga podłączenia do komputera). Ten proces musi być powtarzany za każdym razem kiedy urządzenie jest uruchamiane ponownie. <b><a href="%1$s">Przeczytaj o tym artykuł</a></b>.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="home_wireless_adb_title">Uruchom przez debugowanie bezprzewodowe</string>
     <string name="home_adb_dialog_view_command_button_send">Wyślij</string>
@@ -46,7 +46,7 @@
     <string name="notification_service_start_failed">Błąd przy starcie usługi Shizuku.</string>
     <string name="settings_startup">Rozruch</string>
     <string name="app_management_item_summary_requires_root">* wymaga by Shizuku działało z rootem</string>
-    <string name="app_management_dialog_adb_is_limited_title">Uprawnienia adb są ograniczone</string>
+    <string name="app_management_dialog_adb_is_limited_title">Uprawnienia ADB są ograniczone</string>
     <string name="home_learn_more_title">Dowiedz się więcej o Shizuku</string>
     <string name="dialog_adb_discovery_message">Proszę włączyć \"Debugowanie bezprzewodowe\" w \"Ustawieniach developerskich\". Debugowanie bezprzewodowe jest automatycznie wyłączane gdy przełączasz się między sieciami.
 \n
@@ -123,7 +123,7 @@
     <string name="notification_adb_pairing_succeed_text">Możesz teraz wystartować usługę Shizuku.</string>
     <string name="notification_settings">Ustawienia powiadomień</string>
     <string name="adb_pairing_tutorial_content_notification_blocked">Proces parowania wymaga twojej interakcji z powiadomieniem od Shizuku. Zezwol Shizuku na wyświetlanie powiadomień.</string>
-    <string name="home_adb_is_limited_description">Producent Twojego urządzenia ograniczył uprawnienia adb, a aplikacje korzystające z Shizuku nie będą działać poprawnie.
+    <string name="home_adb_is_limited_description">Producent Twojego urządzenia ograniczył uprawnienia ADB, a aplikacje korzystające z Shizuku nie będą działać poprawnie.
 \n
 \nZwykle to ograniczenie można znieść, dostosowując niektóre opcje w „Opcjach programisty”. Przeczytaj pomoc, aby dowiedzieć się, jak to zrobić.
 \n

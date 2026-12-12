@@ -59,3 +59,6 @@
 -repackageclasses rikka.shizuku
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# androidx.window 的可选 OEM 扩展只在运行时通过反射加载，编译期不存在
+-dontwarn androidx.window.**

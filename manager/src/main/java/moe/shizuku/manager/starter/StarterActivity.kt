@@ -3,13 +3,38 @@ package moe.shizuku.manager.starter
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import androidx.lifecycle.Observer
 import com.topjohnwu.superuser.CallbackList
 import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.AppConstants.EXTRA
 import moe.shizuku.manager.R
@@ -18,79 +43,57 @@ import moe.shizuku.manager.adb.AdbClient
 import moe.shizuku.manager.adb.AdbKey
 import moe.shizuku.manager.adb.AdbKeyException
 import moe.shizuku.manager.adb.PreferenceAdbKeyStore
-import moe.shizuku.manager.app.AppBarActivity
-import moe.shizuku.manager.databinding.StarterActivityBinding
+import moe.shizuku.manager.app.AppActivity
+import moe.shizuku.manager.ui.AnimatedGlassDialog
+import moe.shizuku.manager.ui.MiuixPage
+import moe.shizuku.manager.ui.SettingsCard
+import moe.shizuku.manager.ui.PageListPadding
+import moe.shizuku.manager.ui.TopBarGlassAction
+import moe.shizuku.manager.ui.ShizukuTheme
 import rikka.lifecycle.Resource
 import rikka.lifecycle.Status
 import rikka.lifecycle.viewModels
 import rikka.shizuku.Shizuku
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassIconButton
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.symbol.Symbol
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import java.net.ConnectException
 import javax.net.ssl.SSLProtocolException
 
 private class NotRootedException : Exception()
 
-class StarterActivity : AppBarActivity() {
+class StarterActivity : AppActivity() {
 
     private val viewModel by viewModels {
         ViewModel(
             this,
             intent.getBooleanExtra(EXTRA_IS_ROOT, true),
             intent.getStringExtra(EXTRA_HOST),
-            intent.getIntExtra(EXTRA_PORT, 0)
+            intent.getIntExtra(EXTRA_PORT, 0),
         )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setHomeAsUpIndicator(R.drawable.ic_close_24)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
 
-        val binding = StarterActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        viewModel.output.observe(this) {
-            val output = it.data!!.trim()
-            if (output.endsWith("info: shizuku_starter exit with 0")) {
-                viewModel.appendOutput("")
-                viewModel.appendOutput("Waiting for service...")
-
-                Shizuku.addBinderReceivedListener(object : Shizuku.OnBinderReceivedListener {
-                    override fun onBinderReceived() {
-                        Shizuku.removeBinderReceivedListener(this)
-                        viewModel.appendOutput("Service started, this window will be automatically closed in 3 seconds")
-
-                        window?.decorView?.postDelayed({
-                            if (!isFinishing) finish()
-                        }, 3000)
-                    }
-                })
-            } else if (it.status == Status.ERROR) {
-                var message = 0
-                when (it.error) {
-                    is AdbKeyException -> {
-                        message = R.string.adb_error_key_store
-                    }
-                    is NotRootedException -> {
-                        message = R.string.start_with_root_failed
-                    }
-                    is ConnectException -> {
-                        message = R.string.cannot_connect_port
-                    }
-                    is SSLProtocolException -> {
-                        message = R.string.adb_pair_required
+        setContentView(
+            ComposeView(this).apply {
+                setContent {
+                    ShizukuTheme {
+                        StarterScreen(
+                            viewModel = viewModel,
+                            onClose = { finish() },
+                        )
                     }
                 }
-
-                if (message != 0) {
-                    MaterialAlertDialogBuilder(this)
-                        .setMessage(message)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show()
-                }
-            }
-            binding.text1.text = output
-        }
+            },
+        )
     }
 
     companion object {
@@ -98,6 +101,114 @@ class StarterActivity : AppBarActivity() {
         const val EXTRA_IS_ROOT = "$EXTRA.IS_ROOT"
         const val EXTRA_HOST = "$EXTRA.HOST"
         const val EXTRA_PORT = "$EXTRA.PORT"
+    }
+}
+
+@Composable
+private fun StarterScreen(viewModel: ViewModel, onClose: () -> Unit) {
+    val context = LocalContext.current
+    var output by remember { mutableStateOf("") }
+    var errorMessage by remember { mutableStateOf(0) }
+    var errorSummary by remember { mutableStateOf<String?>(null) }
+    var isError by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<Throwable?>(null) }
+    val scrollState = rememberScrollState()
+
+    // Do not use observeAsState() here: the ViewModel keeps appending to the very same
+    // StringBuilder, so Resource.equals() always reports "unchanged" and Compose would
+    // never recompose. Observing manually and converting to a fresh String fixes that.
+    DisposableEffect(viewModel) {
+        val observer = Observer<Resource<StringBuilder>> { resource ->
+            error = resource.error
+            isError = resource.status == Status.ERROR
+            output = resource.data?.toString()?.trim().orEmpty()
+        }
+        viewModel.output.observeForever(observer)
+        onDispose { viewModel.output.removeObserver(observer) }
+    }
+
+    LaunchedEffect(output, isError, error) {
+        if (output.endsWith("info: shizuku_starter exit with 0")) {
+            viewModel.appendOutput("")
+            viewModel.appendOutput("Waiting for service...")
+
+            Shizuku.addBinderReceivedListener(object : Shizuku.OnBinderReceivedListener {
+                override fun onBinderReceived() {
+                    Shizuku.removeBinderReceivedListener(this)
+                    viewModel.appendOutput("Service started, this window will be automatically closed in 3 seconds")
+                }
+            })
+        } else if (isError) {
+            val message = when (error) {
+                is AdbKeyException -> R.string.adb_error_key_store
+                is NotRootedException -> R.string.start_with_root_failed
+                is ConnectException -> R.string.cannot_connect_port
+                is SSLProtocolException -> R.string.adb_pair_required
+                else -> 0
+            }
+            if (message != 0) {
+                errorSummary = context.getString(message)
+                errorMessage = message
+            }
+        }
+        // Let the new output be laid out first, then stick to the bottom.
+        withFrameNanos { }
+        scrollState.scrollTo(scrollState.maxValue)
+    }
+
+    LaunchedEffect(output) {
+        if (output.endsWith("Service started, this window will be automatically closed in 3 seconds")) {
+            delay(3000)
+            onClose()
+        }
+    }
+
+    MiuixPage(
+        title = stringResource(R.string.starter),
+        navigationIcon = {
+            TopBarGlassAction(
+                symbol = MiuixIcons.Symbol.Close1,
+                description = null,
+                onClick = onClose,
+            )
+        },
+    ) { scene, topPadding, scrollBehavior, backdrop ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(PageListPadding(topPadding))
+                .verticalScroll(scrollState),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            SettingsCard {
+                Text(
+                    text = output,
+                    style = MiuixTheme.textStyles.body2.copy(
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 12.sp,
+                    ),
+                    color = MiuixTheme.colorScheme.onSurfaceContainer,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+
+        AnimatedGlassDialog(
+            show = errorMessage != 0,
+            onDismissRequest = { errorMessage = 0 },
+            backdrop = backdrop,
+            summary = errorSummary,
+        ) {
+            GlassDialogButton(
+                onClick = { errorMessage = 0 },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = stringResource(android.R.string.ok),
+                    style = MiuixTheme.textStyles.button,
+                )
+            }
+        }
     }
 }
 
@@ -126,10 +237,11 @@ private class ViewModel(context: Context, root: Boolean, host: String?, port: In
     }
 
     private fun postResult(throwable: Throwable? = null) {
-        if (throwable == null)
+        if (throwable == null) {
             _output.postValue(Resource.success(sb))
-        else
+        } else {
             _output.postValue(Resource.error(throwable, sb))
+        }
     }
 
     private fun startRoot() {

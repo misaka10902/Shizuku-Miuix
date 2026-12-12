@@ -29,29 +29,33 @@ android {
     }
 }
 
-android.applicationVariants.all { variant ->
-    variant.outputs.all {
-        def outDir = new File(rootDir, "out")
-        def mappingPath = new File(outDir, "mapping").absolutePath
-        def dexPath = "${rootProject.rootDir.path}/manager/src/main/assets"
-        variant.assembleProvider.get().doLast {
-            if (variant.getBuildType().isMinifyEnabled()) {
-                copy {
-                    from variant.mappingFileProvider.get()
-                    into mappingPath
-                    rename { String fileName ->
-                        mappingPath + File.separator + "cmd-v${variant.versionName}.txt"
-                    }
-                }
-            }
-            copy {
-                def file = zipTree(file(outputFile)).matching { include 'classes*.dex' }.singleFile
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def buildType = variant.buildType
+        def suffix = variant.name.capitalize()
+        def apkDir = layout.buildDirectory.dir("outputs/apk/${buildType}")
 
-                from file
-                into dexPath
-                rename { String fileName ->
-                    fileName.replace(file.getName(), "rish_shizuku.dex")
+        def copyTask = tasks.register("copyRishDex${suffix}", Copy) {
+            dependsOn tasks.matching { it.name == "assemble${suffix}" }
+            from(provider {
+                def dir = apkDir.get().asFile
+                def apk = dir.listFiles()?.find { it.name.endsWith('.apk') }
+                apk == null ? files() : zipTree(apk)
+            }) {
+                include 'classes*.dex'
+                rename { 'rish_shizuku.dex' }
+            }
+            into rootProject.file('manager/src/main/assets')
+        }
+
+        if (buildType == 'release') {
+            def mapTask = tasks.register("collect${suffix}Mapping", Copy) {
+                dependsOn tasks.matching { it.name == "assemble${suffix}" }
+                from(layout.buildDirectory.dir("outputs/mapping/${buildType}")) {
+                    include 'mapping.txt'
+                    rename { "cmd-v${rootProject.ext.versionName}.txt" }
                 }
+                into new File(rootDir, "out/mapping")
             }
         }
     }

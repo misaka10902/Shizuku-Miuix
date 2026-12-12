@@ -1,5 +1,6 @@
 package moe.shizuku.manager.utils;
 
+import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -8,11 +9,9 @@ import android.net.Uri;
 
 import androidx.browser.customtabs.CustomTabsIntent;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
 import moe.shizuku.manager.R;
+import moe.shizuku.manager.ui.MessageDialogFragment;
 import rikka.core.util.ClipboardUtils;
-import rikka.html.text.HtmlCompat;
 
 /**
  * Created by fytho on 2017/12/15.
@@ -76,11 +75,10 @@ public class CustomTabsHelper {
                 try {
                     ClipboardUtils.put(context, url);
 
-                    new MaterialAlertDialogBuilder(context)
-                            .setTitle(R.string.dialog_cannot_open_browser_title)
-                            .setMessage(HtmlCompat.fromHtml(context.getString(R.string.toast_copied_to_clipboard_with_text, url)))
-                            .setPositiveButton(android.R.string.ok, null)
-                            .show();
+                    MessageDialogFragment.show(
+                            context instanceof Activity ? (Activity) context : null,
+                            context.getString(R.string.dialog_cannot_open_browser_title),
+                            context.getString(R.string.toast_copied_to_clipboard_with_text, url));
                 } catch (Throwable ignored) {
                 }
             }

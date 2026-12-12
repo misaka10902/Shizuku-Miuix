@@ -5,12 +5,9 @@ import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
 import android.graphics.drawable.AdaptiveIconDrawable
-import android.os.Build
-import android.widget.ImageView
 import androidx.collection.LruCache
 import kotlinx.coroutines.*
 import me.zhanghai.android.appiconloader.AppIconLoader
-import moe.shizuku.manager.R
 import rikka.core.util.BuildUtils
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
@@ -83,40 +80,5 @@ object AppIconCache : CoroutineScope {
         val bitmap = loader.loadIcon(info, false)
         put(info.packageName, userId, size, bitmap)
         return bitmap
-    }
-
-    @JvmStatic
-    fun loadIconBitmapAsync(context: Context,
-                            info: ApplicationInfo, userId: Int,
-                            view: ImageView): Job {
-        return launch {
-            val size = view.measuredWidth.let { if (it > 0) it else context.resources.getDimensionPixelSize(R.dimen.default_app_icon_size) }
-            val cachedBitmap = get(info.packageName, userId, size)
-            if (cachedBitmap != null) {
-                view.setImageBitmap(cachedBitmap)
-                return@launch
-            }
-
-            val bitmap = try {
-                withContext(dispatcher) {
-                    getOrLoadBitmap(context, info, userId, size)
-                }
-            } catch (e: CancellationException) {
-                // do nothing if canceled
-                return@launch
-            } catch (e: Throwable) {
-                null
-            }
-
-            if (bitmap != null) {
-                view.setImageBitmap(bitmap)
-            } else {
-                if (Build.VERSION.SDK_INT >= 26) {
-                    view.setImageResource(R.drawable.ic_default_app_icon)
-                } else {
-                    view.setImageDrawable(null)
-                }
-            }
-        }
     }
 }

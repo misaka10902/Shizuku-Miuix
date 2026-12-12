@@ -1,26 +1,29 @@
 package moe.shizuku.manager.settings
 
-import android.content.res.Resources
+import android.graphics.Color
 import android.os.Bundle
-import moe.shizuku.manager.R
-import moe.shizuku.manager.app.AppBarFragmentActivity
+import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.WindowCompat
+import moe.shizuku.manager.app.AppActivity
+import moe.shizuku.manager.ui.ShizukuTheme
 
-class SettingsActivity : AppBarFragmentActivity() {
-
-    override fun onApplyUserThemeResource(theme: Resources.Theme, isDecorView: Boolean) {
-        super.onApplyUserThemeResource(theme, isDecorView)
-        theme.applyStyle(R.style.ThemeOverlay_Rikka_Material3_Preference, true)
-    }
+class SettingsActivity : AppActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
 
-        if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_container, SettingsFragment())
-                    .commit()
-        }
+        setContentView(
+            ComposeView(this).apply {
+                setContent {
+                    ShizukuTheme {
+                        SettingsScreen(activity = this@SettingsActivity, onBack = { finish() })
+                    }
+                }
+            },
+        )
     }
 }

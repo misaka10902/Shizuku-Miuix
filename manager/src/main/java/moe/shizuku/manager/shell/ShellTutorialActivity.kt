@@ -3,25 +3,47 @@ package moe.shizuku.manager.shell
 import android.net.Uri
 import android.os.Bundle
 import android.provider.DocumentsContract
-import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
-import moe.shizuku.manager.app.AppBarActivity
-import moe.shizuku.manager.databinding.TerminalTutorialActivityBinding
-import moe.shizuku.manager.ktx.toHtml
+import moe.shizuku.manager.app.AppActivity
+import moe.shizuku.manager.ui.CardActionButton
+import moe.shizuku.manager.ui.CardSpacing
+import moe.shizuku.manager.ui.MiuixPage
+import moe.shizuku.manager.ui.PageListPadding
+import moe.shizuku.manager.ui.SettingsCard
+import moe.shizuku.manager.ui.ShizukuTheme
+import moe.shizuku.manager.ui.TopBarGlassAction
+import moe.shizuku.manager.ui.htmlText
+import moe.shizuku.manager.ui.pageScroll
 import moe.shizuku.manager.utils.CustomTabsHelper
-import rikka.html.text.HtmlCompat
-import rikka.insets.*
-import kotlin.math.roundToInt
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
-class ShellTutorialActivity : AppBarActivity() {
+private const val SH_NAME = "rish"
+private const val DEX_NAME = "rish_shizuku.dex"
 
-    companion object {
-
-        private val SH_NAME = "rish"
-        private val DEX_NAME = "rish_shizuku.dex"
-    }
+class ShellTutorialActivity : AppActivity() {
 
     private val openDocumentsTree =
         registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree: Uri? ->
@@ -37,7 +59,7 @@ class ShellTutorialActivity : AppBarActivity() {
                 arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME),
                 null,
                 null,
-                null
+                null,
             )?.use {
                 while (it.moveToNext()) {
                     val id = it.getString(0)
@@ -61,49 +83,146 @@ class ShellTutorialActivity : AppBarActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val binding = TerminalTutorialActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
 
-        binding.content.apply {
-            setInitialPadding(
-                initialPaddingLeft,
-                initialPaddingTop + (resources.displayMetrics.density * 8).roundToInt(),
-                initialPaddingRight,
-                initialPaddingBottom
+        setContentView(
+            ComposeView(this).apply {
+                setContent {
+                    ShizukuTheme {
+                        ShellTutorialScreen(
+                            onBack = { finish() },
+                            onExport = { openDocumentsTree.launch(null) },
+                        )
+                    }
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun ShellTutorialScreen(onBack: () -> Unit, onExport: () -> Unit) {
+    val context = LocalContext.current
+    val shName = mono(SH_NAME)
+    val dexName = mono(DEX_NAME)
+
+    MiuixPage(
+        title = stringResource(R.string.home_terminal_page_title),
+        navigationIcon = {
+            TopBarGlassAction(
+                symbol = MiuixIcons.Symbol.ChevronBackward,
+                description = null,
+                onClick = onBack,
             )
-        }
-
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
-        binding.apply {
-            val shName = "<font face=\"monospace\">$SH_NAME</font>"
-            val dexName = "<font face=\"monospace\">$DEX_NAME</font>"
-
-            summary.text =
-                getString(R.string.rish_description, shName).toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
-
-            text1.text = getString(R.string.terminal_tutorial_1, shName, dexName).toHtml()
-
-            text2.text = getString(R.string.terminal_tutorial_2, shName).toHtml()
-            summary2.text = getString(
-                R.string.terminal_tutorial_2_description,
-                "Termux",
-                "<font face=\"monospace\">PKG</font>",
-                "<font face=\"monospace\">com.termux</font>",
-                "<font face=\"monospace\">com.termux</font>",
-            ).toHtml()
-
-            text3.text = getString(
-                R.string.terminal_tutorial_3,
-                "<font face=\"monospace\">sh $SH_NAME</font>",
-            ).toHtml()
-            summary3.text = getString(
-                R.string.terminal_tutorial_3_description,
-                shName, "<font face=\"monospace\">PATH</font>"
-            ).toHtml()
-
-            button1.setOnClickListener { openDocumentsTree.launch(null) }
-            button2.setOnClickListener { v: View -> CustomTabsHelper.launchUrlOrCopy(v.context, Helps.RISH.get()) }
+        },
+    ) { scene, topPadding, scrollBehavior, backdrop ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .pageScroll(scrollBehavior),
+            contentPadding = PageListPadding(topPadding),
+            verticalArrangement = Arrangement.spacedBy(CardSpacing),
+        ) {
+            item(key = "intro") {
+                SettingsCard {
+                    Section(
+                        text = htmlText(context.getString(R.string.rish_description, shName)),
+                        onClick = {
+                            CustomTabsHelper.launchUrlOrCopy(context, Helps.RISH.get())
+                        },
+                    )
+                }
+            }
+            item(key = "tutorial") {
+                SettingsCard {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        Section(
+                            text = htmlText(
+                                "① " + context.getString(R.string.terminal_tutorial_1, shName, dexName),
+                            ),
+                            extra = htmlText(context.getString(R.string.terminal_tutorial_1_description)),
+                            actions = {
+                                CardActionButton(
+                                    text = stringResource(R.string.terminal_export_files),
+                                    onClick = onExport,
+                                    colors = ButtonDefaults.buttonColorsPrimary(),
+                                )
+                            },
+                        )
+                        SectionDivider()
+                        Section(
+                            text = htmlText(
+                                "② " + context.getString(R.string.terminal_tutorial_2, shName),
+                            ),
+                            extra = htmlText(
+                                context.getString(
+                                    R.string.terminal_tutorial_2_description,
+                                    "Termux",
+                                    mono("PKG"),
+                                    mono("com.termux"),
+                                    mono("com.termux"),
+                                ),
+                            ),
+                        )
+                        SectionDivider()
+                        Section(
+                            text = htmlText(
+                                "③ " + context.getString(R.string.terminal_tutorial_3, mono("sh $SH_NAME")),
+                            ),
+                            extra = htmlText(
+                                context.getString(
+                                    R.string.terminal_tutorial_3_description,
+                                    SH_NAME,
+                                    mono("PATH"),
+                                ),
+                            ),
+                        )
+                    }
+                }
+            }
         }
     }
 }
+
+@Composable
+private fun Section(
+    text: AnnotatedString,
+    extra: AnnotatedString? = null,
+    onClick: (() -> Unit)? = null,
+    actions: (@Composable () -> Unit)? = null,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+    ) {
+        Text(
+            text = text,
+            style = MiuixTheme.textStyles.body2,
+            color = MiuixTheme.colorScheme.onSurfaceContainer,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (extra != null) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = extra,
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        if (actions != null) {
+            Spacer(Modifier.height(16.dp))
+            actions()
+        }
+    }
+}
+
+@Composable
+private fun SectionDivider() {
+    Spacer(Modifier.height(12.dp))
+    HorizontalDivider()
+    Spacer(Modifier.height(12.dp))
+}
+
+private fun mono(text: String): String = "<font face=\"monospace\">$text</font>"

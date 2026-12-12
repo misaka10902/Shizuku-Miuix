@@ -4,12 +4,26 @@ import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppActivity
-import moe.shizuku.manager.ktx.toHtml
-import rikka.html.text.HtmlCompat
+import moe.shizuku.manager.ui.ShizukuTheme
+import moe.shizuku.manager.ui.htmlText
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import moe.shizuku.manager.ui.DialogPanel
 
 class LegacyIsNotSupportedActivity : AppActivity() {
 
@@ -24,6 +38,11 @@ class LegacyIsNotSupportedActivity : AppActivity() {
          * Activity result: error, such as manager app itself not authorized.
          */
         private const val RESULT_ERROR = 1
+    }
+
+    private fun finishWithError() {
+        setResult(RESULT_ERROR)
+        finish()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,32 +69,83 @@ class LegacyIsNotSupportedActivity : AppActivity() {
         }
 
         val v3Support = ai.metaData?.getBoolean("moe.shizuku.client.V3_SUPPORT") == true
-        if (v3Support) {
-            MaterialAlertDialogBuilder(this)
-                    .setTitle(getString(R.string.dialog_requesting_legacy_title, label))
-                    .setMessage(getString(R.string.dialog_requesting_legacy_message, label).toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
-                    .setPositiveButton(android.R.string.ok, null)
-                    .setNeutralButton(R.string.dialog_requesting_legacy_button_open_shizuku) { _, _ ->
-                        startActivity(Intent(this, MainActivity::class.java)
-                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+
+        setContentView(
+            ComposeView(this).apply {
+                setContent {
+                    ShizukuTheme {
+                        DialogPanel(onDismiss = null) {
+                            if (v3Support) {
+                                LegacyDialog(
+                                    title = getString(R.string.dialog_requesting_legacy_title, label),
+                                    message = getString(R.string.dialog_requesting_legacy_message, label),
+                                    neutralText = getString(R.string.dialog_requesting_legacy_button_open_shizuku),
+                                    onNeutral = {
+                                        startActivity(
+                                            Intent(this@LegacyIsNotSupportedActivity, MainActivity::class.java)
+                                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                        )
+                                    },
+                                    onDismiss = { finishWithError() },
+                                )
+                            } else {
+                                LegacyDialog(
+                                    title = getString(R.string.dialog_legacy_not_support_title, label),
+                                    message = getString(R.string.dialog_legacy_not_support_message, label),
+                                    neutralText = null,
+                                    onNeutral = {},
+                                    onDismiss = { finishWithError() },
+                                )
+                            }
+                        }
                     }
-                    .setOnDismissListener {
-                        setResult(RESULT_ERROR)
-                        finish()
-                    }
-                    .setCancelable(false)
-                    .show()
-        } else {
-            MaterialAlertDialogBuilder(this)
-                    .setTitle(getString(R.string.dialog_legacy_not_support_title, label))
-                    .setMessage(getString(R.string.dialog_legacy_not_support_message, label).toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
-                    .setPositiveButton(android.R.string.ok, null)
-                    .setOnDismissListener {
-                        setResult(RESULT_ERROR)
-                        finish()
-                    }
-                    .setCancelable(false)
-                    .show()
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun LegacyDialog(
+    title: String,
+    message: String,
+    neutralText: String?,
+    onNeutral: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Text(
+        text = title,
+        style = MiuixTheme.textStyles.title3,
+        color = MiuixTheme.colorScheme.onSurfaceContainer,
+    )
+    Spacer(Modifier.height(12.dp))
+    Text(
+        text = htmlText(message),
+        style = MiuixTheme.textStyles.body2,
+        color = MiuixTheme.colorScheme.onSurfaceContainerVariant,
+    )
+    Spacer(Modifier.height(24.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        if (neutralText != null) {
+            Button(
+                onClick = onNeutral,
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(text = neutralText, style = MiuixTheme.textStyles.button)
+            }
+        }
+        Button(
+            onClick = onDismiss,
+            modifier = Modifier.weight(1f),
+            colors = ButtonDefaults.buttonColorsPrimary(),
+        ) {
+            Text(
+                text = stringResource(android.R.string.ok),
+                style = MiuixTheme.textStyles.button,
+            )
         }
     }
 }

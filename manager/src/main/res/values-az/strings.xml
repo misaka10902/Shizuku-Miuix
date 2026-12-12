@@ -62,8 +62,8 @@
     <string name="home_terminal_description">İstədiyiniz terminal proqramlarında Shizuku vasitəsilə əmrləri işə salın</string>
     <string name="home_terminal_title">Shizikunu terminal proqramlarında istifadə edin</string>
     <string name="app_management_item_summary_requires_root">* Shizuku rootla işləməsini tələb edir</string>
-    <string name="app_management_dialog_adb_is_limited_message">Çox güman ki, cihazınızın istehsalçısı adb icazəsini məhdudlaşdırır.&lt;p&gt;Sisteminiz üçün &lt;b&gt;&lt;a href=\"%1$s\"&gt;bu sənəddə&lt;/a&gt;&lt;/b&gt; həll yolu ola bilər.</string>
-    <string name="app_management_dialog_adb_is_limited_title">adb icazəsi məhduddur</string>
+    <string name="app_management_dialog_adb_is_limited_message">Çox güman ki, cihazınızın istehsalçısı ADB icazəsini məhdudlaşdırır.&lt;p&gt;Sisteminiz üçün &lt;b&gt;&lt;a href=\"%1$s\"&gt;bu sənəddə&lt;/a&gt;&lt;/b&gt; həll yolu ola bilər.</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB icazəsi məhduddur</string>
     <string name="home_learn_more_description">Necə Shizuku dəstəkli proqram hazırlaya biləcəyinizi öyrənin və ya Shizuku dəstəkli proqramları əldə edin</string>
     <string name="home_learn_more_title">Shizuku haqqında</string>
     <string name="home_app_management_view_authorized_apps">İcazə verilmiş proqramları idarə etmək üçün toxunun</string>
@@ -120,7 +120,7 @@
     <string name="home_adb_dialog_view_command_message">&lt;font face=monospace&gt;%1$s&lt;/font&gt;&lt;br&gt;&lt;br&gt;* Bəzi başqa mülahizələr də var, lütfən, əvvəlcə yardımı oxuduğunuzu təsdiqləyin.</string>
     <string name="home_adb_button_view_command">Əmirə baxın</string>
     <string name="home_adb_button_view_help">Yardım</string>
-    <string name="home_adb_description">Root olmayan cihazlarda Shizuku-nu işə salmaq üçün adb-dən istifadə etməlisiniz (kompüter bağlantısı tələb olunur). Cihaz hər dəfə yenidən işə salındıqda bu proses təkrarlanmalıdır. Lütfən, <b><a href="%1$s">yardımı oxuyun</a></b>.</string>
+    <string name="home_adb_description">Root olmayan cihazlarda Shizuku-nu işə salmaq üçün ADB-dən istifadə etməlisiniz (kompüter bağlantısı tələb olunur). Cihaz hər dəfə yenidən işə salındıqda bu proses təkrarlanmalıdır. Lütfən, <b><a href="%1$s">yardımı oxuyun</a></b>.</string>
     <string name="home_adb_title">Kompüterə qoşularaq başlayın</string>
     <string name="home_status_service_version_update">Versiya %2$s, %1$s &lt;br&gt; %3$s Versiyasına güncəlləmək üçün proqramı yenidən başladın</string>
     <string name="home_status_service_version">Versiya %2$s, %1$s</string>

@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Base.AppTheme.Light" parent="Theme.Material3.Light.Shizuku">
+    <!--
+      The window theme only provides what Compose cannot: the color of the window before the first
+      frame is drawn (that is also the splash screen mask) and the default system bar colors.
+      Every in-app color comes from miuix, so the palette here is limited to plain white / black.
+    -->
+    <style name="Base.AppTheme.Light" parent="Theme.Material3.Light.Rikka">
         <item name="android:statusBarColor">?android:colorBackground</item>
+        <item name="android:colorBackground">@android:color/white</item>
+        <item name="colorSurface">@android:color/white</item>
 
-        <item name="appColorPrimary">@color/app_color_light</item>
-        <item name="homeCardStyle">@style/Card.Light</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:windowSplashScreenBackground">@android:color/white</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
@@ -15,9 +22,12 @@
 
     <style name="Theme.Light" parent="Base.AppTheme.Light" />
 
-    <style name="Base.AppTheme" parent="Theme.Material3.Dark.Shizuku">
-        <item name="appColorPrimary">@color/app_color_dark</item>
-        <item name="homeCardStyle">@style/Card</item>
+    <style name="Base.AppTheme" parent="Theme.Material3.Dark.Rikka">
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="colorSurface">@android:color/black</item>
+
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowSplashScreenBackground">@android:color/black</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
