@@ -1,10 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="dialog_legacy_not_support_title">%1$s-ը չի ընդունում այժմյան Shizuku-ն</string> <string name="toast_copied_to_clipboard_with_text">&lt;b&gt;%s&lt;/b&gt;-ն պատճենվել է կցատարում։</string> <string name="toast_copied_to_clipboard">%s-ն
-\nպատճենվել է կցատարում։</string> <string name="dialog_cannot_open_browser_title">Չհաջողվեց միացնել ինտերնետի ծրագիրը</string> <string name="start_with_root_failed">Չհաջողվեց բեռնել ծառայությունը քանի որ root թույլտվությունը մերժված է կամ սարքը root չունի։</string> <string name="starter">Սկսնակ</string> <string name="permission_description">Թողնել ծրագրին օգտվել ավելի բարձր արտոնություններով համակարգային API-ներից։</string> <string name="permission_label">օգտվել Shizuku-ից</string> <string name="permission_group_description">օգտվել Shizuku-ից</string> <string name="notification_working">Աշխատում է…</string> <string name="notification_service_start_no_root">Չհաջողվեց ստանալ root թույլտվություն։</string> <string name="notification_service_start_failed">Shizuku-ի միացումը ձախողվեց։</string> <string name="notification_service_starting">Shizuku-ի ծառայությունը միանում է…</string> <string name="notification_channel_service_status">Ծառայության վիճակ</string> <string name="action_stop">Անջատել Shizuku-ն</string> <string name="dialog_stop_message">Shizuku-ի ծառայությունը կանջատվի։</string> <string name="about_view_source_code">Տեսնել կոդի աղբյուրը %s-ում</string> <string name="action_about">Ծրագրի մասին</string> <string name="settings_start_on_boot_summary">Root թույլտվություն ունեցող սարքերում Shizuku-ն ավտոմատացված ձևով կարող է միանալ սարքի հետ</string> <string name="settings_start_on_boot">Միանալ սարքի հետ (root-ով)</string> <string name="settings_translation_summary">Օգնեք մեզ թարգմանել %s-ը Ձեր լեզվով</string> <string name="settings_translation">Մասնակցել թարգմանության մեջ</string> <string name="settings_translation_contributors">Թարգմանության աջակցողներ</string> <string name="settings_startup">Միացում</string> <string name="settings_black_night_theme_summary">Օգտագործել սև տեսքը եթե գիշերային ռեժիմը միացված է</string> <string name="settings_black_night_theme">Սև գիշերի տեսք</string> <string name="settings_user_interface">Տեսք</string> <string name="settings_language">Լեզու</string> <string name="settings_title">Կարգավորումներ</string> <string name="app_management_item_summary_requires_root">* Shizuku-ն root թույլտվություն պետք է ունենա</string> <string name="app_management_dialog_adb_is_limited_message">Շատ հնարավոր է, որ Ձեր սարքի արտադրողը սահմանափակել է ADB-ի թույլտվությունները։ &lt;p&gt;Հնարավոր լուծումները գտեք &lt;b&gt;&lt;a href=\"%1$s\"&gt;այստեղ&lt;/a&gt;&lt;/b&gt;։</string> <string name="app_management_dialog_adb_is_limited_title">Adb-ի թույլտվությունները սահմանափակված են</string> <string name="home_learn_more_description">Սովորեք ծրագրավորել Shizuku-ով կամ Shizuku-ն ուրիշ ծրագրերի հետ օգտագործել</string> <string name="home_learn_more_title">Սովորել Shizuku</string> <string name="home_app_management_view_authorized_apps">Սեղմեք, որպեսզի վավերացված ծրագրերը տիրապետելու համար</string> <plurals name="home_app_management_authorized_apps_count"> <item quantity="one">Վավերացված է %d ծրագիր</item> <item quantity="other">Վավերացված է %d ծրագիր</item> </plurals> <string name="home_app_management_title">Ծրագրերի տիրապետում</string> <string name="home_root_button_restart">Վերաբեռնել</string> <string name="home_root_button_start">Միացնել</string> <string name="home_root_title">Միացնել (root արած սարքերի համար)</string> <string name="development_settings">Ծրագրավորողի կարգավորումներ</string> <string name="adb_pair_required">Խնդրում ենք սկզբում կատարել զուգելու քայլերը։</string> <string name="adb_error_key_store">Չստացվեց բանակի ստանալ անլար կարգաբերման համար։
-\nՀնարավոր է, որ այս սարքի KeyStore մեխանիզմը փչացել է։</string> <string name="adb_pairing_requires_multi_window_reason">Համակարգին անհրաժեշտ է որ զուգման պատուհանը միշտ երևա։ Էկրանի կիսման ռեժիմը միակ միջոցն է որ այս ծրագիրը և զուգման պատուհանը միաժամանակ երևան։</string> <string name="adb_pairing_requires_multi_window">Սկզբում միացրեք էկրանի կիսման ռեժիմը։</string> <string name="dialog_adb_pairing_message">Սկսեք զուգելը հետևյալ քայլերով. «Ծրագրավորողի կարգավորումներ» - «Անլար կարգաբերում» - «Զուգել սարքը զուգվելու կոդով»։
+<resources>
+    <string name="permission_label">օգտվել Shizuku-ից</string>
+    <string name="permission_description">Թույլատրել հավելվածին օգտագործել Shizuku:</string>
+    <string name="home_status_service_is_running">%1$s-ը միացված է</string>
+    <string name="home_status_service_version">Փոփոխակ %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Փոփոխակ %2$s, %1$s<br>Միացրեք կրկին որպեսզի թարմացնեք դեպի %3$s փոփոխակ]]></string>
+    <string name="home_status_service_not_running">%1$s-ը միացված չէ</string>
+    <string name="home_root_button_start">Միացնել</string>
+    <string name="home_root_button_restart">Վերաբեռնել</string>
+    <string name="home_root_title"><![CDATA[Գործարկեք անմիջապես արմատավորված սարքի վրա]]></string>
+    <string name="home_adb_title"><![CDATA[Սկսեք օգտագործել ADB-ն ձեր համակարգչում]]></string>
+    <string name="home_adb_description"><![CDATA[Առանց արմատային սարքերի համար կարող եք հեռախոսը միացնել համակարգչին և օգտագործել ADB՝ Shizuku-ն գործարկելու համար: Եթե ​​սարքը վերագործարկելուց հետո նորից անեք դա, խնդրում ենք <b><a href=\"%1$s\">կարդալ օգնությունը</a></b>:]]></string>
+    <string name="home_root_description"><![CDATA[Արմատավորված սարքերի համար կարող եք սեղմել ներքևի կոճակը՝ ուղղակիորեն Shizuku-ն սկսելու համար: Բացի այդ, Shizuku-ն կարող է ավտոմատ կերպով գործարկել բեռնման ժամանակ: Եթե ​​այն ուժի մեջ չմտնի, ստուգեք՝ արդյոք ձեր համակարգը կամ երրորդ կողմի գործիքները սահմանափակում են Shizuku-ին: Դուք կարող եք հղում կատարել %s-ին:]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Պատճենել</string>
+    <string name="home_adb_dialog_view_command_button_send">Ուղարկել</string>
+    <string name="home_adb_button_view_command">Տեսնել հրահանգը</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Կան մի քանի այլ նշումներ, խնդրում ենք համոզվեք, որ կարդացել եք օգնությունը:]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s-ը չի ընդունում այժմյան Shizuku-ն</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Հին Shizuku-ն համարվում է հնացած 2019-ի մարտից։ Հին Shizuku-ն չի աշխատում նոր Android-ի փոփոխակներում։<p>Դիմեք <b>%1$s</b>-ի ծրագրավորողին և ասեք, որ ծրագիրը թարմացնի։]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s-ն առաջարկում է օգտվել հին Shizuku-ից</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b>-ն օժտված է նոր Shizuku-ից օգտվելու հատկությունից, բայց այն փորձում է օգտվել հին Shizuku-ից։ Հնարավոր է, որ Shizuku-ն միացված չէ, ստուգեք Shizuku ծրագիրը։<p>Հին Shizuku-ն համարվում է հնացած 2019-ի մարտից։]]></string>
+    <string name="home_app_management_title">Ծրագրերի տիրապետում</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[Լիազորված է %d հավելված]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Հավելվածները, որոնք պահանջել կամ պահանջել են Shizuku, կհայտնվեն այստեղ, հպեք՝ լիազորված հավելվածները կառավարելու համար։</string>
+    <string name="toast_copied_to_clipboard">%s\nպատճենվել է սեղմատախտակում:</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Բացել Shizuku-ն</string>
+    <string name="action_about">Ծրագրի մասին</string>
+    <string name="about_view_source_code"><![CDATA[Տեսնել կոդի աղբյուրը %s-ում]]></string>
+    <string name="settings_title">Կարգավորումներ</string>
+    <string name="start_with_root_failed">Չհաջողվեց բեռնել ծառայությունը քանի որ root թույլտվությունը մերժված է կամ սարքը root չունի։</string>
+    <string name="notification_channel_service_status">Ծառայության վիճակ</string>
+    <string name="notification_service_starting">Shizuku-ի ծառայությունը միանում է…</string>
+    <string name="notification_service_start_failed">Shizuku-ի միացումը ձախողվեց։</string>
+    <string name="notification_service_start_no_root">Չհաջողվեց ստանալ root թույլտվություն։</string>
+    <string name="notification_working">Աշխատում է…</string>
+    <string name="settings_language">Լեզու</string>
+    <string name="settings_user_interface">Տեսք</string>
+    <string name="settings_startup">Միացում</string>
+    <string name="app_management_dialog_adb_is_limited_title">Adb-ի թույլտվությունները սահմանափակված են</string>
+    <string name="app_management_dialog_adb_is_limited_message">Շատ հնարավոր է, որ Ձեր սարքի արտադրողը սահմանափակել է ADB-ի թույլտվությունները։ &lt;p&gt;Հնարավոր լուծումները գտեք &lt;b&gt;&lt;a href=\"%1$s\"&gt;այստեղ&lt;/a&gt;&lt;/b&gt;։</string>
+    <string name="home_adb_button_view_help">Կարդալ օգնությունը</string>
+    <string name="dialog_cannot_open_browser_title">Չհաջողվեց միացնել ինտերնետի ծրագիրը</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b>-ն պատճենվել է կցատարում։]]></string>
+    <string name="home_learn_more_title">Սովորել Shizuku</string>
+    <string name="home_learn_more_description">Իմացեք, թե ինչպես զարգանալ Shizuku-ի հետ</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku-ն root թույլտվություն պետք է ունենա</string>
+    <string name="settings_translation_contributors">Թարգմանության աջակցողներ</string>
+    <string name="translation_contributors">Tigran Khachatryan</string>
+    <string name="settings_translation">Մասնակցել թարգմանության մեջ</string>
+    <string name="settings_translation_summary">Օգնեք մեզ թարգմանել %s-ը Ձեր լեզվով</string>
+    <string name="dialog_adb_port">Պոռտ</string>
+    <string name="adb_pairing">Զուգավորում</string>
+    <string name="dialog_adb_pairing_title">Զուգել սարքի հետ</string>
+    <string name="dialog_adb_pairing_paring_code">Զուգելու կոդ</string>
+    <string name="starter">Սկսնակ</string>
+    <string name="dialog_adb_invalid_port">Պոռտը թիվ է 1-ի և 65535-ի միջև։</string>
+    <string name="home_wireless_adb_title"><![CDATA[Միացնել Անլար կարգաբերման օգնությամբ]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Android 11 կամ ավելի նոր տարբերակում դուք կարող եք միացնել անլար վրիպազերծումը և գործարկել Shizuku-ն անմիջապես ձեր սարքից՝ առանց համակարգչին միանալու, նախ ստուգեք <a href=\"%1$s\">քայլ առ քայլ ուղեցույցը</a>:]]></string>
+    <string name="action_stop">Անջատել Shizuku-ն</string>
+    <string name="dialog_stop_message">Shizuku-ի ծառայությունը կանջատվի։</string>
+    <string name="paring_code_is_wrong">Զուգելու կոդը սխալ է։</string>
+    <string name="cannot_connect_port">Հնարավոր չէ կպնել անլար կարգաբերման ծառայությանը։</string>
+    <string name="adb_pairing_requires_multi_window">Սկզբում միացրեք էկրանի կիսման ռեժիմը։</string>
+    <string name="adb_error_key_store">Անհնար է ստեղծել բանալին անլար կարգաբերման համար: \nԴա կարող է պայմանավորված լինել այն պատճառով, որ այս սարքի KeyStore մեխանիզմը խափանված է:</string>
+    <string name="adb_pair_required">Խնդրում ենք սկզբում կատարել զուգելու քայլերը։</string>
+    <string name="adb_pairing_requires_multi_window_reason">Համակարգին անհրաժեշտ է որ զուգման պատուհանը միշտ երևա։ Էկրանի կիսման ռեժիմը միակ միջոցն է որ այս ծրագիրը և զուգման պատուհանը միաժամանակ երևան։</string>
+    <string name="dialog_adb_discovery">Որոնվում է անլար կարգաբերման ծառայությունը</string>
+    <string name="dialog_adb_discovery_message">Խնդրում ենք միացնել «Անլար կարգաբերում»-ը «Ծրագրավորողի կարգավորումներ»-ի մեջ։ «Անլար կարգաբերում»-ը ավտոմատացված ձևով անջատվում է ցանցի փոփոխման ժամանակ։
 \n
-\nԶուգվելու պրոցեսի սկսվելուց հետո դուք կկարողանաք ներմուծել զուգվելու կոդը։</string> <string name="dialog_wireless_adb_not_enabled">Անլար կարգաբերումը միացված չէ։
-\nAndroid 11-ից առաջ անլար կարգաբերման համար անհրաժեշտ է համակարգչային կապ։</string> <string name="cannot_connect_port">Հնարավոր չէ կպնել անլար կարգաբերման ծառայությանը։</string> <string name="paring_code_is_wrong">Զուգելու կոդը սխալ է։</string> <string name="dialog_adb_pairing_title">Զուգել սարքի հետ</string> <string name="dialog_adb_pairing_discovery">Որոնվում է զուգելու ծառայությունը</string> <string name="dialog_adb_pairing_paring_code">Զուգելու կոդ</string> <string name="adb_pairing">Զուգավորում</string> <string name="dialog_adb_invalid_port">Պոռտը թիվ է 1-ի և 65535-ի միջև։</string> <string name="dialog_adb_port">Պոռտ</string> <string name="dialog_adb_discovery_message">Խնդրում ենք միացնել «Անլար կարգաբերում»-ը «Ծրագրավորողի կարգավորումներ»-ի մեջ։ «Անլար կարգաբերում»-ը ավտոմատացված ձևով անջատվում է ցանցի փոփոխման ժամանակ։
+\nՉանջատեք «Ծրագրավորողի կարգավորումներ»-ը կամ «USB-ով կարգաբերում»-ը, թե չէ Shizuku-ն կանջատվի։</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Եթե ​​շարունակում եք որոնել, փորձեք անջատել և միացնել «Wireless Debugging»-ը:</string>
+    <string name="dialog_adb_pairing_discovery">Որոնվում է զուգելու ծառայությունը</string>
+    <string name="dialog_wireless_adb_not_enabled">Անլար կարգաբերումը միացված չէ։
+\nAndroid 11-ից առաջ անլար կարգաբերման համար անհրաժեշտ է համակարգչային կապ։</string>
+    <string name="dialog_adb_pairing_message">Զուգավորումը սկսելու համար հետևեք ստորև նշված քայլերին. «Developer Options – Wireless Debugging – Pair Device Using Pairing Code»:
 \n
-\nՉանջատեք «Ծրագրավորողի կարգավորումներ»-ը կամ «USB-ով կարգաբերում»-ը, թե չէ Shizuku-ն կանջատվի։</string> <string name="dialog_adb_discovery">Որոնվում է անլար կարգաբերման ծառայությունը</string> <string name="home_wireless_adb_title">Միացնել Անլար կարգաբերման օգնությամբ</string> <string name="home_adb_dialog_view_command_button_send">Ուղարկել</string> <string name="home_adb_dialog_view_command_copy_button">Պատճենել</string> <string name="home_adb_dialog_view_command_message">&lt;font face=monospace&gt;%1$s&lt;/font&gt;&lt;br&gt;&lt;br&gt;* Գոյություն ունեն ուրիշ դիտողություններ։ Սկզբում հաստատեք, որ կարդացել եք օգնությունը։</string> <string name="home_adb_button_view_command">Տեսնել հրահանգը</string> <string name="home_adb_button_view_help">Կարդալ օգնությունը</string> <string name="home_adb_description">Առանց «root» թույլտվություն ունեցող սարքերի օգտատերերը պետք է օգտագործեն ADB, որպեսզի միացնեն Shizuku-ն (անհրաժեշտ է համակարգչային կապ)։ Այս գործողությունը պետք է կրկնել ամեն անգամ սարքի վերաբեռնելուց հետո։ Խնդրում ենք &lt;b&gt;&lt;a href=\"%1$s\"&gt;կարդալ օգնությունը&lt;/a&gt;&lt;/b&gt;։</string> <string name="home_adb_title">Միացնել համակարգչի օգնությամբ</string> <string name="home_status_service_version_update">Փոփոխակ %2$s, %1$s&lt;br&gt;Միացրեք կրկին որպեսզի թարմացնեք դեպի %3$s փոփոխակ</string> <string name="home_status_service_version">Փոփոխակ %2$s, %1$s</string> <string name="home_status_service_not_running">%1$s-ը միացված չէ</string> <string name="home_status_service_is_running">%1$s-ը միացված է</string> <string name="translation_contributors">Tigran Khachatryan</string> <string name="dialog_requesting_legacy_title">%1$s-ն առաջարկում է օգտվել հին Shizuku-ից</string> <string name="dialog_legacy_not_support_message">Հին Shizuku-ն համարվում է հնացած 2019-ի մարտից։ Հին Shizuku-ն չի աշխատում նոր Android-ի փոփոխակներում։&lt;p&gt;Դիմեք &lt;b&gt;%1$s&lt;/b&gt;-ի ծրագրավորողին և ասեք, որ ծրագիրը թարմացնի։</string> <string name="dialog_requesting_legacy_button_open_shizuku">Բացել Shizuku-ն</string> <string name="dialog_requesting_legacy_message">&lt;b&gt;%1$s&lt;/b&gt;-ն օժտված է նոր Shizuku-ից օգտվելու հատկությունից, բայց այն փորձում է օգտվել հին Shizuku-ից։ Հնարավոր է, որ Shizuku-ն միացված չէ, ստուգեք Shizuku ծրագիրը։&lt;p&gt;Հին Shizuku-ն համարվում է հնացած 2019-ի մարտից։</string> <string name="grant_dialog_button_deny">Մերժել</string> <string name="grant_dialog_button_allow_always">Միշտ թույլատրել</string> <string name="permission_warning_template">Թույլատրե՞լ <b>%1$s</b> հավելվածին %2$s:</string>
+\nՀենց զուգավորման գործընթացը սկսվի, դուք կկարողանաք մուտքագրել զուգավորման կոդը:</string>
+    <string name="development_settings">Ծրագրավորողի կարգավորումներ</string>
+    <string name="settings_start_on_boot_summary">Root թույլտվություն ունեցող սարքերում Shizuku-ն ավտոմատացված ձևով կարող է միանալ սարքի հետ</string>
+    <string name="settings_start_on_boot">Փորձեք բեռնել</string>
+    <string name="permission_warning_template"><![CDATA[Թույլատրե՞լ <b>%1$s</b> հավելվածին %2$s:]]></string>
+    <string name="grant_dialog_button_allow_always">Միշտ թույլատրել</string>
+    <string name="grant_dialog_button_deny">Մերժել</string>
+    <string name="home_terminal_title">Օգտագործելով Shizuku-ն տերմինալային հավելվածում</string>
+    <string name="home_terminal_page_title">Օգտագործեք տերմինալում</string>
+    <string name="home_terminal_description">Գործարկեք հրամանները Shizuku-ի միջոցով Տերմինալ հավելվածում</string>
+    <string name="terminal_tutorial_1">Նախ, արտահանեք ֆայլը ցանկացած վայր, որը ցանկանում եք: Դուք կգտնեք երկու ֆայլ՝ %1$s և %2$s:</string>
+    <string name="terminal_tutorial_1_description">Եթե ​​ընտրված թղթապանակում արդեն կան նույն անունով ֆայլեր, դրանք կջնջվեն: \n\nԱրտահանման ֆունկցիան օգտագործում է SAF (Storage Access Framework):</string>
+    <string name="terminal_export_files">Արտահանել ֆայլ</string>
+    <string name="terminal_tutorial_2">Այնուհետև օգտագործեք ցանկացած տեքստային խմբագրիչ՝ %1$s-ը բացելու և խմբագրելու համար:</string>
+    <string name="terminal_tutorial_2_description">Օրինակ, եթե ցանկանում եք օգտագործել Shizuku-ն %1$s-ում, դուք պետք է փոխարինեք %2$s-ը %3$s-ով (%4$s-ը %1$s-ի փաթեթի անունն է):</string>
+    <string name="terminal_tutorial_3">Վերջապես, ֆայլը տեղափոխելով մի վայր, որտեղ Terminal հավելվածը կարող է մուտք գործել այն, դուք կարող եք օգտագործել %1$s հրամանները Shizuku-ի միջոցով գործարկելու համար:</string>
+    <string name="terminal_tutorial_3_description">Որոշ խորհուրդներ. Տրամադրեք կատարման թույլտվություն %1$s-ին և ավելացրեք այն %2$s-ին, և դուք կկարողանաք ուղղակիորեն օգտագործել %1$s-ը:</string>
+    <string name="rish_description"><![CDATA[
+անցնել%1$sԴուք կարող եք միանալ Shizuku-ի կողմից գործարկվող կեղևին և շփվել դրա հետ ցանկացած տերմինալային հավելվածից:
+<p>կապված%1$sԻնչպես օգտագործել այն, սեղմեք՝ փաստաթուղթը կարդալու համար:
+]]></string>
+    <string name="adb_pairing_tutorial_title">Զուգակցեք Shizuku-ն ձեր սարքի հետ</string>
+    <string name="adb_pairing_tutorial_content_steps">Մուտքագրեք «Developer Options - Wireless Debugging»: Կտտացրեք «Զուգավորել սարքը կոդով» և կտեսնեք վեցանիշ կոդ:</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Մուտքագրեք կոդը ծանուցման մեջ՝ զուգավորումն ավարտելու համար:</string>
+    <string name="adb_pairing_tutorial_content_finish">Վերադարձեք Shizuku և սկսեք Shizuku:</string>
+    <string name="notification_channel_adb_pairing">Անլար վրիպազերծման զուգավորում</string>
+    <string name="notification_adb_pairing_input_paring_code">Մուտքագրեք զուգավորման կոդը</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Խնամքի ծառայությունների որոնում</string>
+    <string name="notification_adb_pairing_service_found_title">Գտնվել է համապատասխան ծառայություն</string>
+    <string name="notification_adb_pairing_stop_searching">Դադարեցրեք որոնումը</string>
+    <string name="notification_adb_pairing_working_title">Զուգավորումն ընթացքի մեջ է</string>
+    <string name="notification_adb_pairing_succeed_title">Զուգավորումը հաջողվեց</string>
+    <string name="notification_adb_pairing_succeed_text">Այժմ կարող եք սկսել Shizuku ծառայությունը:</string>
+    <string name="notification_adb_pairing_failed_title">Չհաջողվեց զուգակցել</string>
+    <string name="notification_adb_pairing_retry">Նորից փորձեք</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Զուգակցման գործընթացը պահանջում է, որ դուք փոխազդեք Shizuku-ի ծանուցումների հետ, խնդրում ենք թույլ տալ Shizuku-ին ծանուցումներ փակցնել:</string>
+    <string name="notification_settings">Ծանուցման կարգավորումներ</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS-ի օգտատերերը պետք է համակարգի կարգավորումներում «Ծանուցումների և կարգավիճակի գծից - Ծանուցումների ցուցադրման կարգավորումներ»-ից ծանուցումների ոճը փոխեն «հայրենի ոճի»:</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Հակառակ դեպքում, դուք չեք կարող մուտքագրել զուգավորման կոդը ծանուցումից:</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku-ից ստացված ծանուցումը կօգնի ձեզ ավարտել զուգավորումը:</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Նշենք, որ «Wireless Debugging» տարբերակի ձախ կողմը սեղմելի է, սեղմելով դրա վրա կբացվի նոր էջ: Ուղղակի աջ կողմում անջատիչը միացնելը սխալ է:</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Մինչ Android 11-ը, անլար կարգաբերումը միացնելու համար անհրաժեշտ էր միացում համակարգչին:]]></string>
+    <string name="home_wireless_adb_view_guide_button">Քայլ առ քայլ ուղեցույց</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku-ն պահանջում է մուտք դեպի տեղական ցանց, որը վերահսկվում է ցանցի թույլտվություններով:</string>
+    <string name="adb_pairing_button_grant_local_network">Տրամադրել տեղական ցանցի թույլտվությունները</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Անջատեք մարտկոցի օպտիմիզացումը Shizuku-ի համար որոշ համակարգերում, որոնք թույլ չեն տալիս հավելվածներին մուտք գործել ցանց, երբ այն անտեսանելի է, նույնիսկ եթե հավելվածը որպես ստանդարտ օգտագործում է առաջին պլանի ծառայություններ:</string>
+    <string name="settings_dynamic_color">Դինամիկ գույնի ընտրություն</string>
+    <string name="home_app_management_empty">Լիազորված դիմումներ դեռ չկան</string>
+    <string name="home_adb_is_limited_title">Ձեզ անհրաժեշտ է լրացուցիչ քայլեր ձեռնարկել</string>
+    <string name="home_adb_is_limited_description">Ձեր սարքի արտադրողը սահմանափակել է ԱԶԲ-ի թույլտվությունները, և Shizuku-ն օգտագործող հավելվածները ճիշտ չեն աշխատի: \n\nՍովորաբար, այս սահմանափակումը կարող է չեղարկվել՝ «Developer Options»-ում որոշ տարբերակներ կարգավորելով։ Խնդրում ենք կարդալ օգնությունը՝ իմանալու համար, թե ինչպես: \n\nԳուցե անհրաժեշտ է վերագործարկել Shizuku-ն, որպեսզի գործողությունն ուժի մեջ մտնի:</string>
+    <string name="about_reference"><![CDATA[Այս նախագիծը հիմնված է Shizuku-ում <b><a href="%1$s">այս նախագծի</a></b> կատարած փոփոխությունների վրա]]></string>
 </resources>

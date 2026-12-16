@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -44,10 +43,10 @@ import moe.shizuku.manager.adb.AdbKey
 import moe.shizuku.manager.adb.AdbKeyException
 import moe.shizuku.manager.adb.PreferenceAdbKeyStore
 import moe.shizuku.manager.app.AppActivity
+import moe.shizuku.manager.ui.HapticGlassDialogButton
 import moe.shizuku.manager.ui.AnimatedGlassDialog
 import moe.shizuku.manager.ui.MiuixPage
 import moe.shizuku.manager.ui.SettingsCard
-import moe.shizuku.manager.ui.PageListPadding
 import moe.shizuku.manager.ui.TopBarGlassAction
 import moe.shizuku.manager.ui.ShizukuTheme
 import rikka.lifecycle.Resource
@@ -55,8 +54,6 @@ import rikka.lifecycle.Status
 import rikka.lifecycle.viewModels
 import rikka.shizuku.Shizuku
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.glass.GlassDialogButton
-import top.yukonga.miuix.kmp.glass.GlassIconButton
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Close1
 import top.yukonga.miuix.kmp.symbol.Symbol
@@ -172,11 +169,11 @@ private fun StarterScreen(viewModel: ViewModel, onClose: () -> Unit) {
                 onClick = onClose,
             )
         },
-    ) { scene, topPadding, scrollBehavior, backdrop ->
+    ) { pagePadding, scrollBehavior, backdrop ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(PageListPadding(topPadding))
+                .padding(pagePadding)
                 .verticalScroll(scrollState),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -199,7 +196,7 @@ private fun StarterScreen(viewModel: ViewModel, onClose: () -> Unit) {
             backdrop = backdrop,
             summary = errorSummary,
         ) {
-            GlassDialogButton(
+            HapticGlassDialogButton(
                 onClick = { errorMessage = 0 },
                 modifier = Modifier.fillMaxWidth(),
             ) {

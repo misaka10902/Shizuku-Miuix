@@ -9,6 +9,7 @@ import androidx.collection.LruCache
 import kotlinx.coroutines.*
 import me.zhanghai.android.appiconloader.AppIconLoader
 import rikka.core.util.BuildUtils
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import kotlin.coroutines.CoroutineContext
@@ -17,8 +18,8 @@ object AppIconCache : CoroutineScope {
 
     private class AppIconLruCache constructor(maxSize: Int) : LruCache<Triple<String, Int, Int>, Bitmap>(maxSize) {
 
-        override fun sizeOf(key: Triple<String, Int, Int>, bitmap: Bitmap): Int {
-            return bitmap.byteCount / 1024
+        override fun sizeOf(key: Triple<String, Int, Int>, value: Bitmap): Int {
+            return value.byteCount / 1024
         }
     }
 
@@ -28,7 +29,7 @@ object AppIconCache : CoroutineScope {
 
     private val dispatcher: CoroutineDispatcher
 
-    private var appIconLoaders = mutableMapOf<Int, AppIconLoader>()
+    private val appIconLoaders = ConcurrentHashMap<Int, AppIconLoader>()
 
     init {
         // Initialize app icon lru cache
@@ -51,31 +52,25 @@ object AppIconCache : CoroutineScope {
         return dispatcher
     }
 
-    private fun get(packageName: String, userId: Int, size: Int): Bitmap? {
+    fun getCached(packageName: String, userId: Int, size: Int): Bitmap? {
         return lruCache[Triple(packageName, userId, size)]
     }
 
     private fun put(packageName: String, userId: Int, size: Int, bitmap: Bitmap) {
-        if (get(packageName, userId, size) == null) {
+        if (getCached(packageName, userId, size) == null) {
             lruCache.put(Triple(packageName, userId, size), bitmap)
         }
     }
 
-    private fun remove(packageName: String, userId: Int, size: Int) {
-        lruCache.remove(Triple(packageName, userId, size))
-    }
-
     @SuppressLint("NewApi")
     fun getOrLoadBitmap(context: Context, info: ApplicationInfo, userId: Int, size: Int): Bitmap? {
-        val cachedBitmap = get(info.packageName, userId, size)
+        val cachedBitmap = getCached(info.packageName, userId, size)
         if (cachedBitmap != null) {
             return cachedBitmap
         }
-        var loader = appIconLoaders[size]
-        if (loader == null) {
+        val loader = appIconLoaders.getOrPut(size) {
             val shrinkNonAdaptiveIcons = BuildUtils.atLeast30 && context.applicationInfo.loadIcon(context.packageManager) is AdaptiveIconDrawable
-            loader = AppIconLoader(size, shrinkNonAdaptiveIcons, context)
-            appIconLoaders[size] = loader
+            AppIconLoader(size, shrinkNonAdaptiveIcons, context)
         }
         val bitmap = loader.loadIcon(info, false)
         put(info.packageName, userId, size, bitmap)

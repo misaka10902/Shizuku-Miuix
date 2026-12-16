@@ -1,3 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="home_adb_button_view_command">הצג פקודה</string> <string name="home_adb_button_view_help">קראו את דפי העזרה</string> <string name="home_adb_description">עבור מכשירים ללא גישת שורש, עליך להשתמש ב-ADB כדי להתחיל את Shizuku (נדרש חיבור למחשב).  עליך לחזור על תהליך זה בכל פעם שמכשירך יופעל מחדש. בבקשה <b> <a href="%1$s">קראו את דפי העזרה</a></b>.</string> <string name="home_adb_title">התחל באמצעות חיבור למחשב</string> <string name="home_status_service_version_update">גירסה %2$s, %1$s&lt;br&gt;התחל מחדש כדי לעדכן לגירסה %3$s</string> <string name="home_status_service_version">גירסה %2$s, %1$s</string> <string name="home_status_service_not_running">%1$s לא רץ</string> <string name="home_status_service_is_running">%1$s פועל</string> <string name="home_adb_dialog_view_command_message">&lt;font face=monospace&gt;%1$s&lt;/font&gt;&lt;br&gt;&lt;br&gt;* יש עדין שיקולים אחרים, בבקשה תאשר שקראת את העזרה לפני.</string> <string name="home_adb_dialog_view_command_button_send">שלח</string> <string name="home_adb_dialog_view_command_copy_button">העתק</string> <string name="home_wireless_adb_description">באנדרואיד 11 ומעלה, אתם יכולים להפעיל ניפוי באגים אלחוטי ולהתחיל את Shizuku ישירות מהמכשיר שלכם, ללא חיבור למחשב. קודם כל, הביטו בבקשה במדריך.</string> <string name="home_wireless_adb_title">התחל עם ניפוי באגים אלחוטי</string>
+<resources>
+    <string name="permission_label">השתמש ב- Shizuku</string>
+    <string name="permission_description">מאפשר לאפליקציה להשתמש ב- Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s פועל</string>
+    <string name="home_status_service_version">גירסה %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[גירסה %2$s, %1$s<br>התחל מחדש כדי לעדכן לגירסה %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s לא רץ</string>
+    <string name="home_root_button_start">לִקְפּוֹץ</string>
+    <string name="home_root_button_restart">הפעל מחדש</string>
+    <string name="home_root_title"><![CDATA[הפעל ישירות במכשיר שורשי]]></string>
+    <string name="home_adb_title"><![CDATA[התחל להשתמש ב-ADB במחשב שלך]]></string>
+    <string name="home_adb_description"><![CDATA[עבור מכשירים ללא שורש, אתה יכול לחבר את הטלפון למחשב ולהשתמש ב-ADB כדי להפעיל את Shizuku. אם אתה צריך לעשות זאת שוב לאחר הפעלה מחדש של המכשיר, אנא <b><a href=\"%1$s\">קרא את העזרה</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[עבור מכשירים שורשיים, אתה יכול ללחוץ על הכפתור למטה כדי להפעיל את Shizuku ישירות. בנוסף, Shizuku יכול להתחיל אוטומטית בעת האתחול. אם זה לא ייכנס לתוקף, אנא בדוק אם המערכת או הכלים של צד שלישי מגבילים את Shizuku. אתה יכול להפנות אל %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">העתק</string>
+    <string name="home_adb_dialog_view_command_button_send">שלח</string>
+    <string name="home_adb_button_view_command">הצג פקודה</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* יש כמה הערות אחרות, אנא הקפד לקרוא את העזרה.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s אינו תומך ב- Shizuku מודרני</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Shizuku הישן הוצא משימוש במרץ 2019. בנוסף, Shizuku הישן לא יעבוד על גרסאות חדשות יותר של אנדרואיד. <p>בקש מהמפתח של <b>%1$s</b> לעדכן.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s מבקש את Shizuku הישן</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> תומך ב-Shizuku המודרני, אך הוא מבקש את Shizuku מדור קודם. ייתכן שהסיבה לכך היא ש-Shizuku אינו פועל, אנא בדוק באפליקציה Shizuku. <p>הסגנון הישן Shizuku הוצא משימוש במרץ 2019.]]></string>
+    <string name="home_app_management_title">ניהול אפליקציות</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d אפליקציות מורשות]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">אפליקציות שביקשו או תבעו את Shizuku יופיעו כאן, הקש כדי לנהל אפליקציות מורשות</string>
+    <string name="toast_copied_to_clipboard">%s\nהועתק ללוח.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">פתח את Shizuku</string>
+    <string name="action_about">אוֹדוֹת</string>
+    <string name="about_view_source_code"><![CDATA[הצג את קוד המקור ב-%s]]></string>
+    <string name="settings_title">לְהַקִים</string>
+    <string name="start_with_root_failed">לא ניתן להפעיל את השירות מכיוון שלא הוענקו הרשאות שורש או שלמכשיר אין שורש.</string>
+    <string name="notification_channel_service_status">סטטוס הפעלת השירות</string>
+    <string name="notification_service_starting">שירות Shizuku מתחיל...</string>
+    <string name="notification_service_start_failed">הפעלת שירות Shizuku נכשלה.</string>
+    <string name="notification_service_start_no_root">בקשת הרשאות בסיס נכשלה.</string>
+    <string name="notification_working">בעבודה…</string>
+    <string name="settings_language">שָׂפָה</string>
+    <string name="settings_user_interface">מראה ממשק</string>
+    <string name="settings_startup">לִקְפּוֹץ</string>
+    <string name="app_management_dialog_adb_is_limited_title">הרשאות ADB מוגבלות</string>
+    <string name="app_management_dialog_adb_is_limited_message">סביר להניח שיצרן המכשיר שלך הגביל את ההרשאות של ADB. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;מסמך זה&lt;/a&gt;&lt;/b&gt; עשוי להיות פתרון עבור המערכת שלך.</string>
+    <string name="home_adb_button_view_help">קראו את דפי העזרה</string>
+    <string name="dialog_cannot_open_browser_title">לא ניתן להפעיל את הדפדפן</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> הועתק ללוח.]]></string>
+    <string name="home_learn_more_title">הבן Shizuku</string>
+    <string name="home_learn_more_description">למד כיצד להתפתח עם Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku צריך להתבצע כשורש</string>
+    <string name="settings_translation_contributors">תורם תרגום</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">השתתף בתרגום</string>
+    <string name="settings_translation_summary">עזור לנו לתרגם את %s לשפה שלך</string>
+    <string name="dialog_adb_port">מספר יציאה</string>
+    <string name="adb_pairing">זוּג</string>
+    <string name="dialog_adb_pairing_title">התאמה למכשיר</string>
+    <string name="dialog_adb_pairing_paring_code">קוד זיווג</string>
+    <string name="starter">התחל את התוכנית</string>
+    <string name="dialog_adb_invalid_port">מספר היציאה הוא מספר שלם מ-1 עד 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[התחל עם ניפוי באגים אלחוטי]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[ב-Android 11 ומעלה, אתה יכול לאפשר איתור באגים אלחוטי ולהפעיל את Shizuku ישירות מהמכשיר שלך מבלי להתחבר למחשב, תחילה עיין ב<a href=\"%1$s\">מדריך שלב אחר שלב</a>.]]></string>
+    <string name="action_stop">עצור Shizuku</string>
+    <string name="dialog_stop_message">שירות Shizuku יופסק.</string>
+    <string name="paring_code_is_wrong">קוד התאמה שגוי.</string>
+    <string name="cannot_connect_port">לא ניתן להתחבר לשירות ניפוי באגים אלחוטי.</string>
+    <string name="adb_pairing_requires_multi_window">אנא היכנס תחילה למצב מסך מפוצל (רב חלונות).</string>
+    <string name="adb_error_key_store">לא ניתן ליצור מפתח עבור ניפוי באגים אלחוטי. \nייתכן שהסיבה לכך היא שמנגנון KeyStore במכשיר זה מקולקל.</string>
+    <string name="adb_pair_required">אנא עברו תחילה על שלבי ההתאמה.</string>
+    <string name="adb_pairing_requires_multi_window_reason">המערכת דורשת שדו-שיח ההתאמה יהיה גלוי בכל עת, ושימוש במצב מסך מפוצל הוא הדרך היחידה להפוך את האפליקציה הזו וגם את תיבת הדו-שיח של המערכת לגלויים בו-זמנית.</string>
+    <string name="dialog_adb_discovery">מחפש שירותי ניפוי באגים אלחוטיים</string>
+    <string name="dialog_adb_discovery_message">אנא הפעל את התכונה "ניפוי באגים אלחוטי" ב"אפשרויות מפתחים". "ניפוי באגים אלחוטי" מושבת באופן אוטומטי כאשר הרשת משתנה.
+\n
+\nהערה: נא לא להשבית את "אפשרויות מפתחים" או "ניפוי באגים ב-USB", אחרת Shizuku יופסק.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">אם אתה ממשיך לחפש, נסה להשבית ולהפעיל את "ניפוי באגים אלחוטי".</string>
+    <string name="dialog_adb_pairing_discovery">מחפש שירותי שידוכים</string>
+    <string name="dialog_wireless_adb_not_enabled">איתור באגים אלחוטי אינו מופעל.
+\nשים לב שלפני Android 11, יש לחבר מחשב כדי לאפשר ניפוי באגים אלחוטי.</string>
+    <string name="dialog_adb_pairing_message">אנא בצע את השלבים שלהלן כדי להתחיל בהתאמה: "אפשרויות מפתח - איתור באגים אלחוטי - התאמה של מכשיר באמצעות קוד התאמה".
+\n
+\nלאחר שתהליך ההתאמה יתחיל, תוכל להזין את קוד ההתאמה.</string>
+    <string name="development_settings">אפשרויות למפתחים</string>
+    <string name="settings_start_on_boot_summary">עבור מכשירים שורשיים, ניתן להפעיל את Shizuku באתחול</string>
+    <string name="settings_start_on_boot">נסה לאתחל</string>
+    <string name="permission_warning_template"><![CDATA[האם לאפשר את <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">תמיד מותר</string>
+    <string name="grant_dialog_button_deny">לִדחוֹת</string>
+    <string name="home_terminal_title">שימוש ב- Shizuku באפליקציית טרמינל</string>
+    <string name="home_terminal_page_title">השתמש במסוף</string>
+    <string name="home_terminal_description">הפעל פקודות באמצעות Shizuku באפליקציית Terminal</string>
+    <string name="terminal_tutorial_1">ראשית, ייצא את הקובץ לכל מקום שתרצה. תמצא שני קבצים, %1$s ו-%2$s.</string>
+    <string name="terminal_tutorial_1_description">אם קבצים בעלי אותו שם כבר קיימים בתיקייה שנבחרה, הם יימחקו. \n\nפונקציית הייצוא משתמשת ב-SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">ייצוא קובץ</string>
+    <string name="terminal_tutorial_2">לאחר מכן, השתמש בכל עורך טקסט כדי לפתוח ולערוך את %1$s.</string>
+    <string name="terminal_tutorial_2_description">לדוגמה, אם ברצונך להשתמש ב- Shizuku ב-%1$s, עליך להחליף את %2$s ב-%3$s (%4$s הוא שם החבילה של %1$s).</string>
+    <string name="terminal_tutorial_3">לבסוף, על ידי העברת הקובץ למיקום שבו אפליקציית הטרמינל יכולה לגשת אליו, תוכל להשתמש ב-%1$s כדי להפעיל פקודות דרך Shizuku.</string>
+    <string name="terminal_tutorial_3_description">כמה טיפים: הענק הרשאת ביצוע ל-%1$s והוסף אותה ל-%2$s ותוכל להשתמש ב-%1$s ישירות.</string>
+    <string name="rish_description"><![CDATA[
+לַעֲבוֹר%1$s, אתה יכול להתחבר למעטפת המנוהלת על ידי Shizuku ולקיים אינטראקציה איתה מכל יישום טרמינל.
+<p>קָשׁוּר%1$sכיצד להשתמש בו, לחץ כדי לקרוא את המסמך.
+]]></string>
+    <string name="adb_pairing_tutorial_title">חבר את Shizuku למכשיר שלך</string>
+    <string name="adb_pairing_tutorial_content_steps">היכנסו ל"אפשרויות מפתחים - ניפוי באגים אלחוטי". הקש על "הצמד מכשיר עם קוד" ותראה קוד בן שש ספרות.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">הזן את הקוד בהתראה כדי להשלים את ההתאמה.</string>
+    <string name="adb_pairing_tutorial_content_finish">חזור ל- Shizuku והפעל את Shizuku.</string>
+    <string name="notification_channel_adb_pairing">זיווג ניפוי באגים אלחוטי</string>
+    <string name="notification_adb_pairing_input_paring_code">הזן קוד התאמה</string>
+    <string name="notification_adb_pairing_searching_for_service_title">מחפש שירותי שידוכים</string>
+    <string name="notification_adb_pairing_service_found_title">נמצא שירות תואם</string>
+    <string name="notification_adb_pairing_stop_searching">עצור את החיפוש</string>
+    <string name="notification_adb_pairing_working_title">ההתאמה מתבצעת</string>
+    <string name="notification_adb_pairing_succeed_title">ההתאמה הצליחה</string>
+    <string name="notification_adb_pairing_succeed_text">כעת תוכל להפעיל את שירות Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">ההתאמה נכשלה</string>
+    <string name="notification_adb_pairing_retry">נסה שוב</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">תהליך ההתאמה מחייב אותך לקיים אינטראקציה עם ההתראות של Shizuku, אנא הרשה ל- Shizuku לפרסם התראות.</string>
+    <string name="notification_settings">הגדרות התראות</string>
+    <string name="adb_pairing_tutorial_content_miui">משתמשי Xiaomi HyperOS צריכים לשנות את סגנון ההתראות ל"סגנון מקורי" מ"הודעות ושורת מצב - הגדרות תצוגת התראות" בהגדרות המערכת.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">אחרת, ייתכן שלא תוכל להזין את קוד ההתאמה מההודעה.</string>
+    <string name="adb_pairing_tutorial_content_notification">הודעה מ- Shizuku תעזור לך להשלים את ההתאמה.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">שימו לב שהצד השמאלי של האפשרות "ניפוי באגים אלחוטי" ניתן ללחיצה, לחיצה עליו תפתח דף חדש. רק הפעלת המתג מימין זו טעות.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[לפני אנדרואיד 11, נדרש חיבור למחשב כדי לאפשר ניפוי באגים אלחוטי.]]></string>
+    <string name="home_wireless_adb_view_guide_button">מדריך שלב אחר שלב</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku דורש גישה לרשת המקומית, אשר נשלטת על ידי הרשאות רשת.</string>
+    <string name="adb_pairing_button_grant_local_network">הענק הרשאות רשת מקומית</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">השבת את אופטימיזציית הסוללה עבור Shizuku במערכות מסוימות שאינן מאפשרות לאפליקציות לגשת לרשת כאשר הן אינן נראות, גם אם האפליקציה משתמשת בשירותי חזית כסטנדרט.</string>
+    <string name="settings_dynamic_color">בחירת צבע דינמית</string>
+    <string name="home_app_management_empty">עדיין אין אפליקציות מורשות</string>
+    <string name="home_adb_is_limited_title">עליך לנקוט בצעדים נוספים</string>
+    <string name="home_adb_is_limited_description">יצרן המכשיר שלך הגביל הרשאות ADB ואפליקציות המשתמשות ב- Shizuku לא יפעלו כראוי. \n\nבדרך כלל, ניתן להסיר מגבלה זו על ידי התאמת כמה אפשרויות ב"אפשרויות מפתחים". אנא קרא את העזרה כדי ללמוד כיצד. \n\nייתכן שתצטרך להפעיל מחדש את Shizuku כדי שהפעולה תיכנס לתוקף.</string>
+    <string name="about_reference"><![CDATA[פרויקט זה מתייחס לשינויים ב-Shizuku שביצע <b><a href="%1$s">פרויקט זה</a></b>]]></string>
 </resources>

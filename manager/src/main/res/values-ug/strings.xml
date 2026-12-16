@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Shizuku نى ئىشلىتىڭ</string>
+    <string name="permission_description">بۇ دېتالنىڭ Shizuku نى ئىشلىتىشىگە يول قويىدۇ.</string>
+    <string name="home_status_service_is_running">%1$sئىجرا بولۇۋاتىدۇ</string>
+    <string name="home_status_service_version">نەشرى%2$s,%1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[نەشرى%2$s,%1$s<br>نەشرىگە يېڭىلاشنى قايتا باشلاڭ%3$s]]></string>
+    <string name="home_status_service_not_running">%1$sئىجرا بولمايدۇ</string>
+    <string name="home_root_button_start">قوزغىتىش</string>
+    <string name="home_root_button_restart">قايتا قوزغىتىڭ</string>
+    <string name="home_root_title"><![CDATA[يىلتىز تارتقان ئۈسكۈنىدە بىۋاسىتە قوزغىتىڭ]]></string>
+    <string name="home_adb_title"><![CDATA[كومپيۇتېرىڭىزدا ADB نى ئىشلىتىشنى باشلاڭ]]></string>
+    <string name="home_adb_description"><![CDATA[يىلتىزى يوق ئۈسكۈنىلەرگە تېلېفوننى كومپيۇتېرغا ئۇلاپ ، ADB ئارقىلىق Shizuku نى قوزغىتالايسىز. ئۈسكۈنە قايتا قوزغالغاندىن كېيىن ، ئۇنى قايتا قىلىشىڭىز كېرەك.<b><a href=\"%1$s\">ياردەمنى ئوقۇڭ</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[يىلتىز تارتقان ئۈسكۈنىلەرگە تۆۋەندىكى كۇنۇپكىنى بېسىپ Shizuku نى بىۋاسىتە قوزغىتالايسىز. ئۇنىڭدىن باشقا ، Shizuku قوزغالغاندا ئاپتوماتىك قوزغىلىدۇ. ئەگەر ئۇ كۈچكە ئىگە بولمىسا ، سىستېمىڭىز ياكى ئۈچىنچى تەرەپ قوراللىرىنىڭ Shizuku نى چەكلەيدىغان ياكى چەكمەيدىغانلىقىنى تەكشۈرۈپ بېقىڭ. پايدىلانسىڭىز بولىدۇ%s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">كۆپەيتىلگەن</string>
+    <string name="home_adb_dialog_view_command_button_send">ئەۋەتىش</string>
+    <string name="home_adb_button_view_command">كۆرسەتمىلەرنى كۆرۈڭ</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* باشقا بەزى خاتىرىلەر بار ، ياردەمنى ئوقۇغانلىقىڭىزنى جەزملەشتۈرۈڭ.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$sزامانىۋى Shizuku قوللىمايدۇ</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[كونا ئۇسلۇب Shizuku 2019-يىلى 3-ئايدا ئەمەلدىن قالدۇرۇلدى ، بۇنىڭدىن باشقا ، Shizuku مىراس ئاندىرويىدنىڭ يېڭى نەشرىدە ئىشلىمەيدۇ.<p>تەلەپ قىلىڭ<b>%1$s</b>پروگراممېرلار يېڭىلايدۇ.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$sمىراس تەلەپ قىلىش Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b>زامانىۋى Shizuku نى قوللايدۇ ، ئەمما ئۇ مىراس Shizuku نى تەلەپ قىلىدۇ. بۇ بەلكىم Shizuku ئىجرا بولمىغاچقا ، Shizuku دېتالىدا تەكشۈرۈپ بېقىڭ.<p>كونا ئۇسلۇب Shizuku 2019-يىلى مارتتا ئەمەلدىن قالدۇرۇلدى.]]></string>
+    <string name="home_app_management_title">ئىلتىماس باشقۇرۇش</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[ھوقۇق بېرىلگەن%dقوللىنىشچان پروگراممىلار]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Shizuku نى تەلەپ قىلغان ياكى تەلەپ قىلغان ئەپلەر بۇ يەردە كۆرۈنىدۇ ، ھوقۇق بېرىلگەن ئەپلەرنى باشقۇرۇش ئۈچۈن چېكىڭ</string>
+    <string name="toast_copied_to_clipboard">%s\nچاپلاش تاختىسىغا كۆچۈرۈلگەن.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku نى ئېچىڭ</string>
+    <string name="action_about">ھەققىدە</string>
+    <string name="about_view_source_code"><![CDATA[مەۋجۇت%sمەنبە كودىنى كۆرۈش]]></string>
+    <string name="settings_title">تەڭشەش</string>
+    <string name="start_with_root_failed">يىلتىز ئىجازەتنامىسى بېرىلمىگەن ياكى ئۈسكۈنىنىڭ يىلتىزى بولمىغانلىقتىن مۇلازىمەتنى باشلىغىلى بولمايدۇ.</string>
+    <string name="notification_channel_service_status">مۇلازىمەت باشلاش ھالىتى</string>
+    <string name="notification_service_starting">Shizuku مۇلازىمىتى باشلىنىۋاتىدۇ ...</string>
+    <string name="notification_service_start_failed">Shizuku مۇلازىمىتىنى باشلىمىدى.</string>
+    <string name="notification_service_start_no_root">يىلتىز ئىمتىيازى تەلەپ قىلىنمىدى.</string>
+    <string name="notification_working">خىزمەتتە…</string>
+    <string name="settings_language">تىل</string>
+    <string name="settings_user_interface">كۆرۈنمە يۈزى</string>
+    <string name="settings_startup">قوزغىتىش</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB ئىجازەتنامىسى چەكلەنگەن</string>
+    <string name="app_management_dialog_adb_is_limited_message">ئۈسكۈنىڭىز ئىشلەپچىقارغۇچى ADB نىڭ ئىجازەتنامىسىنى چەكلىگەن بولۇشى مۇمكىن.&lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;بۇ ھۆججەت&lt;/a&gt;&lt;/b&gt;سىستېمىڭىزدا ھەل قىلىش چارىسى بولۇشى مۇمكىن.</string>
+    <string name="home_adb_button_view_help">ياردەمنى ئوقۇڭ</string>
+    <string name="dialog_cannot_open_browser_title">توركۆرگۈنى قوزغىتالمىدى</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b>چاپلاش تاختىسىغا كۆچۈرۈلگەن.]]></string>
+    <string name="home_learn_more_title">Shizuku نى چۈشىنىڭ</string>
+    <string name="home_learn_more_description">Shizuku ئارقىلىق قانداق تەرەققىي قىلىشنى ئۆگىنىۋېلىڭ</string>
+    <string name="app_management_item_summary_requires_root">* يىلتىز Shizuku سۈپىتىدە ئىجرا قىلىنىشى كېرەك</string>
+    <string name="settings_translation_contributors">تەرجىمە قىلغۇچى</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">تەرجىمىگە قاتنىشىڭ</string>
+    <string name="settings_translation_summary">بىزگە ياردەم قىلغىن%sتىلىڭىزغا تەرجىمە قىلىڭ</string>
+    <string name="dialog_adb_port">ئېغىز نومۇرى</string>
+    <string name="adb_pairing">جۈپ</string>
+    <string name="dialog_adb_pairing_title">ئۈسكۈنى بىلەن جۈپلەش</string>
+    <string name="dialog_adb_pairing_paring_code">جۈپلەش كودى</string>
+    <string name="starter">پروگراممىنى باشلاڭ</string>
+    <string name="dialog_adb_invalid_port">پورت نومۇرى 1 دىن 65535 گىچە بولغان پۈتۈن سان.</string>
+    <string name="home_wireless_adb_title"><![CDATA[سىمسىز چاتاق ئارقىلىق قوزغىتىش]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[ئاندىرويىد 11 ياكى ئۇنىڭدىن يۇقىرى نەشرىدە سىمسىز چاتاقنى قوزغىتىپ ، Shizuku نى ئۈسكۈنىڭىزدىن بىۋاسىتە قوزغىتالايسىز ، كومپيۇتېرغا ئۇلانماي ، ئالدى بىلەن تەكشۈرۈپ بېقىڭ<a href=\"%1$s\">باسقۇچلۇق يېتەكچى</a>.]]></string>
+    <string name="action_stop">Shizuku نى توختىتىڭ</string>
+    <string name="dialog_stop_message">Shizuku مۇلازىمەت توختىتىلىدۇ.</string>
+    <string name="paring_code_is_wrong">جۈپلىشىش كودى خاتا.</string>
+    <string name="cannot_connect_port">سىمسىز ھەل قىلىش مۇلازىمىتىگە ئۇلىنالمىدى.</string>
+    <string name="adb_pairing_requires_multi_window">ئالدى بىلەن بۆلۈش ئېكرانى (كۆپ كۆزنەك) ھالىتىنى كىرگۈزۈڭ.</string>
+    <string name="adb_error_key_store">سىمسىز چاتاق ئۈچۈن ئاچقۇچ ھاسىل قىلالمىدى.\nبۇ بەلكىم بۇ ئۈسكۈنىدىكى KeyStore مېخانىزىمىنىڭ بۇزۇلغانلىقىدىن بولۇشى مۇمكىن.</string>
+    <string name="adb_pair_required">ئالدى بىلەن جۈپلىشىش باسقۇچىدىن ئۆتۈڭ.</string>
+    <string name="adb_pairing_requires_multi_window_reason">بۇ سىستېما جۈپلىشىش دىئالوگىنىڭ ھەر ۋاقىت كۆرۈنۈشىنى تەلەپ قىلىدۇ ، بۆلۈش ئېكرانى ھالىتىنى ئىشلىتىش بۇ دېتال ۋە سىستېما دىئالوگىنى بىرلا ۋاقىتتا كۆرۈنۈشنىڭ بىردىنبىر ئۇسۇلى.</string>
+    <string name="dialog_adb_discovery">سىمسىز ھەل قىلىش مۇلازىمىتىنى ئىزدەش</string>
+    <string name="dialog_adb_discovery_message">«ئاچقۇچىلار تاللانمىلىرى» دىكى «سىمسىز ھەل قىلىش» ئىقتىدارىنى قوزغىتىڭ. تور ئۆزگەرگەندە «سىمسىز ھەل قىلىش» ئاپتوماتىك چەكلىنىدۇ.
+\n
+\nئەسكەرتىش: «ئاچقۇچىلار تاللانمىلىرى» ياكى «USB ھەل قىلىش» ياكى Shizuku توختىتىلىدۇ.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">داۋاملىق ئىزدىسىڭىز ، «سىمسىز ھەل قىلىش» نى چەكلەش ۋە قوزغىتىشنى سىناپ بېقىڭ.</string>
+    <string name="dialog_adb_pairing_discovery">ماسلاشتۇرۇش مۇلازىمىتىنى ئىزدەش</string>
+    <string name="dialog_wireless_adb_not_enabled">سىمسىز چاتاق قوزغىتىلمىدى.
+\nشۇنىڭغا دىققەت قىلىڭكى ، ئاندىرويىد 11 دىن بۇرۇن ، سىمسىز چاتاقنى قوزغىتىش ئۈچۈن كومپيۇتېر ئۇلىنىشى تەلەپ قىلىنغان.</string>
+    <string name="dialog_adb_pairing_message">جۈپلىشىشنى باشلاش ئۈچۈن تۆۋەندىكى باسقۇچلارنى بېسىڭ: «ئاچقۇچىلار تاللانمىلىرى - سىمسىز ھەل قىلىش - جۈپلىشىش كودى ئارقىلىق جۈپ ئۈسكۈنىلەر».
+\n
+\nجۈپلىشىش جەريانى باشلانغاندىن كېيىن ، جۈپلىشىش كودىنى كىرگۈزەلەيسىز.</string>
+    <string name="development_settings">ئاچقۇچىلار تاللانمىلىرى</string>
+    <string name="settings_start_on_boot_summary">يىلتىز تارتقان ئۈسكۈنىلەرگە نىسبەتەن Shizuku نى قوزغىتىشقا بولىدۇ</string>
+    <string name="settings_start_on_boot">قوزغىتىپ بېقىڭ</string>
+    <string name="permission_warning_template"><![CDATA[رۇخسەت قىلىش<b>%1$s</b>%2$s؟]]></string>
+    <string name="grant_dialog_button_allow_always">ھەمىشە رۇخسەت قىلىنىدۇ</string>
+    <string name="grant_dialog_button_deny">رەت قىلىش</string>
+    <string name="home_terminal_title">تېرمىنال دېتالىدا Shizuku نى ئىشلىتىش</string>
+    <string name="home_terminal_page_title">تېرمىنالدا ئىشلىتىڭ</string>
+    <string name="home_terminal_description">تېرمىنال دېتالىدا Shizuku ئارقىلىق بۇيرۇق ئىجرا قىلىڭ</string>
+    <string name="terminal_tutorial_1">ئالدى بىلەن ، ھۆججەتنى خالىغان ئورۇنغا چىقىرىڭ. ئىككى ھۆججەت تاپالايسىز ،%1$sۋە%2$s.</string>
+    <string name="terminal_tutorial_1_description">ئوخشاش ھۆججەتتىكى ھۆججەتلەر تاللانغان ھۆججەت قىسقۇچتا ئاللىبۇرۇن مەۋجۇت بولسا ، ئۇلار ئۆچۈرۈلىدۇ.\n\nئېكسپورت ئىقتىدارى SAF (ساقلاش زىيارەت رامكىسى) نى ئىشلىتىدۇ.</string>
+    <string name="terminal_export_files">ھۆججەت چىقىرىش</string>
+    <string name="terminal_tutorial_2">ئاندىن ھەر قانداق تېكىست تەھرىرلىگۈچنى ئىشلىتىپ ئېچىڭ ۋە تەھرىرلەڭ%1$s.</string>
+    <string name="terminal_tutorial_2_description">مەسىلەن ، خالىسىڭىز%1$sShizuku نى ئىشلەتكەندە ئالماشتۇرۇشىڭىز كېرەك%2$sبىلەن ئالماشتۇرۇڭ%3$s(%4$sھەئە%1$sبوغچا ئىسمى).</string>
+    <string name="terminal_tutorial_3">ئاخىرىدا ، ھۆججەتنى تېرمىنال پروگراممىسى زىيارەت قىلالايدىغان ئورۇنغا ئىشلىتەلەيسىز%1$sShizuku ئارقىلىق بۇيرۇق ئىجرا قىلىش.</string>
+    <string name="terminal_tutorial_3_description">بەزى ئۇسۇللار: ئىجازەتنامە ئىجرا قىلىش%1$sۋە ئۇنى قوشۇڭ%2$s، بىۋاسىتە ئىشلىتەلەيسىز%1$s.</string>
+    <string name="rish_description"><![CDATA[
+pass%1$s، سىز ھەر قانداق تېرمىنال قوللىنىشچان پروگراممىسىدىن Shizuku باشقۇرىدىغان قېپىغا ئۇلىنالايسىز ۋە ئۆز-ئارا تەسىر كۆرسىتەلەيسىز.
+<p>مۇناسىۋەتلىك%1$sئۇنى قانداق ئىشلىتىش ، چېكىپ ھۆججەتنى ئوقۇڭ.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Shizuku نى ئۈسكۈنىڭىز بىلەن ماسلاشتۇرۇڭ</string>
+    <string name="adb_pairing_tutorial_content_steps">«ئاچقۇچىلار تاللانمىلىرى - سىمسىز ھەل قىلىش» نى كىرگۈزۈڭ. «كود بىلەن ئۈسكۈنىنى جۈپلەش» نى چېكىڭ ، ئالتە خانىلىق كودنى كۆرىسىز.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">قوشۇشنى تاماملاش ئۈچۈن ئۇقتۇرۇشقا كود كىرگۈزۈڭ.</string>
+    <string name="adb_pairing_tutorial_content_finish">Shizuku غا قايتىپ Shizuku نى باشلاڭ.</string>
+    <string name="notification_channel_adb_pairing">سىمسىز چاتاق جۈپلەش</string>
+    <string name="notification_adb_pairing_input_paring_code">جۈپلەش كودىنى كىرگۈزۈڭ</string>
+    <string name="notification_adb_pairing_searching_for_service_title">ماسلاشتۇرۇش مۇلازىمىتىنى ئىزدەش</string>
+    <string name="notification_adb_pairing_service_found_title">ماسلاشتۇرۇش مۇلازىمىتى تېپىلدى</string>
+    <string name="notification_adb_pairing_stop_searching">ئىزدەشنى توختىتىڭ</string>
+    <string name="notification_adb_pairing_working_title">جۈپلىشىش ئىلگىرى سۈرۈلدى</string>
+    <string name="notification_adb_pairing_succeed_title">جۈپلىشىش مۇۋەپپەقىيەتلىك</string>
+    <string name="notification_adb_pairing_succeed_text">سىز ھازىر Shizuku مۇلازىمىتىنى باشلىيالايسىز.</string>
+    <string name="notification_adb_pairing_failed_title">جۈپلىشىش مەغلۇب بولدى</string>
+    <string name="notification_adb_pairing_retry">قايتا سىناڭ</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">جۈپلىشىش جەريانى سىزدىن Shizuku نىڭ ئۇقتۇرۇشى بىلەن ئارىلىشىشىڭىزنى تەلەپ قىلىدۇ ، Shizuku نىڭ ئۇقتۇرۇش يوللىشىغا يول قويۇڭ.</string>
+    <string name="notification_settings">ئۇقتۇرۇش تەڭشىكى</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS ئىشلەتكۈچىلەر سىستېما تەڭشىكىدىكى «ئۇقتۇرۇش ۋە ھالەت بالدىقى - ئۇقتۇرۇش كۆرسىتىش تەڭشىكى» دىن ئۇقتۇرۇش ئۇسلۇبىنى «يەرلىك ئۇسلۇب» قا ئۆزگەرتىشى كېرەك.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">بولمىسا ، ئۇقتۇرۇشتىن جۈپ كودنى كىرگۈزەلمەسلىكىڭىز مۇمكىن.</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku نىڭ ئۇقتۇرۇشى سىزنىڭ جۈپلىشىشنى تاماملىشىڭىزغا ياردەم بېرىدۇ.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">شۇنىڭغا دىققەت قىلىڭكى ، «سىمسىز ھەل قىلىش» تاللانمىسىنىڭ سول تەرىپىنى چېكىشكە بولىدۇ ، ئۇنى باسسىڭىز يېڭى بەت ئېچىلىدۇ. ئوڭ تەرەپتىكى ۋىكليۇچاتېلنى ئاچسىڭىزلا خاتالىق.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[ئاندىرويىد 11 دىن بۇرۇن ، سىمسىز چاتاقنى قوزغىتىش ئۈچۈن كومپيۇتېرغا ئۇلىنىش تەلەپ قىلىنغان.]]></string>
+    <string name="home_wireless_adb_view_guide_button">باسقۇچلۇق يېتەكچى</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku تور ئىجازەتنامىسى ئارقىلىق كونترول قىلىنىدىغان يەرلىك تورنى زىيارەت قىلىشنى تەلەپ قىلىدۇ.</string>
+    <string name="adb_pairing_button_grant_local_network">يەرلىك تور ئىجازەتنامىسى بېرىڭ</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">بەزى سىستېمىلاردا Shizuku نىڭ باتارېيەنى ئەلالاشتۇرۇشنى چەكلەڭ ، گەرچە بۇ دېتال ئالدىنقى مۇلازىمەتنى ئۆلچەملىك ئىشلەتسىمۇ ، كۆرۈنمەيدىغان ۋاقىتتا ئەپلەرنىڭ تورغا چىقىشىغا يول قويمايدۇ.</string>
+    <string name="settings_dynamic_color">ھەرىكەتچان رەڭ تاللاش</string>
+    <string name="home_app_management_empty">تېخى ھوقۇق بېرىلگەن ئىلتىماس يوق</string>
+    <string name="home_adb_is_limited_title">قوشۇمچە قەدەملەرنى بېسىشىڭىز كېرەك</string>
+    <string name="home_adb_is_limited_description">ئۈسكۈنىڭىز ئىشلەپچىقارغۇچى ADB ئىجازەتنامىسىنى چەكلىدى ، Shizuku نى ئىشلىتىپ ئەپلەر نورمال ئىشلىمەيدۇ.\n\nئادەتتە ئاچقۇچىلار تاللانمىلىرىدىكى بەزى تاللاشلارنى تەڭشەش ئارقىلىق بۇ چەكلىمىنى بىكار قىلغىلى بولىدۇ. قانداق ئۆگەنمەكچى بولسىڭىز ياردەمنى ئوقۇڭ.\n\nمەشغۇلاتنىڭ كۈچكە ئىگە بولۇشى ئۈچۈن Shizuku نى قايتا قوزغىتىشىڭىز مۇمكىن.</string>
+    <string name="about_reference"><![CDATA[بۇ قۇرۇلما Shizuku دا <b><a href="%1$s">بۇ قۇرۇلما</a></b> تەرىپىدىن قىلىنغان ئۆزگىرىشلەرگە ئاساسەن]]></string>
+</resources>

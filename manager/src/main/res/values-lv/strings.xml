@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Izmantojiet Shizuku</string>
+    <string name="permission_description">Ļauj lietotnei izmantot Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s darbojas</string>
+    <string name="home_status_service_version">Versija %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Versija %2$s, %1$s<br>Sāciet vēlreiz, lai jauninātu uz versiju %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s nedarbojas</string>
+    <string name="home_root_button_start">palaist</string>
+    <string name="home_root_button_restart">Restartēt</string>
+    <string name="home_root_title"><![CDATA[Palaidiet tieši ierīcē ar sakņu sistēmu]]></string>
+    <string name="home_adb_title"><![CDATA[Sāciet lietot ADB savā datorā]]></string>
+    <string name="home_adb_description"><![CDATA[Ierīcēm bez root varat savienot tālruni ar datoru un izmantot ADB, lai palaistu Shizuku. Ja pēc ierīces restartēšanas tas ir jādara vēlreiz, lūdzu, <b><a href=\"%1$s\">izlasiet palīdzību</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Sakņotām ierīcēm varat noklikšķināt uz tālāk esošās pogas, lai tieši palaistu Shizuku. Turklāt Shizuku var palaist automātiski palaišanas laikā. Ja tas nestājas spēkā, lūdzu, pārbaudiet, vai jūsu sistēma vai trešās puses rīki neierobežo Shizuku. Varat atsaukties uz %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">kopiju</string>
+    <string name="home_adb_dialog_view_command_button_send">nosūtīt</string>
+    <string name="home_adb_button_view_command">Skatiet instrukcijas</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Ir arī dažas citas piezīmes. Lūdzu, noteikti izlasiet palīdzību.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s neatbalsta mūsdienu Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Vecā Shizuku darbība tika pārtraukta 2019. gada martā. Turklāt vecā Shizuku versija nedarbosies jaunākās Android versijās. <p>Lūdzu, jautājiet <b>%1$s</b> izstrādātājam atjauninājumu.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s pieprasa Old Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> atbalsta mūsdienu Shizuku, taču tas pieprasa veco Shizuku. Tas var būt tāpēc, ka Shizuku nedarbojas. Lūdzu, pārbaudiet Shizuku lietotnē. <p>Vecā Shizuku darbība tika pārtraukta 2019. gada martā.]]></string>
+    <string name="home_app_management_title">Lietojumprogrammu pārvaldība</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[Atļautas %d lietotnes]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Šeit tiks parādītas lietotnes, kuras ir pieprasījušas vai pieprasījušas Shizuku. Pieskarieties, lai pārvaldītu autorizētās lietotnes</string>
+    <string name="toast_copied_to_clipboard">%s\nir kopēts starpliktuvē.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Atveriet Shizuku</string>
+    <string name="action_about">par</string>
+    <string name="about_view_source_code"><![CDATA[Skatiet avota kodu vietnē %s]]></string>
+    <string name="settings_title">izveidot</string>
+    <string name="start_with_root_failed">Pakalpojumu nevar palaist, jo nav piešķirtas root atļaujas vai ierīcei nav root atļaujas.</string>
+    <string name="notification_channel_service_status">Pakalpojuma palaišanas statuss</string>
+    <string name="notification_service_starting">Shizuku serviss sākas...</string>
+    <string name="notification_service_start_failed">Neizdevās palaist Shizuku pakalpojumu.</string>
+    <string name="notification_service_start_no_root">Saknes privilēģiju pieprasījums neizdevās.</string>
+    <string name="notification_working">Darbā…</string>
+    <string name="settings_language">valodu</string>
+    <string name="settings_user_interface">Interfeisa izskats</string>
+    <string name="settings_startup">palaist</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB atļaujas ir ierobežotas</string>
+    <string name="app_management_dialog_adb_is_limited_message">Visticamāk, jūsu ierīces ražotājs ir ierobežojis ADB atļaujas. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Šajā dokumentā&lt;/a&gt;&lt;/b&gt; var būt risinājums jūsu sistēmai.</string>
+    <string name="home_adb_button_view_help">Izlasiet palīdzību</string>
+    <string name="dialog_cannot_open_browser_title">Nevar palaist pārlūkprogrammu</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> ir kopēts starpliktuvē.]]></string>
+    <string name="home_learn_more_title">Saprast Shizuku</string>
+    <string name="home_learn_more_description">Uzziniet, kā attīstīties kopā ar Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku ir jāizpilda kā root</string>
+    <string name="settings_translation_contributors">Tulkošanas līdzstrādnieks</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Piedalīties tulkošanā</string>
+    <string name="settings_translation_summary">Palīdziet mums iztulkot %s jūsu valodā</string>
+    <string name="dialog_adb_port">porta numurs</string>
+    <string name="adb_pairing">pāri</string>
+    <string name="dialog_adb_pairing_title">Savienot pārī ar ierīci</string>
+    <string name="dialog_adb_pairing_paring_code">savienošanas pārī kods</string>
+    <string name="starter">Sāciet programmu</string>
+    <string name="dialog_adb_invalid_port">Porta numurs ir vesels skaitlis no 1 līdz 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Palaidiet, izmantojot bezvadu atkļūdošanu]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Operētājsistēmā Android 11 vai jaunākā versijā varat iespējot bezvadu atkļūdošanu un palaist Shizuku tieši no savas ierīces, neveidojot savienojumu ar datoru. Vispirms skatiet <a href=\"%1$s\">detalizēto rokasgrāmatu</a>.]]></string>
+    <string name="action_stop">Pārtraukt Shizuku</string>
+    <string name="dialog_stop_message">Shizuku serviss tiks pārtraukts.</string>
+    <string name="paring_code_is_wrong">Nepareizs savienošanas pārī kods.</string>
+    <string name="cannot_connect_port">Nevar izveidot savienojumu ar bezvadu atkļūdošanas pakalpojumu.</string>
+    <string name="adb_pairing_requires_multi_window">Lūdzu, vispirms ievadiet dalītā ekrāna (vairāku logu) režīmu.</string>
+    <string name="adb_error_key_store">Nevar ģenerēt bezvadu atkļūdošanas atslēgu. \nTas var būt tāpēc, ka šajā ierīcē ir bojāts KeyStore mehānisms.</string>
+    <string name="adb_pair_required">Lūdzu, vispirms veiciet savienošanas pārī darbības.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Sistēma pieprasa, lai dialoglodziņš savienošanai pārī vienmēr būtu redzams, un dalītā ekrāna režīma izmantošana ir vienīgais veids, kā padarīt šo lietotni un sistēmas dialoglodziņu redzamu vienlaikus.</string>
+    <string name="dialog_adb_discovery">Tiek meklēti bezvadu atkļūdošanas pakalpojumi</string>
+    <string name="dialog_adb_discovery_message">Lūdzu, iespējojiet funkciju "Bezvadu atkļūdošana" sadaļā "Izstrādātāja opcijas". "Bezvadu atkļūdošana" tiek automātiski atspējota, mainoties tīklam.
+\n
+\nPiezīme. Lūdzu, neatspējojiet "Izstrādātāja opcijas" vai "USB atkļūdošanu", pretējā gadījumā Shizuku darbība tiks apturēta.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ja turpināsiet meklēšanu, mēģiniet atspējot un iespējot "Bezvadu atkļūdošanu".</string>
+    <string name="dialog_adb_pairing_discovery">Meklējam partneru pakalpojumus</string>
+    <string name="dialog_wireless_adb_not_enabled">Bezvadu atkļūdošana nav iespējota.
+\nLūdzu, ņemiet vērā, ka pirms operētājsistēmas Android 11 ir jābūt savienotam ar datoru, lai iespējotu bezvadu atkļūdošanu.</string>
+    <string name="dialog_adb_pairing_message">Lūdzu, veiciet tālāk norādītās darbības, lai sāktu savienošanu pārī: "Izstrādātāja opcijas — bezvadu atkļūdošana — savienojiet pārī ierīci, izmantojot savienošanas kodu".
+\n
+\nKad sāksies savienošanas pārī process, varēsiet ievadīt savienošanas kodu.</string>
+    <string name="development_settings">Izstrādātāja iespējas</string>
+    <string name="settings_start_on_boot_summary">Sakņotām ierīcēm Shizuku var palaist sāknēšanas laikā</string>
+    <string name="settings_start_on_boot">Mēģiniet palaist</string>
+    <string name="permission_warning_template"><![CDATA[Vai atļaut <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">vienmēr atļauts</string>
+    <string name="grant_dialog_button_deny">noraidīt</string>
+    <string name="home_terminal_title">Shizuku izmantošana termināļa lietotnē</string>
+    <string name="home_terminal_page_title">Izmanto terminālī</string>
+    <string name="home_terminal_description">Palaidiet komandas, izmantojot Shizuku termināļa lietotnē</string>
+    <string name="terminal_tutorial_1">Vispirms eksportējiet failu uz jebkuru vietu, kuru vēlaties. Jūs atradīsit divus failus: %1$s un %2$s.</string>
+    <string name="terminal_tutorial_1_description">Ja atlasītajā mapē jau ir faili ar tādu pašu nosaukumu, tie tiks dzēsti. \n\nEksportēšanas funkcija izmanto SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Eksportēt failu</string>
+    <string name="terminal_tutorial_2">Pēc tam izmantojiet jebkuru teksta redaktoru, lai atvērtu un rediģētu %1$s.</string>
+    <string name="terminal_tutorial_2_description">Piemēram, ja vēlaties izmantot Shizuku programmā %1$s, aizstājiet %2$s ar %3$s (%4$s ir %1$s pakotnes nosaukums).</string>
+    <string name="terminal_tutorial_3">Visbeidzot, pārvietojot failu uz vietu, kur termināļa lietojumprogramma var tam piekļūt, varat izmantot %1$s, lai palaistu komandas, izmantojot Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Daži padomi. Piešķiriet izpildes atļauju %1$s un pievienojiet to %2$s, un jūs varēsiet lietot %1$s tieši.</string>
+    <string name="rish_description"><![CDATA[
+caurlaide%1$s, varat izveidot savienojumu ar čaulu, ko vada Shizuku, un mijiedarboties ar to no jebkuras termināļa lietojumprogrammas.
+<p>saistīti%1$sKā to izmantot, noklikšķiniet, lai izlasītu dokumentu.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Savienojiet pārī Shizuku ar savu ierīci</string>
+    <string name="adb_pairing_tutorial_content_steps">Ievadiet "Izstrādātāja opcijas — bezvadu atkļūdošana". Pieskarieties vienumam Savienot ierīci pārī ar kodu, un tiks parādīts sešciparu kods.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Ievadiet kodu paziņojumā, lai pabeigtu savienošanu pārī.</string>
+    <string name="adb_pairing_tutorial_content_finish">Atgriezieties Shizuku un aktivizējiet Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Bezvadu atkļūdošanas savienošana pārī</string>
+    <string name="notification_adb_pairing_input_paring_code">Ievadiet kodu savienošanai pārī</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Meklējam partneru pakalpojumus</string>
+    <string name="notification_adb_pairing_service_found_title">Atrasts atbilstošs pakalpojums</string>
+    <string name="notification_adb_pairing_stop_searching">Pārtraukt meklēšanu</string>
+    <string name="notification_adb_pairing_working_title">Notiek savienošana pārī</string>
+    <string name="notification_adb_pairing_succeed_title">Savienošana pārī veiksmīga</string>
+    <string name="notification_adb_pairing_succeed_text">Tagad varat sākt pakalpojumu Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">Savienošana pārī neizdevās</string>
+    <string name="notification_adb_pairing_retry">Mēģiniet vēlreiz</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Lai izveidotu savienojumu pārī, jums ir jāsazinās ar Shizuku paziņojumiem. Lūdzu, ļaujiet Shizuku publicēt paziņojumus.</string>
+    <string name="notification_settings">Paziņojumu iestatījumi</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS lietotājiem sistēmas iestatījumos ir jāpārslēdz paziņojumu stils uz “native style” no “Paziņojumi un statusa josla — paziņojumu displeja iestatījumi”.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Pretējā gadījumā, iespējams, nevarēsiet ievadīt pārī savienošanas kodu no paziņojuma.</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku paziņojums palīdzēs pabeigt savienošanu pārī.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Ņemiet vērā, ka opcijas "Bezvadu atkļūdošana" kreisajā pusē var noklikšķināt, noklikšķinot uz tās, tiks atvērta jauna lapa. Vienkārši ieslēdzot slēdzi labajā pusē, ir kļūda.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Pirms operētājsistēmas Android 11, lai iespējotu bezvadu atkļūdošanu, bija nepieciešams savienojums ar datoru.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Soli pa solim ceļvedis</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku pieprasa piekļuvi vietējam tīklam, ko kontrolē tīkla atļaujas.</string>
+    <string name="adb_pairing_button_grant_local_network">Piešķiriet vietējā tīkla atļaujas</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Atspējojiet akumulatora optimizāciju pakalpojumam Shizuku dažās sistēmās, kas neļauj lietotnēm piekļūt tīklam, kad tas ir neredzams, pat ja lietotne standarta veidā izmanto priekšplāna pakalpojumus.</string>
+    <string name="settings_dynamic_color">Dinamiskā krāsu izvēle</string>
+    <string name="home_app_management_empty">Vēl nav autorizētu pieteikumu</string>
+    <string name="home_adb_is_limited_title">Jums jāveic papildu darbības</string>
+    <string name="home_adb_is_limited_description">Jūsu ierīces ražotājs ir ierobežojis ADB atļaujas, un lietotnes, kas izmanto Shizuku, nedarbosies pareizi. \n\nParasti šo ierobežojumu var atcelt, pielāgojot dažas opcijas sadaļā Izstrādātāja opcijas. Lūdzu, izlasiet palīdzību, lai uzzinātu, kā to izdarīt. \n\nLai darbība stātos spēkā, iespējams, būs jārestartē Shizuku.</string>
+    <string name="about_reference"><![CDATA[Šis projekts atsaucas uz izmaiņām Shizuku, ko veicis <b><a href="%1$s">šis projekts</a></b>]]></string>
+</resources>

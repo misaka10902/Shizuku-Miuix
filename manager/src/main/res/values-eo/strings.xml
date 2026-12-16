@@ -1,3 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="settings_black_night_theme">Nigra nokta etoso</string> <string name="settings_user_interface">Aspekto</string> <string name="settings_language">Lingvo</string> <string name="settings_title">Agordoj</string> <string name="home_learn_more_title">Lerni Shizuku</string> <plurals name="home_app_management_authorized_apps_count"> <item quantity="one">Rajtigis %d aplikaĵon</item> <item quantity="other">Rajtigis %d aplikaĵojn</item> </plurals> <string name="home_root_button_start">Komenci</string> <string name="development_settings">Programistaj opcioj</string> <string name="home_adb_dialog_view_command_button_send">Sendi</string> <string name="home_adb_dialog_view_command_copy_button">Kopii</string> <string name="home_adb_button_view_command">Vidi komandon</string> <string name="home_adb_button_view_help">Legi helpon</string> <string name="home_adb_title">Konektu al komputilo por komenci</string> <string name="home_status_service_version">Versio %2$s, %1$s</string> <string name="home_status_service_not_running">%1$s ne estas funkcianta</string> <string name="home_status_service_is_running">%1$s estas funkcianta</string> <string name="translation_contributors">JakubFabijan</string>
+<resources>
+    <string name="permission_label">Uzu Shizuku</string>
+    <string name="permission_description">Permesas al la aplikaĵo uzi Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s estas funkcianta</string>
+    <string name="home_status_service_version">Versio %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Versio %2$s, %1$s<br>Rekomencu por ĝisdatigi al versio %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s ne estas funkcianta</string>
+    <string name="home_root_button_start">Komenci</string>
+    <string name="home_root_button_restart">Rekomencu</string>
+    <string name="home_root_title"><![CDATA[Lanĉu rekte sur enradikiĝinta aparato]]></string>
+    <string name="home_adb_title"><![CDATA[Komencu uzi ADB en via komputilo]]></string>
+    <string name="home_adb_description"><![CDATA[Por aparatoj sen radiko, vi povas konekti la telefonon al la komputilo kaj uzi ADB por komenci Shizuku. Se vi devas fari ĝin denove post rekomenco de la aparato, bonvolu <b><a href=\"%1$s\">legi la helpon</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Por enradikiĝintaj aparatoj, vi povas klaki la suban butonon por komenci Shizuku rekte. Krome, Shizuku povas komenci aŭtomate dum ekfunkciigo. Se ĝi ne efikas, bonvolu kontroli ĉu via sistemo aŭ triaj iloj limigas Shizuku. Vi povas raporti al %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Kopii</string>
+    <string name="home_adb_dialog_view_command_button_send">Sendi</string>
+    <string name="home_adb_button_view_command">Vidi komandon</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Estas kelkaj aliaj notoj, bonvolu certigi, ke vi legis la helpon.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s ne subtenas modernan Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[La malnova Shizuku estis malrekomendita en marto 2019. Aldone, la malnova Shizuku ne funkcios en pli novaj versioj de Android. <p>Bonvolu peti ĝisdatigon al la programisto de <b>%1$s</b>.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s petas Old Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> subtenas modernan Shizuku, sed ĝi petas malnovan Shizuku. Ĉi tio povas esti ĉar Shizuku ne funkcias, bonvolu kontroli ene de la Shizuku-apo. <p>Malnova Shizuku estis malrekomendita en marto 2019.]]></string>
+    <string name="home_app_management_title">Administrado de aplikaĵoj</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d aplikaĵoj rajtigitaj]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Aplikoj kiuj petis aŭ postulis Shizuku aperos ĉi tie, premu por administri rajtigitajn programojn</string>
+    <string name="toast_copied_to_clipboard">%s\nestas kopiita al la tondujo.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Malfermu Shizuku</string>
+    <string name="action_about">pri</string>
+    <string name="about_view_source_code"><![CDATA[Vidu fontkodon ĉe %s]]></string>
+    <string name="settings_title">Agordoj</string>
+    <string name="start_with_root_failed">La servo ne povas esti komencita ĉar radikaj permesoj ne estis donitaj aŭ la aparato ne havas radikon.</string>
+    <string name="notification_channel_service_status">Servo-komenca stato</string>
+    <string name="notification_service_starting">Shizuku-servo komenciĝas...</string>
+    <string name="notification_service_start_failed">Malsukcesis lanĉi Shizuku-servon.</string>
+    <string name="notification_service_start_no_root">Peto pri radikprivilegioj malsukcesis.</string>
+    <string name="notification_working">Ĉe laboro…</string>
+    <string name="settings_language">Lingvo</string>
+    <string name="settings_user_interface">Aspekto</string>
+    <string name="settings_startup">starti</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB-permesoj limigitaj</string>
+    <string name="app_management_dialog_adb_is_limited_message">Plej verŝajne, la fabrikanto de via aparato limigis la permesojn de ADB. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Ĉi tiu dokumento&lt;/a&gt;&lt;/b&gt; eble havas solvon por via sistemo.</string>
+    <string name="home_adb_button_view_help">Legi helpon</string>
+    <string name="dialog_cannot_open_browser_title">Ne eblas lanĉi retumilon</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> estis kopiita al la tondujo.]]></string>
+    <string name="home_learn_more_title">Lerni Shizuku</string>
+    <string name="home_learn_more_description">Lernu kiel disvolvi kun Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku devas esti ekzekutita kiel radiko</string>
+    <string name="settings_translation_contributors">Traduka Kontribuanto</string>
+    <string name="translation_contributors">JakubFabijan</string>
+    <string name="settings_translation">Partoprenu en tradukado</string>
+    <string name="settings_translation_summary">Helpu nin traduki %s en vian lingvon</string>
+    <string name="dialog_adb_port">havennumero</string>
+    <string name="adb_pairing">paro</string>
+    <string name="dialog_adb_pairing_title">Parigi kun aparato</string>
+    <string name="dialog_adb_pairing_paring_code">parigkodo</string>
+    <string name="starter">Komencu la programon</string>
+    <string name="dialog_adb_invalid_port">La havennumero estas entjero de 1 ĝis 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Lanĉi per sendrata elpurigado]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Sur Android 11 aŭ pli alta, vi povas ebligi sendratan sencimigon kaj lanĉi Shizuku rekte de via aparato sen konektiĝi al komputilo, unue kontrolu la <a href=\"%1$s\">paŝa gvidilon</a>.]]></string>
+    <string name="action_stop">Haltu Shizuku</string>
+    <string name="dialog_stop_message">Shizuku-servo estos ĉesigita.</string>
+    <string name="paring_code_is_wrong">Malĝusta parigkodo.</string>
+    <string name="cannot_connect_port">Ne eblas konektiĝi al sendrata sencimiga servo.</string>
+    <string name="adb_pairing_requires_multi_window">Bonvolu unue enigi dividitan ekranan (multfenestron) reĝimon.</string>
+    <string name="adb_error_key_store">Ne eblas generi ŝlosilon por sendrata sencimigo. \nTio povas esti ĉar la mekanismo de KeyStore sur ĉi tiu aparato estas rompita.</string>
+    <string name="adb_pair_required">Bonvolu unue trapasi la parigajn paŝojn.</string>
+    <string name="adb_pairing_requires_multi_window_reason">La sistemo postulas, ke la kunigdialogo estu videbla ĉiam, kaj uzi disig-ekranan reĝimon estas la nura maniero fari ambaŭ ĉi tiun programon kaj la sisteman dialogon videblaj samtempe.</string>
+    <string name="dialog_adb_discovery">Serĉante sendratajn sencimigajn servojn</string>
+    <string name="dialog_adb_discovery_message">Bonvolu ebligi la funkcion "Sendrara Sencimigado" en "Ebloj por programistoj". "Sendrata Sencimigado" estas aŭtomate malŝaltita kiam la reto ŝanĝiĝas.
+\n
+\nNoto: Bonvolu ne malŝalti "Ellaboranto-Opcioj" aŭ "USB-Elpurigado", alie Shizuku estos ĉesigita.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Se vi daŭre serĉas, provu malŝalti kaj ebligi "Sendratan Sencimigon".</string>
+    <string name="dialog_adb_pairing_discovery">Serĉante parigajn servojn</string>
+    <string name="dialog_wireless_adb_not_enabled">Sendrata elpurigado ne estas ebligita.
+\nBonvolu noti, ke antaŭ Android 11, komputilo devas esti konektita por ebligi sendratan sencimigon.</string>
+    <string name="dialog_adb_pairing_message">Bonvolu sekvi la paŝojn sube por komenci parigon: "Ellaboranto-Ebloj - Senkabla Sencimigado - Parigi Aparato Uzanta Parigkodon".
+\n
+\nIam la kunigprocezo komenciĝas, vi povos enigi la kunigkodon.</string>
+    <string name="development_settings">Programistaj opcioj</string>
+    <string name="settings_start_on_boot_summary">Por enradikiĝintaj aparatoj, Shizuku povas esti komencita ĉe lanĉo</string>
+    <string name="settings_start_on_boot">Provu ekbruligi</string>
+    <string name="permission_warning_template"><![CDATA[Ĉu permesi <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">ĉiam permesite</string>
+    <string name="grant_dialog_button_deny">malakcepti</string>
+    <string name="home_terminal_title">Uzante Shizuku en fina programo</string>
+    <string name="home_terminal_page_title">Uzu en terminalo</string>
+    <string name="home_terminal_description">Rulu komandojn per Shizuku en la Terminala aplikaĵo</string>
+    <string name="terminal_tutorial_1">Unue, eksportu la dosieron al iu ajn loko, kiun vi volas. Vi trovos du dosierojn, %1$s kaj %2$s.</string>
+    <string name="terminal_tutorial_1_description">Se dosieroj kun la sama nomo jam ekzistas en la elektita dosierujo, ili estos forigitaj. \n\nLa eksporta funkcio uzas SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Eksporti dosieron</string>
+    <string name="terminal_tutorial_2">Poste, uzu ajnan tekstredaktilon por malfermi kaj redakti %1$s.</string>
+    <string name="terminal_tutorial_2_description">Ekzemple, se vi volas uzi Shizuku en %1$s, vi devus anstataŭigi %2$s per %3$s (%4$s estas la paknomo de %1$s).</string>
+    <string name="terminal_tutorial_3">Fine, movante la dosieron al loko kie la Terminala aplikaĵo povas aliri ĝin, vi povas uzi %1$s por ruli komandojn per Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Kelkaj konsiletoj: Donu ekzekutpermeson al %1$s kaj aldonu ĝin al %2$s kaj vi povos uzi %1$s rekte.</string>
+    <string name="rish_description"><![CDATA[
+pasi%1$s, vi povas konekti kaj interagi kun la ŝelo prizorgita de Shizuku de iu ajn fina aplikaĵo.
+<p>rilataj%1$sKiel uzi ĝin, alklaku por legi la dokumenton.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Parigu Shizuku kun via aparato</string>
+    <string name="adb_pairing_tutorial_content_steps">Enigu "Ellaboranto-Ebloj - Sendrata Sencimigado". Frapu "Parigi aparaton kun kodo" kaj vi vidos sesciferan kodon.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Enigu la kodon en la sciigo por kompletigi parigon.</string>
+    <string name="adb_pairing_tutorial_content_finish">Reiru al Shizuku kaj aktivigu Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Sendrata sencimiga parigo</string>
+    <string name="notification_adb_pairing_input_paring_code">Enigu kunigkodon</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Serĉante parigajn servojn</string>
+    <string name="notification_adb_pairing_service_found_title">Kongrua servo trovita</string>
+    <string name="notification_adb_pairing_stop_searching">Ĉesu serĉon</string>
+    <string name="notification_adb_pairing_working_title">Parigo en progreso</string>
+    <string name="notification_adb_pairing_succeed_title">Paro sukcesa</string>
+    <string name="notification_adb_pairing_succeed_text">Vi nun povas komenci la servon Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">Parigo malsukcesis</string>
+    <string name="notification_adb_pairing_retry">Provu denove</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">La kunigprocezo postulas vin interagi kun la sciigoj de Shizuku, bonvolu permesi al Shizuku afiŝi sciigojn.</string>
+    <string name="notification_settings">Sciigaj agordoj</string>
+    <string name="adb_pairing_tutorial_content_miui">Uzantoj de Xiaomi HyperOS devas ŝanĝi la sciigan stilon al "denaska stilo" de "Avizoj kaj Statusbreto - Sciigo-Agordoj" en la sistemaj agordoj.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Alie, vi eble ne povos enigi la parigkodon de la sciigo.</string>
+    <string name="adb_pairing_tutorial_content_notification">Sciigo de Shizuku helpos vin kompletigi la parigon.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Notu, ke la maldekstra flanko de la opcio "Sendrara Sencimigo" estas klakebla, alklakante ĝin malfermos novan paĝon. Nur ŝalti la ŝaltilon dekstren estas eraro.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Antaŭ Android 11, konekto al komputilo estis postulata por ebligi sendratan sencimigon.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Paŝo-post-paŝa gvidilo</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku postulas aliron al la loka reto, kiu estas kontrolita per retaj permesoj.</string>
+    <string name="adb_pairing_button_grant_local_network">Donu lokajn retajn permesojn</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Malebligu Bateria Optimumigo por Shizuku en iuj sistemoj, kiuj ne permesas al aplikaĵoj aliri la reton kiam nevideblaj, eĉ se la aplikaĵo uzas antaŭplanajn servojn kiel normo.</string>
+    <string name="settings_dynamic_color">Dinamika kolora elekto</string>
+    <string name="home_app_management_empty">Ankoraŭ neniuj rajtigitaj aplikoj</string>
+    <string name="home_adb_is_limited_title">Vi devas fari pliajn paŝojn</string>
+    <string name="home_adb_is_limited_description">Via aparato-fabrikisto limigis ADB-permesojn kaj aplikaĵoj uzantaj Shizuku ne funkcios ĝuste. \n\nKutime, ĉi tiu limigo povas esti nuligita per alĝustigo de iuj opcioj en "Ellaboranto-Ebloj". Bonvolu legi la helpon por lerni kiel. \n\nVi eble bezonos rekomenci Shizuku por ke la operacio efektiviĝu.</string>
+    <string name="about_reference"><![CDATA[Ĉi tiu projekto referencas la ŝanĝojn al Shizuku faritajn de <b><a href="%1$s">ĉi tiu projekto</a></b>]]></string>
 </resources>

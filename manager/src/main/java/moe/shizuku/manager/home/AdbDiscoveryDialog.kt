@@ -28,12 +28,11 @@ import androidx.compose.ui.unit.dp
 import moe.shizuku.manager.R
 import moe.shizuku.manager.adb.AdbMdns
 import moe.shizuku.manager.starter.StarterActivity
+import moe.shizuku.manager.ui.HapticGlassDialogButton
 import moe.shizuku.manager.ui.AnimatedGlassDialog
 import moe.shizuku.manager.utils.EnvironmentUtils
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.glass.GlassDialogButton
-import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -108,7 +107,7 @@ fun AdbDiscoveryDialog(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            GlassDialogButton(
+            HapticGlassDialogButton(
                 onClick = { openDeveloperSettings(context) },
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -117,7 +116,7 @@ fun AdbDiscoveryDialog(
                     style = MiuixTheme.textStyles.button,
                 )
             }
-            GlassDialogButton(
+            HapticGlassDialogButton(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
             ) {

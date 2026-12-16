@@ -1,16 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="dialog_requesting_legacy_button_open_shizuku">Открыть Shizuku</string> <string name="dialog_requesting_legacy_message">&lt;b&gt;%1$s&lt;/b&gt; имеет поддержку актуального Shizuku, но запрашивает его устаревшую версию. Возможно это происходит оттого, что Shizuku не запущен, пожалуйста, перепроверьте в приложении Shizuku.&lt;p&gt;Изначальная версия Shizuku признана устаревшей ещё в марте 2019 года.</string> <string name="dialog_requesting_legacy_title">%1$s запрашивает устаревшую версию Shizuku</string> <string name="dialog_legacy_not_support_message">Изначальная версия Shizuku устарела с марта 2019 года. Кроме того, она не работает на новых системах Android.&lt;p&gt;Пожалуйста, попросите разработчика &lt;b&gt;%1$s&lt;/b&gt; внести поправки.</string> <string name="dialog_legacy_not_support_title">%1$s не поддерживает актуальную версию Shizuku</string> <string name="toast_copied_to_clipboard_with_text">&lt;b&gt;%s&lt;/b&gt; было скопировано в буфер обмена.</string> <string name="toast_copied_to_clipboard">%s
-\nбыло скопировано в буфер обмена.</string> <string name="dialog_cannot_open_browser_title">Не удается запустить браузер</string> <string name="start_with_root_failed">Не удалось запустить службу. Root права не выданы или они недоступны на устройстве.</string> <string name="starter">Запуск</string> <string name="permission_label">доступ Shizuku</string> <string name="notification_working">Работает…</string> <string name="notification_service_start_no_root">Не удалось запросить root права.</string> <string name="notification_service_start_failed">Не удалось запустить службу Shizuku.</string> <string name="notification_service_starting">Служба Shizuku запускается…</string> <string name="notification_channel_service_status">Состояние работы службы</string> <string name="dialog_stop_message">Служба Shizuku будет остановлена.</string> <string name="action_stop">Остановить Shizuku</string> <string name="about_view_source_code">Исходный код доступен на %s</string> <string name="action_about">О приложении</string> <string name="settings_translation_summary">Помогите перевести %s на ваш язык</string> <string name="settings_translation">Участвуйте в переводе</string> <string name="settings_translation_contributors">Авторы перевода</string> <string name="settings_startup">Запуск при включении устройства</string> <string name="settings_black_night_theme_summary">Глубокий черный цвет фона при работе темной темы</string> <string name="settings_black_night_theme">Черная тема</string> <string name="settings_user_interface">Внешний вид</string> <string name="settings_language">Язык</string> <string name="settings_title">Настройки</string> <string name="app_management_item_summary_requires_root">* требуется Shizuku, запущенный с root правами</string> <string name="app_management_dialog_adb_is_limited_message">Возможно, что производитель вашего устройства ограничивает доступ к ADB.&lt;p&gt;Решение для вашей системы может быть описано &lt;b&gt;&lt;a href=\"%1$s\"&gt;здесь&lt;/a&gt;&lt;/b&gt;.</string> <string name="app_management_dialog_adb_is_limited_title">Доступ к ADB ограничен</string> <string name="home_learn_more_description">Узнайте, как начать разрабатывать с Shizuku</string> <string name="home_learn_more_title">Узнать больше о Shizuku</string> <string name="home_app_management_view_authorized_apps">Нажмите для управления списком допущенных приложений</string> <plurals name="home_app_management_authorized_apps_count"> <item quantity="one">Доступно для %d приложения</item> <item quantity="few">Доступно для %d приложений</item> <item quantity="many">Доступно для %d приложений</item> <item quantity="other">Доступно для %d приложений</item> </plurals> <string name="home_app_management_title">Управление приложениями</string> <string name="home_root_button_restart">Перезапустить</string> <string name="home_root_button_start">Запустить</string> <string name="home_root_description">В дополнение, Shizuku может запускаться сразу после загрузки системы. Если этого не происходит, проверьте, нет ли ограничений со стороны вашей системы или сторонних инструментов.&lt;br&gt;Вы можете обратиться в %s.</string> <string name="home_root_title">Запуск (для устройств с root правами)</string> <string name="development_settings">Параметры разработчика</string> <string name="adb_pair_required">Пожалуйста, сперва пройдите процедуру сопряжения.</string> <string name="adb_error_key_store">Не удалось сгенерировать ключ для отладки по Wi-Fi.
-\nВозможно, что механизм KeyStore у данного устройства нерабочий.</string> <string name="adb_pairing_requires_multi_window_reason">Системе нужно постоянно видеть диалоговое окно сопряжения, и многооконный режим – это единственный способ вывести на экран и это приложение, и системное окно одновременно.</string> <string name="adb_pairing_requires_multi_window">Пожалуйста, сначала активируйте режим разделения экрана (многооконный режим).</string> <string name="dialog_adb_pairing_message">Пожалуйста, для подключения выполните следующие шаги: «Для разработчиков» – «Отладка по Wi-Fi» – «Подключиться к устройству, используя код».
+<resources>
+    <string name="permission_label">доступ Shizuku</string>
+    <string name="permission_description">Разрешить приложению использовать Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s запущен</string>
+    <string name="home_status_service_version">Версия %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Версия %2$s, %1$s<br>Запустите снова что бы обновиться до версии %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s не запущен</string>
+    <string name="home_root_button_start">Запустить</string>
+    <string name="home_root_button_restart">Перезапустить</string>
+    <string name="home_root_title"><![CDATA[Запуск непосредственно на корневом устройстве]]></string>
+    <string name="home_adb_title"><![CDATA[Начните использовать ADB на своем компьютере]]></string>
+    <string name="home_adb_description"><![CDATA[Для устройств без рута вы можете подключить телефон к компьютеру и использовать ADB для запуска Shizuku. Если вам нужно сделать это снова после перезагрузки устройства, <b><a href=\"%1$s\">прочитайте справку</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Для рутированных устройств вы можете нажать кнопку ниже, чтобы запустить Shizuku напрямую. Кроме того, Shizuku может запускаться автоматически при загрузке. Если это не подействует, проверьте, ограничивает ли ваша система или сторонние инструменты Shizuku. Вы можете обратиться к %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Скопировать</string>
+    <string name="home_adb_dialog_view_command_button_send">Отправить</string>
+    <string name="home_adb_button_view_command">Просмотр команды</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Есть и другие примечания, обязательно прочтите справку.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s не поддерживает актуальную версию Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Старый стиль Shizuku устарел в марте 2019 года. Кроме того, устаревший стиль Shizuku не будет работать в новых версиях Android. <p>Пожалуйста, обратитесь за обновлениями к разработчику <b>%1$s</b>.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s запрашивает устаревшую версию Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> поддерживает современный Shizuku, но запрашивает устаревший Shizuku. Возможно, это связано с тем, что Shizuku не работает. Проверьте приложение Shizuku. <p>Старый стиль Shizuku устарел в марте 2019 г.]]></string>
+    <string name="home_app_management_title">Управление приложениями</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d приложений авторизовано]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Здесь появятся приложения, которые запросили или заявили права на Shizuku. Нажмите, чтобы управлять авторизованными приложениями.</string>
+    <string name="toast_copied_to_clipboard">%s\n был скопирован в буфер обмена.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Открыть Shizuku</string>
+    <string name="action_about">О приложении</string>
+    <string name="about_view_source_code"><![CDATA[Исходный код доступен на %s]]></string>
+    <string name="settings_title">Настройки</string>
+    <string name="start_with_root_failed">Не удалось запустить службу. Root права не выданы или они недоступны на устройстве.</string>
+    <string name="notification_channel_service_status">Состояние работы службы</string>
+    <string name="notification_service_starting">Служба Shizuku запускается…</string>
+    <string name="notification_service_start_failed">Не удалось запустить службу Shizuku.</string>
+    <string name="notification_service_start_no_root">Не удалось запросить root права.</string>
+    <string name="notification_working">Работает…</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_user_interface">Внешний вид</string>
+    <string name="settings_startup">Запуск при включении устройства</string>
+    <string name="app_management_dialog_adb_is_limited_title">Доступ к ADB ограничен</string>
+    <string name="app_management_dialog_adb_is_limited_message">Возможно, что производитель вашего устройства ограничивает доступ к ADB.&lt;p&gt;Решение для вашей системы может быть описано &lt;b&gt;&lt;a href=\"%1$s\"&gt;здесь&lt;/a&gt;&lt;/b&gt;.</string>
+    <string name="home_adb_button_view_help">Читать справку</string>
+    <string name="dialog_cannot_open_browser_title">Не удается запустить браузер</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> было скопировано в буфер обмена.]]></string>
+    <string name="home_learn_more_title">Узнать больше о Shizuku</string>
+    <string name="home_learn_more_description">Узнайте, как начать разрабатывать с Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* требуется Shizuku, запущенный с root правами</string>
+    <string name="settings_translation_contributors">Авторы перевода</string>
+    <string name="translation_contributors">sermart1234, ruvlad</string>
+    <string name="settings_translation">Участвуйте в переводе</string>
+    <string name="settings_translation_summary">Помогите перевести %s на ваш язык</string>
+    <string name="dialog_adb_port">Порт</string>
+    <string name="adb_pairing">Сопряжение</string>
+    <string name="dialog_adb_pairing_title">Сопряжение с устройством</string>
+    <string name="dialog_adb_pairing_paring_code">Код сопряжения</string>
+    <string name="starter">Запуск</string>
+    <string name="dialog_adb_invalid_port">Порт – это целое число в диапазоне от 1 до 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Запуск через отладку по Wi-Fi]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[На Android 11 или более поздней версии вы можете включить беспроводную отладку и запускать Shizuku прямо со своего устройства, не подключаясь к компьютеру. Сначала ознакомьтесь с <a href=\"%1$s\">пошаговым руководством</a>.]]></string>
+    <string name="action_stop">Остановить Shizuku</string>
+    <string name="dialog_stop_message">Служба Shizuku будет остановлена.</string>
+    <string name="paring_code_is_wrong">Неверный код сопряжения.</string>
+    <string name="cannot_connect_port">Не удается подключиться к службе отладки по Wi-Fi.</string>
+    <string name="adb_pairing_requires_multi_window">Пожалуйста, сначала активируйте режим разделения экрана (многооконный режим).</string>
+    <string name="adb_error_key_store">Невозможно сгенерировать ключ для отладки беспроводной сети. \nВозможно, механизм KeyStore на этом устройстве сломан.</string>
+    <string name="adb_pair_required">Пожалуйста, сперва пройдите процедуру сопряжения.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Системе нужно постоянно видеть диалоговое окно сопряжения, и многооконный режим – это единственный способ вывести на экран и это приложение, и системное окно одновременно.</string>
+    <string name="dialog_adb_discovery">Ожидание службы отладки по Wi-Fi</string>
+    <string name="dialog_adb_discovery_message">Пожалуйста, включите пункт «Отладка по Wi-Fi» в меню «Для разработчиков». «Отладка по Wi-Fi» автоматически отключается при изменении сети.
 \n
-\nПосле начала процесса вы сможете ввести код подключения.</string> <string name="dialog_wireless_adb_not_enabled">Отладка по Wi-Fi не включена.
-\nВнимание: на системах старше Android 11 для включения этой отладки необходимо соединение с компьютером.</string> <string name="cannot_connect_port">Не удается подключиться к службе отладки по Wi-Fi.</string> <string name="paring_code_is_wrong">Неверный код сопряжения.</string> <string name="dialog_adb_pairing_paring_code">Код сопряжения</string> <string name="dialog_adb_pairing_discovery">Поиск службы соединения</string> <string name="dialog_adb_pairing_title">Сопряжение с устройством</string> <string name="adb_pairing">Сопряжение</string> <string name="dialog_adb_invalid_port">Порт – это целое число в диапазоне от 1 до 65535.</string> <string name="dialog_adb_port">Порт</string> <string name="dialog_adb_discovery_message">Пожалуйста, включите пункт «Отладка по Wi-Fi» в меню «Для разработчиков». «Отладка по Wi-Fi» автоматически отключается при изменении сети.
+\nВнимание: не отключайте пункт «Для разработчиков» или «Отладка по USB», иначе Shizuku остановит работу.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Попробуй выключить и снова включить \"Отладка по Wi-Fi\", если поиск продолжается.</string>
+    <string name="dialog_adb_pairing_discovery">Поиск службы соединения</string>
+    <string name="dialog_wireless_adb_not_enabled">Отладка по Wi-Fi не включена.
+\nВнимание: на системах старше Android 11 для включения этой отладки необходимо соединение с компьютером.</string>
+    <string name="dialog_adb_pairing_message">Чтобы начать сопряжение, выполните следующие действия: «Параметры разработчика — Беспроводная отладка — Сопряжение устройства с помощью кода сопряжения».
 \n
-\nВнимание: не отключайте пункт «Для разработчиков» или «Отладка по USB», иначе Shizuku остановит работу.</string> <string name="dialog_adb_discovery">Ожидание службы отладки по Wi-Fi</string> <string name="home_wireless_adb_title">Запуск через отладку по Wi-Fi</string> <string name="home_adb_dialog_view_command_button_send">Отправить</string> <string name="home_adb_dialog_view_command_copy_button">Скопировать</string> <string name="home_adb_dialog_view_command_message">&lt;font face=monospace&gt;%1$s&lt;/font&gt;&lt;br&gt;&lt;br&gt;* Есть и другие способы; сначала убедитесь, что сперва прочли справку.</string> <string name="home_adb_button_view_command">Просмотр команды</string> <string name="home_adb_button_view_help">Читать справку</string> <string name="home_adb_description">Для устройств без root прав потребуется обращаться к ADB для запуска Shizuku (не обойтись без соединения с компьютером). Этот процесс нужно повторять каждый раз, когда устройство перезагружается. Пожалуйста, <b><a href="%1$s">прочтите справку</a></b>.</string> <string name="home_adb_title">Запуск через соединение с ПК</string> <string name="home_status_service_version_update">Версия %2$s, %1$s&lt;br&gt;Запустите снова что бы обновиться до версии %3$s</string> <string name="home_status_service_version">Версия %2$s, %1$s</string> <string name="home_status_service_not_running">%1$s не запущен</string> <string name="home_status_service_is_running">%1$s запущен</string> <string name="translation_contributors">sermart1234, ruvlad</string> <string name="settings_start_on_boot_summary">На устройствах с root правами Shizuku может автоматически запускаться после загрузки системы</string> <string name="settings_start_on_boot">Автозапуск (с root правами)</string> <string name="grant_dialog_button_allow_always">Разрешить всегда</string> <string name="grant_dialog_button_deny">Запретить</string> <string name="permission_warning_template">Разрешить <b>%1$s</b> следующее: %2$s\?</string> <string name="home_root_description_sui">Если вы пользуетесь Magisk, можете попробовать %1$s. Для пользователей с root правами он в конечном итоге заменит Shizuku. Обратите внимание, что в уже вышедшие приложения должны внести небольшие изменения, чтобы они заработали с %2$s.</string> <string name="permission_description">Разрешить приложению использовать Shizuku.</string> <string name="terminal_tutorial_3_description">Небольшой совет: выдайте %1$s права на выполнение и пропишите в %2$s, чтобы обращаться к %1$s напрямую.</string> <string name="terminal_tutorial_3">И последнее: переместите файлы туда, куда сможет обращаться ваше приложение-терминал, и отныне станет возможным запускать команды через Shizuku посредством %1$s.</string> <string name="terminal_tutorial_2_description">К примеру: если вы захотите использовать Shizuku внутри %1$s, нужно заменить %2$s на %3$s (%4$s – это имя пакета эмулятора терминала %1$s).</string> <string name="terminal_tutorial_2">Затем откройте и отредактируйте %1$s любым текстовым редактором.</string> <string name="terminal_export_files">Экспорт файлов</string> <string name="terminal_tutorial_1_description">Если в выбранной папке уже есть файлы с такими же именами, они будут удалены.
-\n
-\nДля работы функции экспорта используется SAF является неправильным.</string> <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Попробуй выключить и снова включить \"Отладка по Wi-Fi\", если поиск продолжается.</string> <string name="home_app_management_empty">Приложения, которые запросили или задекларировали использование Shizuku будут отображаться здесь.</string> <string name="home_adb_is_limited_description">Производитель вашего устройства ограничил права ADB, приложения использующие Shizuku будут работать не корректно.
-\n
-\nОбычно эти ограничения можно снять в настройках для разработчиков. Пожалуйста, прочитай раздел помощи, чтобы узнать как это сделать.
-\n
-\nВозможно Вам понадобится перезапустить Shizuku для применения изменений.</string> <string name="home_adb_is_limited_title">Нужен дополнительный шаг</string>
+\nКак только начнется процесс сопряжения, вы сможете ввести код сопряжения.</string>
+    <string name="development_settings">Параметры разработчика</string>
+    <string name="settings_start_on_boot_summary">На устройствах с root правами Shizuku может автоматически запускаться после загрузки системы</string>
+    <string name="settings_start_on_boot">Попробуйте загрузиться</string>
+    <string name="permission_warning_template"><![CDATA[Разрешить <b>%1$s</b> следующее: %2$s\?]]></string>
+    <string name="grant_dialog_button_allow_always">Разрешить всегда</string>
+    <string name="grant_dialog_button_deny">Запретить</string>
+    <string name="home_terminal_title">Использование Shizuku в терминальном приложении</string>
+    <string name="home_terminal_page_title">Использование в терминале</string>
+    <string name="home_terminal_description">Запускайте команды через Shizuku в приложении «Терминал».</string>
+    <string name="terminal_tutorial_1">Сначала экспортируйте файл в любое место. Вы найдете два файла: %1$s и %2$s.</string>
+    <string name="terminal_tutorial_1_description">Если в выбранной папке уже существуют файлы с таким именем, они будут удалены. \n\nФункция экспорта использует SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Экспорт файлов</string>
+    <string name="terminal_tutorial_2">Затем откройте и отредактируйте %1$s любым текстовым редактором.</string>
+    <string name="terminal_tutorial_2_description">К примеру: если вы захотите использовать Shizuku внутри %1$s, нужно заменить %2$s на %3$s (%4$s – это имя пакета эмулятора терминала %1$s).</string>
+    <string name="terminal_tutorial_3">И последнее: переместите файлы туда, куда сможет обращаться ваше приложение-терминал, и отныне станет возможным запускать команды через Shizuku посредством %1$s.</string>
+    <string name="terminal_tutorial_3_description">Небольшой совет: выдайте %1$s права на выполнение и пропишите в %2$s, чтобы обращаться к %1$s напрямую.</string>
+    <string name="rish_description"><![CDATA[
+проходить%1$s, вы можете подключиться к оболочке, запускаемой Shizuku, и взаимодействовать с ней из любого терминального приложения.
+<p>связанный%1$sКак им пользоваться, нажмите, чтобы прочитать документ.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Подключите Shizuku к вашему устройству</string>
+    <string name="adb_pairing_tutorial_content_steps">Войдите в «Параметры разработчика — Беспроводная отладка». Нажмите «Подключить устройство с кодом», и вы увидите шестизначный код.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Введите код в уведомлении, чтобы завершить сопряжение.</string>
+    <string name="adb_pairing_tutorial_content_finish">Вернитесь в Shizuku и начните Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Сопряжение для беспроводной отладки</string>
+    <string name="notification_adb_pairing_input_paring_code">Введите код сопряжения</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Ищу службы знакомств</string>
+    <string name="notification_adb_pairing_service_found_title">Подходящий сервис найден</string>
+    <string name="notification_adb_pairing_stop_searching">Остановить поиск</string>
+    <string name="notification_adb_pairing_working_title">Выполняется сопряжение</string>
+    <string name="notification_adb_pairing_succeed_title">Сопряжение успешно выполнено</string>
+    <string name="notification_adb_pairing_succeed_text">Теперь вы можете запустить службу Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">Сопряжение не удалось</string>
+    <string name="notification_adb_pairing_retry">Попробуйте еще раз</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Процесс сопряжения требует от вас взаимодействия с уведомлениями Shizuku. Разрешите Shizuku публиковать уведомления.</string>
+    <string name="notification_settings">Настройки уведомлений</string>
+    <string name="adb_pairing_tutorial_content_miui">Пользователям Xiaomi HyperOS необходимо переключить стиль уведомлений на «собственный стиль» в разделе «Уведомления и строка состояния — Настройки отображения уведомлений» в настройках системы.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">В противном случае вы не сможете ввести код сопряжения из уведомления.</string>
+    <string name="adb_pairing_tutorial_content_notification">Уведомление от Shizuku поможет вам завершить сопряжение.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Обратите внимание, что левая часть параметра «Беспроводная отладка» доступна для щелчка, нажатие на нее откроет новую страницу. Просто включить переключатель справа — ошибка.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[До Android 11 для включения беспроводной отладки требовалось подключение к компьютеру.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Пошаговое руководство</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku требуется доступ к локальной сети, который контролируется сетевыми разрешениями.</string>
+    <string name="adb_pairing_button_grant_local_network">Предоставьте разрешения локальной сети</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Отключите оптимизацию батареи для Shizuku в некоторых системах, которые не позволяют приложениям получать доступ к сети, когда они невидимы, даже если приложение в стандартной комплектации использует службы переднего плана.</string>
+    <string name="settings_dynamic_color">Динамический выбор цвета</string>
+    <string name="home_app_management_empty">Приложения, которые запросили или задекларировали использование Shizuku будут отображаться здесь.</string>
+    <string name="home_adb_is_limited_title">Нужен дополнительный шаг</string>
+    <string name="home_adb_is_limited_description">Your device manufacturer has restricted access to ADB and apps using Shizuku will not work properly. \n\nОбычно это ограничение можно снять, изменив некоторые параметры в «Параметры разработчика». Пожалуйста, прочитайте справку, чтобы узнать, как это сделать. \n\nYou may need to restart Shizuku for the operation to take effect.</string>
+    <string name="about_reference"><![CDATA[Этот проект основан на изменениях Shizuku, внесённых <b><a href="%1$s">этим проектом</a></b>]]></string>
 </resources>

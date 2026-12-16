@@ -1,3 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="home_status_service_version">Versi %2$s, %1$s</string> <string name="home_status_service_not_running">%1$s tidak berjalan</string> <string name="adb_pairing_requires_multi_window_reason">Sistem memerlukan dialog berpasangan sentiasa kelihatan, menggunakan mod skrin pisah ialah satu-satunya cara untuk membolehkan apl dan dialog sistem ini kelihatan serentak.</string> <string name="home_adb_dialog_view_command_button_send">Hantar</string> <string name="home_adb_dialog_view_command_copy_button">Salin</string>
+<resources>
+    <string name="permission_label">Gunakan Shizuku</string>
+    <string name="permission_description">Membenarkan apl menggunakan Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s sedang berjalan</string>
+    <string name="home_status_service_version">Versi %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Versi %2$s, %1$s<br>Mulakan semula untuk menaik taraf kepada versi %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s tidak berjalan</string>
+    <string name="home_root_button_start">mulakan</string>
+    <string name="home_root_button_restart">Mulakan semula</string>
+    <string name="home_root_title"><![CDATA[Lancarkan terus pada peranti berakar]]></string>
+    <string name="home_adb_title"><![CDATA[Mula menggunakan ADB pada komputer anda]]></string>
+    <string name="home_adb_description"><![CDATA[Untuk peranti tanpa akar, anda boleh menyambungkan telefon ke komputer dan menggunakan ADB untuk memulakan Shizuku. Jika anda perlu melakukannya sekali lagi selepas memulakan semula peranti, sila <b><a href=\"%1$s\">baca bantuan</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Untuk peranti berakar, anda boleh mengklik butang di bawah untuk memulakan Shizuku secara langsung. Selain itu, Shizuku boleh bermula secara automatik apabila boot. Jika ia tidak berkuat kuasa, sila semak sama ada sistem atau alat pihak ketiga anda menyekat Shizuku. Anda boleh merujuk kepada %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Salin</string>
+    <string name="home_adb_dialog_view_command_button_send">Hantar</string>
+    <string name="home_adb_button_view_command">Lihat arahan</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Terdapat beberapa nota lain, sila pastikan anda membaca bantuan.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s tidak menyokong Shizuku moden</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Shizuku lama telah ditamatkan pada Mac 2019. Selain itu, Shizuku lama tidak akan berfungsi pada versi Android yang lebih baharu. <p>Sila minta pembangun <b>%1$s</b> untuk mendapatkan kemas kini.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s meminta Shizuku Lama</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> menyokong Shizuku moden, tetapi ia meminta Shizuku lama. Ini mungkin kerana Shizuku tidak berjalan, sila semak dalam apl Shizuku. <p>Shizuku lama telah ditamatkan pada Mac 2019.]]></string>
+    <string name="home_app_management_title">Pengurusan aplikasi</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d apl dibenarkan]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Apl yang telah meminta atau menuntut Shizuku akan dipaparkan di sini, ketik untuk mengurus apl yang dibenarkan</string>
+    <string name="toast_copied_to_clipboard">%s\ntelah disalin ke papan keratan.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Buka Shizuku</string>
+    <string name="action_about">tentang</string>
+    <string name="about_view_source_code"><![CDATA[Lihat kod sumber di %s]]></string>
+    <string name="settings_title">sediakan</string>
+    <string name="start_with_root_failed">Perkhidmatan tidak boleh dimulakan kerana kebenaran root belum diberikan atau peranti tidak mempunyai root.</string>
+    <string name="notification_channel_service_status">Status permulaan perkhidmatan</string>
+    <string name="notification_service_starting">Perkhidmatan Shizuku bermula...</string>
+    <string name="notification_service_start_failed">Gagal memulakan perkhidmatan Shizuku.</string>
+    <string name="notification_service_start_no_root">Permintaan untuk keistimewaan root gagal.</string>
+    <string name="notification_working">Di tempat kerja…</string>
+    <string name="settings_language">bahasa</string>
+    <string name="settings_user_interface">Penampilan antara muka</string>
+    <string name="settings_startup">mulakan</string>
+    <string name="app_management_dialog_adb_is_limited_title">Kebenaran ADB dihadkan</string>
+    <string name="app_management_dialog_adb_is_limited_message">Kemungkinan besar pengeluar peranti anda telah mengehadkan kebenaran ADB. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Dokumen ini&lt;/a&gt;&lt;/b&gt; mungkin mempunyai penyelesaian untuk sistem anda.</string>
+    <string name="home_adb_button_view_help">Baca bantuan</string>
+    <string name="dialog_cannot_open_browser_title">Tidak dapat memulakan penyemak imbas</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> telah disalin ke papan keratan.]]></string>
+    <string name="home_learn_more_title">Kenali Shizuku</string>
+    <string name="home_learn_more_description">Ketahui cara membangun dengan Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku perlu dilaksanakan sebagai root</string>
+    <string name="settings_translation_contributors">Penyumbang Terjemahan</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Mengambil bahagian dalam terjemahan</string>
+    <string name="settings_translation_summary">Bantu kami menterjemah %s ke dalam bahasa anda</string>
+    <string name="dialog_adb_port">nombor port</string>
+    <string name="adb_pairing">sepasang</string>
+    <string name="dialog_adb_pairing_title">Pasangkan dengan peranti</string>
+    <string name="dialog_adb_pairing_paring_code">kod berpasangan</string>
+    <string name="starter">Mulakan program</string>
+    <string name="dialog_adb_invalid_port">Nombor port ialah integer dari 1 hingga 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Lancarkan melalui penyahpepijatan wayarles]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Pada Android 11 atau lebih tinggi, anda boleh mendayakan penyahpepijatan wayarles dan melancarkan Shizuku terus daripada peranti anda tanpa menyambung ke komputer, mula-mula lihat <a href=\"%1$s\">panduan langkah demi langkah</a>.]]></string>
+    <string name="action_stop">Hentikan Shizuku</string>
+    <string name="dialog_stop_message">Perkhidmatan Shizuku akan dihentikan.</string>
+    <string name="paring_code_is_wrong">Kod gandingan yang salah.</string>
+    <string name="cannot_connect_port">Tidak dapat menyambung ke perkhidmatan penyahpepijatan wayarles.</string>
+    <string name="adb_pairing_requires_multi_window">Sila masukkan mod skrin belah (berbilang tetingkap) dahulu.</string>
+    <string name="adb_error_key_store">Tidak dapat menjana kunci untuk penyahpepijatan wayarles. \nIni mungkin kerana mekanisme KeyStore pada peranti ini rosak.</string>
+    <string name="adb_pair_required">Sila ikuti langkah berpasangan dahulu.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Sistem memerlukan dialog berpasangan sentiasa kelihatan, menggunakan mod skrin pisah ialah satu-satunya cara untuk membolehkan apl dan dialog sistem ini kelihatan serentak.</string>
+    <string name="dialog_adb_discovery">Mencari perkhidmatan penyahpepijatan wayarles</string>
+    <string name="dialog_adb_discovery_message">Sila dayakan ciri "Penyahpepijat Wayarles" dalam "Pilihan Pembangun". "Penyahpepijatan Tanpa Wayar" dilumpuhkan secara automatik apabila rangkaian berubah.
+\n
+\nNota: Sila jangan lumpuhkan "Pilihan Pembangun" atau "Penyahpepijatan USB", jika tidak Shizuku akan dihentikan.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jika anda terus mencari, cuba lumpuhkan dan dayakan "Penyahpepijatan Tanpa Wayar".</string>
+    <string name="dialog_adb_pairing_discovery">Mencari perkhidmatan mencari jodoh</string>
+    <string name="dialog_wireless_adb_not_enabled">Penyahpepijatan wayarles tidak didayakan.
+\nSila ambil perhatian bahawa sebelum Android 11, komputer mesti disambungkan untuk mendayakan penyahpepijatan wayarles.</string>
+    <string name="dialog_adb_pairing_message">Sila ikuti langkah di bawah untuk mula memasangkan: "Pilihan Pembangun - Penyahpepijatan Tanpa Wayar - Pasangkan Peranti Menggunakan Kod Berpasangan".
+\n
+\nSetelah proses berpasangan bermula, anda akan dapat memasukkan kod berpasangan.</string>
+    <string name="development_settings">Pilihan pemaju</string>
+    <string name="settings_start_on_boot_summary">Untuk peranti berakar, Shizuku boleh dimulakan semasa but</string>
+    <string name="settings_start_on_boot">Cuba boot</string>
+    <string name="permission_warning_template"><![CDATA[Benarkan <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">sentiasa dibenarkan</string>
+    <string name="grant_dialog_button_deny">menolak</string>
+    <string name="home_terminal_title">Menggunakan Shizuku dalam apl terminal</string>
+    <string name="home_terminal_page_title">Gunakan dalam terminal</string>
+    <string name="home_terminal_description">Jalankan arahan melalui Shizuku dalam apl Terminal</string>
+    <string name="terminal_tutorial_1">Pertama, eksport fail ke mana-mana lokasi yang anda mahukan. Anda akan menemui dua fail, %1$s dan %2$s.</string>
+    <string name="terminal_tutorial_1_description">Jika fail dengan nama yang sama sudah wujud dalam folder yang dipilih, ia akan dipadamkan. \n\nFungsi eksport menggunakan SAF (Rangka Kerja Akses Storan).</string>
+    <string name="terminal_export_files">Eksport fail</string>
+    <string name="terminal_tutorial_2">Kemudian, gunakan mana-mana editor teks untuk membuka dan mengedit %1$s.</string>
+    <string name="terminal_tutorial_2_description">Contohnya, jika anda ingin menggunakan Shizuku dalam %1$s, anda harus menggantikan %2$s dengan %3$s (%4$s ialah nama pakej %1$s).</string>
+    <string name="terminal_tutorial_3">Akhir sekali, dengan mengalihkan fail ke lokasi di mana aplikasi Terminal boleh mengaksesnya, anda boleh menggunakan %1$s untuk menjalankan arahan melalui Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Beberapa petua: Berikan laksana kebenaran kepada %1$s dan tambahkannya pada %2$s dan anda akan dapat menggunakan %1$s secara langsung.</string>
+    <string name="rish_description"><![CDATA[
+lulus%1$s, anda boleh menyambung dan berinteraksi dengan shell yang dikendalikan oleh Shizuku daripada mana-mana aplikasi terminal.
+<p>berkaitan%1$sCara menggunakannya, klik untuk membaca dokumen.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Gandingkan Shizuku dengan peranti anda</string>
+    <string name="adb_pairing_tutorial_content_steps">Masukkan "Pilihan Pembangun - Penyahpepijatan Tanpa Wayar". Ketik "Gandingkan peranti dengan kod" dan anda akan melihat kod enam digit.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Masukkan kod dalam pemberitahuan untuk melengkapkan gandingan.</string>
+    <string name="adb_pairing_tutorial_content_finish">Kembali ke Shizuku dan aktifkan Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Penyahpepijatan berpasangan tanpa wayar</string>
+    <string name="notification_adb_pairing_input_paring_code">Masukkan kod berpasangan</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Mencari perkhidmatan mencari jodoh</string>
+    <string name="notification_adb_pairing_service_found_title">Perkhidmatan sepadan ditemui</string>
+    <string name="notification_adb_pairing_stop_searching">Hentikan carian</string>
+    <string name="notification_adb_pairing_working_title">Berpasangan sedang berjalan</string>
+    <string name="notification_adb_pairing_succeed_title">Berganding berjaya</string>
+    <string name="notification_adb_pairing_succeed_text">Anda kini boleh memulakan perkhidmatan Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">Gagal bergandingan</string>
+    <string name="notification_adb_pairing_retry">Cuba lagi</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Proses berpasangan memerlukan anda untuk berinteraksi dengan pemberitahuan Shizuku, sila benarkan Shizuku menyiarkan pemberitahuan.</string>
+    <string name="notification_settings">Tetapan pemberitahuan</string>
+    <string name="adb_pairing_tutorial_content_miui">Pengguna Xiaomi HyperOS perlu menukar gaya pemberitahuan kepada "gaya asli" daripada "Pemberitahuan dan Bar Status - Tetapan Paparan Pemberitahuan" dalam tetapan sistem.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Jika tidak, anda mungkin tidak dapat memasukkan kod berpasangan daripada pemberitahuan.</string>
+    <string name="adb_pairing_tutorial_content_notification">Pemberitahuan daripada Shizuku akan membantu anda melengkapkan gandingan.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Ambil perhatian bahawa bahagian kiri pilihan "Penyahpepijat Tanpa Wayar" boleh diklik, mengklik padanya akan membuka halaman baharu. Hanya menghidupkan suis di sebelah kanan adalah satu kesilapan.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Sebelum Android 11, sambungan ke komputer diperlukan untuk mendayakan penyahpepijatan wayarles.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Panduan langkah demi langkah</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku memerlukan akses kepada rangkaian tempatan, yang dikawal oleh kebenaran rangkaian.</string>
+    <string name="adb_pairing_button_grant_local_network">Berikan kebenaran rangkaian tempatan</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Lumpuhkan Pengoptimuman Bateri untuk Shizuku pada sesetengah sistem yang tidak membenarkan apl mengakses rangkaian apabila tidak kelihatan, walaupun apl itu menggunakan perkhidmatan latar depan sebagai standard.</string>
+    <string name="settings_dynamic_color">Pemilihan warna dinamik</string>
+    <string name="home_app_management_empty">Tiada permohonan yang dibenarkan lagi</string>
+    <string name="home_adb_is_limited_title">Anda perlu mengambil langkah tambahan</string>
+    <string name="home_adb_is_limited_description">Pengilang peranti anda telah mengehadkan kebenaran ADB dan apl yang menggunakan Shizuku tidak akan berfungsi dengan betul. \n\nBiasanya, sekatan ini boleh ditarik balik dengan melaraskan beberapa pilihan dalam "Pilihan Pembangun". Sila baca bantuan untuk mengetahui caranya. \n\nAnda mungkin perlu memulakan semula Shizuku untuk operasi berkuat kuasa.</string>
+    <string name="about_reference"><![CDATA[Projek ini merujuk kepada perubahan pada Shizuku yang dibuat oleh <b><a href="%1$s">projek ini</a></b>]]></string>
 </resources>

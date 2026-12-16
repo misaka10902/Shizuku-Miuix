@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Benotzt Shizuku</string>
+    <string name="permission_description">Erlaabt der App Shizuku ze benotzen.</string>
+    <string name="home_status_service_is_running">%1$s leeft</string>
+    <string name="home_status_service_version">Versioun %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Versioun %2$s, %1$s<br>Fänkt nach eng Kéier un fir op Versioun %3$s ze upgrade]]></string>
+    <string name="home_status_service_not_running">%1$s leeft net</string>
+    <string name="home_root_button_start">unzefänken</string>
+    <string name="home_root_button_restart">Restart</string>
+    <string name="home_root_title"><![CDATA[Lancéiere direkt op engem root Apparat]]></string>
+    <string name="home_adb_title"><![CDATA[Fänkt mat ADB op Ärem Computer un]]></string>
+    <string name="home_adb_description"><![CDATA[Fir Apparater ouni Root, kënnt Dir den Telefon mam Computer verbannen an ADB benotzen fir Shizuku ze starten. Wann Dir et nach eng Kéier maache musst nodeems Dir den Apparat nei gestart hutt, <b><a href=\"%1$s\">liest d\'Hëllef</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Fir rootéiert Geräter kënnt Dir op de Knäppchen hei ënnen klicken fir Shizuku direkt unzefänken. Zousätzlech kann Shizuku automatesch starten beim Booten. Wann et net wierkt, kontrolléiert w.e.g. ob Äre System oder Drëtt-Partei-Tools Shizuku beschränken. Dir kënnt op %s referenzéieren.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">kopéieren</string>
+    <string name="home_adb_dialog_view_command_button_send">schécken</string>
+    <string name="home_adb_button_view_command">Gesinn Uweisungen</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Et ginn aner Notizen, gitt sécher datt Dir d\'Hëllef liest.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s ënnerstëtzt net modern Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Déi al Shizuku gouf am Mäerz 2019 ofgeschaaft. Zousätzlech funktionnéiert déi al Shizuku net op méi nei Versioune vun Android. <p> Frot w.e.g. den Entwéckler vun <b>%1$s</b> fir en Update.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s freet Old Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> ënnerstëtzt modern Shizuku, awer et freet al Shizuku. Dëst kann sinn well Shizuku net leeft, kuckt w.e.g. an der Shizuku App. <p>Al Shizuku gouf am Mäerz 2019 ofgeschaaft.]]></string>
+    <string name="home_app_management_title">Applikatioun Gestioun</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d Apps autoriséiert]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Apps déi Shizuku ugefrot oder behaapt hunn erschéngen hei, tippt fir autoriséiert Apps ze managen</string>
+    <string name="toast_copied_to_clipboard">%s\n gouf op de Clipboard kopéiert.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku opmaachen</string>
+    <string name="action_about">iwwer</string>
+    <string name="about_view_source_code"><![CDATA[Kuckt de Quellcode op %s]]></string>
+    <string name="settings_title">opsetzen</string>
+    <string name="start_with_root_failed">De Service kann net gestart ginn well d\'Root Permissiounen net zougestëmmt goufen oder den Apparat keng Root huet.</string>
+    <string name="notification_channel_service_status">Service Startup Status</string>
+    <string name="notification_service_starting">Shizuku Service fänkt un ...</string>
+    <string name="notification_service_start_failed">Ausgefall Shizuku Service ze starten.</string>
+    <string name="notification_service_start_no_root">Ufro fir Root Privilegien gescheitert.</string>
+    <string name="notification_working">Op der Aarbecht…</string>
+    <string name="settings_language">Sprooch</string>
+    <string name="settings_user_interface">Interface Erscheinung</string>
+    <string name="settings_startup">unzefänken</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB Permissiounen limitéiert</string>
+    <string name="app_management_dialog_adb_is_limited_message">Et ass héchstwahrscheinlech datt Ären Apparathersteller d\'ADB Permissiounen limitéiert huet. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Dëst Dokument&lt;/a&gt;&lt;/b&gt; kann eng Léisung fir Äre System hunn.</string>
+    <string name="home_adb_button_view_help">Liesen Hëllef</string>
+    <string name="dialog_cannot_open_browser_title">Kann de Browser net starten</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> gouf op de Clipboard kopéiert.]]></string>
+    <string name="home_learn_more_title">Léiert Shizuku kennen</string>
+    <string name="home_learn_more_description">Léiert wéi Dir mat Shizuku entwéckelt</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku muss als Root ausgefouert ginn</string>
+    <string name="settings_translation_contributors">Iwwersetzung Contributor</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Maacht mat bei der Iwwersetzung</string>
+    <string name="settings_translation_summary">Hëlleft eis %s an Är Sprooch iwwersetzen</string>
+    <string name="dialog_adb_port">port Zuel</string>
+    <string name="adb_pairing">paar</string>
+    <string name="dialog_adb_pairing_title">Pair mam Apparat</string>
+    <string name="dialog_adb_pairing_paring_code">Koppel Code</string>
+    <string name="starter">Start de Programm</string>
+    <string name="dialog_adb_invalid_port">D\'Portnummer ass eng ganz Zuel vun 1 bis 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Start via Wireless Debugging]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Op Android 11 oder méi héich kënnt Dir drahtlos Debugging aktivéieren an Shizuku direkt vun Ärem Apparat starten ouni mat engem Computer ze verbannen, kuckt als éischt de <a href=\"%1$s\">Schrëtt-fir-Schrëtt Guide</a>.]]></string>
+    <string name="action_stop">Stop Shizuku</string>
+    <string name="dialog_stop_message">Shizuku Service gëtt gestoppt.</string>
+    <string name="paring_code_is_wrong">Falsche Koppelcode.</string>
+    <string name="cannot_connect_port">Kann net mam Wireless Debugging Service konnektéieren.</string>
+    <string name="adb_pairing_requires_multi_window">Gitt w.e.g. als éischt de Split-Screen (Multi-Fënster) Modus un.</string>
+    <string name="adb_error_key_store">Kann de Schlëssel fir Wireless Debugging net generéieren. \nDat kann sinn well de KeyStore Mechanismus op dësem Apparat futti ass.</string>
+    <string name="adb_pair_required">Gitt w.e.g. als éischt duerch d\'Paarschrëtt.</string>
+    <string name="adb_pairing_requires_multi_window_reason">De System erfuerdert datt de Paarungsdialog zu all Moment siichtbar ass, an de Split-Screen-Modus ze benotzen ass deen eenzege Wee fir dës App an de Systemdialog zur selwechter Zäit siichtbar ze maachen.</string>
+    <string name="dialog_adb_discovery">Sich no drahtlose Debugging Servicer</string>
+    <string name="dialog_adb_discovery_message">Aktivéiert w.e.g. d\'Funktioun "Wireless Debugging" an "Entwéckleroptiounen". "Wireless Debugging" gëtt automatesch deaktivéiert wann d\'Netzwierk ännert.
+\n
+\nNotiz: W.e.g. deaktivéiert "Entwéckleroptiounen" oder "USB Debugging" net, soss gëtt de Shizuku gestoppt.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Wann Dir weider sicht, probéiert de "Wireless Debugging" auszeschalten an z\'aktivéieren.</string>
+    <string name="dialog_adb_pairing_discovery">Sich no matchmaking Servicer</string>
+    <string name="dialog_wireless_adb_not_enabled">Wireless Debugging ass net aktivéiert.
+\nW.e.g. notéiert datt virum Android 11, e Computer muss verbonne sinn fir drahtlos Debugging z\'aktivéieren.</string>
+    <string name="dialog_adb_pairing_message">Follegt w.e.g. d\'Schrëtt hei ënnen fir unzefänken mat Pairen: "Entwéckleroptiounen - Wireless Debugging - Pair Device Benotzt Pairing Code".
+\n
+\nWann de Pairprozess ufänkt, kënnt Dir de Pairungscode aginn.</string>
+    <string name="development_settings">Entwéckler Optiounen</string>
+    <string name="settings_start_on_boot_summary">Fir rootéiert Geräter kann Shizuku beim Boot starten</string>
+    <string name="settings_start_on_boot">Probéiert ze booten</string>
+    <string name="permission_warning_template"><![CDATA[<b>%1$s</b>%2$s erlaben?]]></string>
+    <string name="grant_dialog_button_allow_always">ëmmer erlaabt</string>
+    <string name="grant_dialog_button_deny">refuséieren</string>
+    <string name="home_terminal_title">Benotzt Shizuku an enger Terminal App</string>
+    <string name="home_terminal_page_title">Benotzt am Terminal</string>
+    <string name="home_terminal_description">Laf Kommandoen iwwer Shizuku an der Terminal App</string>
+    <string name="terminal_tutorial_1">Als éischt, exportéiert d\'Datei op all Plaz wou Dir wëllt. Dir fannt zwee Dateien, %1$s an %2$s.</string>
+    <string name="terminal_tutorial_1_description">Wann Dateie mam selwechten Numm schonn am ausgewielten Dossier existéieren, gi se geläscht. \n\nD\'Exportfunktioun benotzt SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Export Datei</string>
+    <string name="terminal_tutorial_2">Benotzt dann all Texteditor fir %1$s opzemaachen an z\'änneren.</string>
+    <string name="terminal_tutorial_2_description">Zum Beispill, wann Dir Shizuku an %1$s benotze wëllt, sollt Dir %2$s duerch %3$s ersetzen (%4$s ass de Package Numm vun %1$s).</string>
+    <string name="terminal_tutorial_3">Schlussendlech, andeems Dir d\'Datei op eng Plaz réckelt, wou d\'Terminal-Applikatioun Zougang huet, kënnt Dir %1$s benotze fir Kommandoen duerch Shizuku auszeféieren.</string>
+    <string name="terminal_tutorial_3_description">E puer Tipps: Gitt d\'Ausféierungserlaabnes un %1$s a füügt se op %2$s un an Dir kënnt %1$s direkt benotzen.</string>
+    <string name="rish_description"><![CDATA[
+passéieren%1$s, Dir kënnt mat der Shell vun Shizuku vun all Terminalapplikatioun verbannen an interagéieren.
+<p>Zesummenhang%1$sWéi Dir et benotzt, klickt fir d\'Dokument ze liesen.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Pair Shizuku mat Ärem Apparat</string>
+    <string name="adb_pairing_tutorial_content_steps">Gitt "Entwéckleroptiounen - Wireless Debugging". Tippen op "Pair Apparat mat Code" an Dir gesitt e sechs Zifferen Code.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Gitt de Code an der Notifikatioun fir d\'Paarung ofzeschléissen.</string>
+    <string name="adb_pairing_tutorial_content_finish">Zréck op Shizuku an aktivéiert Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Wireless Debugging Pairing</string>
+    <string name="notification_adb_pairing_input_paring_code">Gitt Pairing Code</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Sich no matchmaking Servicer</string>
+    <string name="notification_adb_pairing_service_found_title">Passende Service fonnt</string>
+    <string name="notification_adb_pairing_stop_searching">Stop Sich</string>
+    <string name="notification_adb_pairing_working_title">Pairing amgaang</string>
+    <string name="notification_adb_pairing_succeed_title">Pairen erfollegräich</string>
+    <string name="notification_adb_pairing_succeed_text">Dir kënnt elo de Shizuku Service starten.</string>
+    <string name="notification_adb_pairing_failed_title">D\'Koppel ass gescheitert</string>
+    <string name="notification_adb_pairing_retry">Probéiert nach eng Kéier</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">De Pairungsprozess erfuerdert datt Dir mat Shizuku Notifikatiounen interagéiert, erlaabt Iech Shizuku Notifikatiounen ze posten.</string>
+    <string name="notification_settings">Notifikatioun Astellunge</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS Benotzer mussen den Notifikatiounsstil op "native Style" vun "Notifikatiounen a Statusbar - Notifikatioun Display Settings" an de Systemastellungen wiesselen.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Soss kënnt Dir vläicht net de Paartcode vun der Notifikatioun aginn.</string>
+    <string name="adb_pairing_tutorial_content_notification">Eng Notifikatioun vu Shizuku hëlleft Iech de Pairen ofzeschléissen.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Bedenkt datt déi lénks Säit vun der Optioun "Wireless Debugging" klicktbar ass, andeems Dir op klickt wäert eng nei Säit opmaachen. Just de Schalter op der rietser Säit opzemaachen ass e Feeler.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Virun Android 11 war eng Verbindung mat engem Computer erfuerderlech fir drahtlos Debugging z\'aktivéieren.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Schrëtt fir Schrëtt Guide</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku erfuerdert Zougang zum lokalen Netzwierk, deen duerch Netzpermissiounen kontrolléiert gëtt.</string>
+    <string name="adb_pairing_button_grant_local_network">Gitt lokal Netzwierk Permissiounen</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Deaktivéiert d\'Batterieoptimiséierung fir Shizuku op e puer Systemer déi Apps net erlaben Zougang zum Netz ze kréien wann onsichtbar, och wann d\'App Virdergrond Servicer als Standard benotzt.</string>
+    <string name="settings_dynamic_color">Dynamesch Faarf Auswiel</string>
+    <string name="home_app_management_empty">Keng autoriséiert Uwendungen nach</string>
+    <string name="home_adb_is_limited_title">Dir musst zousätzlech Schrëtt huelen</string>
+    <string name="home_adb_is_limited_description">Ären Apparathersteller huet ADB Permissiounen limitéiert an Apps mat Shizuku funktionnéieren net richteg. \n\nNormalerweis kann dës Restriktioun opgehuewe ginn andeems e puer Optiounen an "Entwéckleroptiounen" ugepasst ginn. Liest w.e.g. d\'Hëllef fir ze léieren wéi. \n\nDir musst vläicht Shizuku nei starten fir datt d\'Operatioun a Kraaft trieden.</string>
+    <string name="about_reference"><![CDATA[Dëse Projet bezitt sech op d\'Ännerungen un Shizuku, déi vum <b><a href="%1$s">dësem Projet</a></b> gemaach goufen]]></string>
+</resources>

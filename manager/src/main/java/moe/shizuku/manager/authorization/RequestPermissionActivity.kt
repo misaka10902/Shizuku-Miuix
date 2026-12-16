@@ -19,20 +19,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppActivity
-import moe.shizuku.manager.ktx.toHtml
+import moe.shizuku.manager.ui.HapticGlassDialogButton
 import moe.shizuku.manager.ui.MiuixGlassDialog
 import moe.shizuku.manager.ui.ShizukuTheme
 import moe.shizuku.manager.ui.htmlToPlainText
 import moe.shizuku.manager.utils.Logger.LOGGER
-import rikka.core.res.resolveColor
-import rikka.html.text.HtmlCompat
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
 import rikka.shizuku.server.ktx.workerHandler
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import java.util.concurrent.CountDownLatch
@@ -206,7 +203,7 @@ private fun PermissionDialogContent(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        GlassDialogButton(
+        HapticGlassDialogButton(
             onClick = onPrimary,
             modifier = Modifier.fillMaxWidth(),
             role = GlassDialogButtonRole.Primary,
@@ -214,7 +211,7 @@ private fun PermissionDialogContent(
             Text(text = primaryText, style = MiuixTheme.textStyles.button)
         }
         if (secondaryText != null) {
-            GlassDialogButton(
+            HapticGlassDialogButton(
                 onClick = onSecondary,
                 modifier = Modifier.fillMaxWidth(),
             ) {

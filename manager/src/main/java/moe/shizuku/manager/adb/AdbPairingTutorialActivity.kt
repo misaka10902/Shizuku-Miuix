@@ -28,7 +28,6 @@ import moe.shizuku.manager.ui.pageScroll
 import moe.shizuku.manager.ui.htmlText
 import moe.shizuku.manager.ui.CardActionButton
 import moe.shizuku.manager.ui.CardSpacing
-import moe.shizuku.manager.ui.PageListPadding
 import moe.shizuku.manager.ui.SettingsCard
 import moe.shizuku.manager.ui.ShizukuTheme
 import rikka.compatibility.DeviceCompatibility
@@ -45,7 +44,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
@@ -232,12 +230,12 @@ private fun PairingTutorialScreen(
                 onClick = onBack,
             )
         },
-    ) { scene, topPadding, scrollBehavior, backdrop ->
+    ) { pagePadding, scrollBehavior, backdrop ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .pageScroll(scrollBehavior),
-            contentPadding = PageListPadding(topPadding),
+            contentPadding = pagePadding,
             verticalArrangement = Arrangement.spacedBy(CardSpacing),
         ) {
             if (!state.notificationEnabled) {

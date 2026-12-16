@@ -1,3 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="cannot_connect_port">Δεν είναι δυνατή η σύνδεση με την υπηρεσία ασύρματου εντοπισμού σφαλμάτων.</string> <string name="paring_code_is_wrong">Ο κωδικός σύζευξης είναι εσφαλμένος.</string> <string name="dialog_adb_pairing_paring_code">Κωδικός σύζευξης</string> <string name="dialog_adb_pairing_discovery">Αναζήτηση για υπηρεσία σύζευξης</string> <string name="dialog_adb_pairing_title">Σύζευξη με συσκευή</string> <string name="adb_pairing">Σύζευξη</string> <string name="dialog_adb_invalid_port">Η θύρα είναι ένας ακέραιος αριθμός μεταξύ 1 και 65535.</string> <string name="dialog_adb_discovery">Αναζήτηση για υπηρεσία ασύρματου εντοπισμού σφαλμάτων</string> <string name="home_wireless_adb_view_guide_button">Αναλυτικός οδηγός</string> <string name="home_wireless_adb_description_pre_11">Πριν από το Android 11, είναι απαραίτητη η σύνδεση με έναν υπολογιστή για την ενεργοποίηση του ασύρματου εντοπισμού σφαλμάτων.</string> <string name="home_adb_button_view_command">Προβολή εντολής</string> <string name="home_adb_button_view_help">Ανάγνωση βοήθειας</string> <string name="home_adb_description">Για συσκευές χωρίς πρόσβαση root, πρέπει να χρησιμοποιήσετε το ADB για την εκκίνηση του Shizuku (απαιτεί σύνδεση σε υπολογιστή). Αυτή η διαδικασία θα πρέπει να επαναλαμβάνεται κάθε φορά που επανεκκινείται η συσκευή. <b><a href="%1$s">Διαβάστε τη βοήθεια</a></b>.</string> <string name="home_adb_title">Έναρξη μέσω σύνδεσης με υπολογιστή</string> <string name="home_status_service_version_update">Έκδοση %2$s, %1$s&lt;br&gt;Κάντε ξανά εκκίνηση για ενημέρωση στην έκδοση %3$s</string> <string name="home_status_service_not_running">Το %1$s δεν εκτελείται</string> <string name="home_status_service_is_running">Το %1$s εκτελείται</string> <string name="dialog_adb_port">Θύρα</string> <string name="home_wireless_adb_title">Έναρξη μέσω Ασύρματου εντοπισμού σφαλμάτων</string>
+<resources>
+    <string name="permission_label">Χρησιμοποιήστε το Shizuku</string>
+    <string name="permission_description">Επιτρέπει στην εφαρμογή να χρησιμοποιεί το Shizuku.</string>
+    <string name="home_status_service_is_running">Το %1$s εκτελείται</string>
+    <string name="home_status_service_version">Έκδοση %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Έκδοση %2$s, %1$s<br>Κάντε ξανά εκκίνηση για ενημέρωση στην έκδοση %3$s]]></string>
+    <string name="home_status_service_not_running">Το %1$s δεν εκτελείται</string>
+    <string name="home_root_button_start">εκκίνηση</string>
+    <string name="home_root_button_restart">Επανεκκίνηση</string>
+    <string name="home_root_title"><![CDATA[Εκκίνηση απευθείας σε μια ριζωμένη συσκευή]]></string>
+    <string name="home_adb_title"><![CDATA[Ξεκινήστε να χρησιμοποιείτε το ADB στον υπολογιστή σας]]></string>
+    <string name="home_adb_description"><![CDATA[Για συσκευές χωρίς root, μπορείτε να συνδέσετε το τηλέφωνο στον υπολογιστή και να χρησιμοποιήσετε το ADB για να ξεκινήσετε το Shizuku. Εάν χρειαστεί να το κάνετε ξανά μετά την επανεκκίνηση της συσκευής, <b><a href=\"%1$s\">διαβάστε τη βοήθεια</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Για συσκευές με root, μπορείτε να κάνετε κλικ στο κουμπί παρακάτω για να ξεκινήσετε απευθείας το Shizuku. Επιπλέον, το Shizuku μπορεί να ξεκινήσει αυτόματα κατά την εκκίνηση. Εάν δεν τεθεί σε ισχύ, ελέγξτε εάν το σύστημά σας ή τα εργαλεία τρίτων περιορίζουν το Shizuku. Μπορείτε να ανατρέξετε στο %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">αντίγραφο</string>
+    <string name="home_adb_dialog_view_command_button_send">στέλνω</string>
+    <string name="home_adb_button_view_command">Προβολή εντολής</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Υπάρχουν κάποιες άλλες σημειώσεις, φροντίστε να διαβάσετε τη βοήθεια.]]></string>
+    <string name="dialog_legacy_not_support_title">Το %1$s δεν υποστηρίζει το σύγχρονο Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Το παλιό Shizuku καταργήθηκε τον Μάρτιο του 2019. Επιπλέον, το παλιό Shizuku δεν θα λειτουργεί σε νεότερες εκδόσεις του Android. <p>Ζητήστε από τον προγραμματιστή του <b>%1$s</b> για ενημέρωση.]]></string>
+    <string name="dialog_requesting_legacy_title">Το %1$s ζητά το Old Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[Το <b>%1$s</b> υποστηρίζει το σύγχρονο Shizuku, αλλά ζητά το παλιό Shizuku. Αυτό μπορεί να οφείλεται στο ότι το Shizuku δεν εκτελείται, ελέγξτε μέσα από την εφαρμογή Shizuku. <p>Το παλιό Shizuku καταργήθηκε τον Μάρτιο του 2019.]]></string>
+    <string name="home_app_management_title">Διαχείριση εφαρμογών</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d εξουσιοδοτημένες εφαρμογές]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Οι εφαρμογές που έχουν ζητήσει ή διεκδικήσουν το Shizuku θα εμφανιστούν εδώ, πατήστε για διαχείριση εξουσιοδοτημένων εφαρμογών</string>
+    <string name="toast_copied_to_clipboard">Το %s\nέχει αντιγραφεί στο πρόχειρο.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Ανοίξτε το Shizuku</string>
+    <string name="action_about">για</string>
+    <string name="about_view_source_code"><![CDATA[Δείτε τον πηγαίο κώδικα στο %s]]></string>
+    <string name="settings_title">στήνω</string>
+    <string name="start_with_root_failed">Δεν είναι δυνατή η εκκίνηση της υπηρεσίας επειδή δεν έχουν παραχωρηθεί δικαιώματα root ή η συσκευή δεν διαθέτει root.</string>
+    <string name="notification_channel_service_status">Κατάσταση εκκίνησης υπηρεσίας</string>
+    <string name="notification_service_starting">Η υπηρεσία Shizuku ξεκινά...</string>
+    <string name="notification_service_start_failed">Αποτυχία εκκίνησης της υπηρεσίας Shizuku.</string>
+    <string name="notification_service_start_no_root">Το αίτημα για δικαιώματα root απέτυχε.</string>
+    <string name="notification_working">Στη δουλειά…</string>
+    <string name="settings_language">γλώσσα</string>
+    <string name="settings_user_interface">Εμφάνιση διεπαφής</string>
+    <string name="settings_startup">εκκίνηση</string>
+    <string name="app_management_dialog_adb_is_limited_title">Περιορίζονται τα δικαιώματα ADB</string>
+    <string name="app_management_dialog_adb_is_limited_message">Το πιο πιθανό είναι ότι ο κατασκευαστής της συσκευής σας έχει περιορίσει τα δικαιώματα του ADB. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Αυτό το έγγραφο&lt;/a&gt;&lt;/b&gt; μπορεί να έχει μια λύση για το σύστημά σας.</string>
+    <string name="home_adb_button_view_help">Ανάγνωση βοήθειας</string>
+    <string name="dialog_cannot_open_browser_title">Δεν είναι δυνατή η εκκίνηση του προγράμματος περιήγησης</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[Το <b>%s</b> έχει αντιγραφεί στο πρόχειρο.]]></string>
+    <string name="home_learn_more_title">Γνωρίστε το Shizuku</string>
+    <string name="home_learn_more_description">Μάθετε πώς να αναπτύσσεστε με το Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Το Shizuku πρέπει να εκτελεστεί ως root</string>
+    <string name="settings_translation_contributors">Συνεργάτης Μετάφρασης</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Συμμετοχή στη μετάφραση</string>
+    <string name="settings_translation_summary">Βοηθήστε μας να μεταφράσουμε το %s στη γλώσσα σας</string>
+    <string name="dialog_adb_port">Θύρα</string>
+    <string name="adb_pairing">Σύζευξη</string>
+    <string name="dialog_adb_pairing_title">Σύζευξη με συσκευή</string>
+    <string name="dialog_adb_pairing_paring_code">Κωδικός σύζευξης</string>
+    <string name="starter">Ξεκινήστε το πρόγραμμα</string>
+    <string name="dialog_adb_invalid_port">Η θύρα είναι ένας ακέραιος αριθμός μεταξύ 1 και 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Έναρξη μέσω Ασύρματου εντοπισμού σφαλμάτων]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Σε Android 11 ή νεότερη έκδοση, μπορείτε να ενεργοποιήσετε τον ασύρματο εντοπισμό σφαλμάτων και να εκκινήσετε το Shizuku απευθείας από τη συσκευή σας χωρίς να συνδεθείτε σε υπολογιστή, πρώτα ανατρέξτε στον <a href=\"%1$s\">οδηγό βήμα προς βήμα</a>.]]></string>
+    <string name="action_stop">Σταματήστε το Shizuku</string>
+    <string name="dialog_stop_message">Η υπηρεσία Shizuku θα διακοπεί.</string>
+    <string name="paring_code_is_wrong">Ο κωδικός σύζευξης είναι εσφαλμένος.</string>
+    <string name="cannot_connect_port">Δεν είναι δυνατή η σύνδεση με την υπηρεσία ασύρματου εντοπισμού σφαλμάτων.</string>
+    <string name="adb_pairing_requires_multi_window">Εισαγάγετε πρώτα τη λειτουργία διαίρεσης οθόνης (πολλαπλών παραθύρων).</string>
+    <string name="adb_error_key_store">Δεν είναι δυνατή η δημιουργία κλειδιού για ασύρματο εντοπισμό σφαλμάτων. \nΑυτό μπορεί να οφείλεται στο ότι ο μηχανισμός KeyStore σε αυτήν τη συσκευή είναι κατεστραμμένος.</string>
+    <string name="adb_pair_required">Πραγματοποιήστε πρώτα τα βήματα σύζευξης.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Το σύστημα απαιτεί ο διάλογος σύζευξης να είναι ορατό ανά πάσα στιγμή και η χρήση της λειτουργίας διαίρεσης οθόνης είναι ο μόνος τρόπος για να κάνετε ταυτόχρονα ορατά τόσο αυτήν την εφαρμογή όσο και το παράθυρο διαλόγου συστήματος.</string>
+    <string name="dialog_adb_discovery">Αναζήτηση για υπηρεσία ασύρματου εντοπισμού σφαλμάτων</string>
+    <string name="dialog_adb_discovery_message">Ενεργοποιήστε τη δυνατότητα "Ασύρματο εντοπισμό σφαλμάτων" στις "Επιλογές προγραμματιστή". Ο "Ασύρματος εντοπισμός σφαλμάτων" απενεργοποιείται αυτόματα όταν αλλάζει το δίκτυο.
+\n
+\nΣημείωση: Μην απενεργοποιήσετε τις "Επιλογές προγραμματιστή" ή "Εντοπισμός σφαλμάτων USB", διαφορετικά το Shizuku θα διακοπεί.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Εάν συνεχίσετε να αναζητάτε, δοκιμάστε να απενεργοποιήσετε και να ενεργοποιήσετε το "Ασύρματο εντοπισμό σφαλμάτων".</string>
+    <string name="dialog_adb_pairing_discovery">Αναζήτηση για υπηρεσία σύζευξης</string>
+    <string name="dialog_wireless_adb_not_enabled">Ο ασύρματος εντοπισμός σφαλμάτων δεν είναι ενεργοποιημένος.
+\nΛάβετε υπόψη ότι πριν από το Android 11, πρέπει να συνδεθεί ένας υπολογιστής για να ενεργοποιηθεί ο εντοπισμός σφαλμάτων ασύρματου δικτύου.</string>
+    <string name="dialog_adb_pairing_message">Ακολουθήστε τα παρακάτω βήματα για να ξεκινήσετε τη σύζευξη: "Επιλογές προγραμματιστή - Ασύρματο εντοπισμό σφαλμάτων - Σύζευξη συσκευής με χρήση κωδικού σύζευξης".
+\n
+\nΜόλις ξεκινήσει η διαδικασία σύζευξης, θα μπορείτε να εισαγάγετε τον κωδικό σύζευξης.</string>
+    <string name="development_settings">Επιλογές προγραμματιστή</string>
+    <string name="settings_start_on_boot_summary">Για συσκευές με root, το Shizuku μπορεί να ξεκινήσει κατά την εκκίνηση</string>
+    <string name="settings_start_on_boot">Προσπαθήστε να κάνετε εκκίνηση</string>
+    <string name="permission_warning_template"><![CDATA[Να επιτρέπεται <b>%1$s</b>%2$s;]]></string>
+    <string name="grant_dialog_button_allow_always">επιτρέπεται πάντα</string>
+    <string name="grant_dialog_button_deny">απορρίπτω</string>
+    <string name="home_terminal_title">Χρήση του Shizuku σε μια εφαρμογή τερματικού</string>
+    <string name="home_terminal_page_title">Χρήση στο τερματικό</string>
+    <string name="home_terminal_description">Εκτελέστε εντολές μέσω Shizuku στην εφαρμογή Terminal</string>
+    <string name="terminal_tutorial_1">Αρχικά, εξάγετε το αρχείο σε οποιαδήποτε τοποθεσία θέλετε. Θα βρείτε δύο αρχεία, %1$s και %2$s.</string>
+    <string name="terminal_tutorial_1_description">Εάν υπάρχουν ήδη αρχεία με το ίδιο όνομα στον επιλεγμένο φάκελο, θα διαγραφούν. \n\nΗ συνάρτηση εξαγωγής χρησιμοποιεί SAF (Πλαίσιο πρόσβασης αποθήκευσης).</string>
+    <string name="terminal_export_files">Εξαγωγή αρχείου</string>
+    <string name="terminal_tutorial_2">Στη συνέχεια, χρησιμοποιήστε οποιοδήποτε πρόγραμμα επεξεργασίας κειμένου για να ανοίξετε και να επεξεργαστείτε το %1$s.</string>
+    <string name="terminal_tutorial_2_description">Για παράδειγμα, εάν θέλετε να χρησιμοποιήσετε το Shizuku στο %1$s, θα πρέπει να αντικαταστήσετε το %2$s με το %3$s (το %4$s είναι το όνομα πακέτου του %1$s).</string>
+    <string name="terminal_tutorial_3">Τέλος, μετακινώντας το αρχείο σε μια θέση όπου η εφαρμογή Terminal μπορεί να έχει πρόσβαση σε αυτό, μπορείτε να χρησιμοποιήσετε το %1$s για να εκτελέσετε εντολές μέσω του Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Μερικές συμβουλές: Παραχωρήστε άδεια εκτέλεσης στο %1$s και προσθέστε το στο %2$s και θα μπορείτε να χρησιμοποιήσετε απευθείας το %1$s.</string>
+    <string name="rish_description"><![CDATA[
+πέρασμα%1$s, μπορείτε να συνδεθείτε και να αλληλεπιδράσετε με το κέλυφος που εκτελείται από τη Shizuku από οποιαδήποτε εφαρμογή τερματικού.
+<p>συγγενεύων%1$sΠώς να το χρησιμοποιήσετε, κάντε κλικ για να διαβάσετε το έγγραφο.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Αντιστοιχίστε το Shizuku με τη συσκευή σας</string>
+    <string name="adb_pairing_tutorial_content_steps">Εισαγάγετε "Επιλογές προγραμματιστή - Ασύρματο εντοπισμό σφαλμάτων". Πατήστε "Σύζευξη συσκευής με κωδικό" και θα δείτε έναν εξαψήφιο κωδικό.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Εισαγάγετε τον κωδικό στην ειδοποίηση για να ολοκληρώσετε τη σύζευξη.</string>
+    <string name="adb_pairing_tutorial_content_finish">Επιστρέψτε στο Shizuku και ενεργοποιήστε το Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Ασύρματη σύζευξη εντοπισμού σφαλμάτων</string>
+    <string name="notification_adb_pairing_input_paring_code">Εισαγάγετε τον κωδικό ζεύξης</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Αναζήτηση για υπηρεσίες αντιστοίχισης</string>
+    <string name="notification_adb_pairing_service_found_title">Βρέθηκε αντίστοιχη υπηρεσία</string>
+    <string name="notification_adb_pairing_stop_searching">Διακοπή αναζήτησης</string>
+    <string name="notification_adb_pairing_working_title">Η σύζευξη σε εξέλιξη</string>
+    <string name="notification_adb_pairing_succeed_title">Επιτυχής σύζευξη</string>
+    <string name="notification_adb_pairing_succeed_text">Τώρα μπορείτε να ξεκινήσετε την υπηρεσία Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">Η σύζευξη απέτυχε</string>
+    <string name="notification_adb_pairing_retry">Προσπαθήστε ξανά</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Η διαδικασία σύζευξης απαιτεί από εσάς να αλληλεπιδράτε με τις ειδοποιήσεις του Shizuku. Επιτρέψτε στον Shizuku να δημοσιεύει ειδοποιήσεις.</string>
+    <string name="notification_settings">Ρυθμίσεις ειδοποιήσεων</string>
+    <string name="adb_pairing_tutorial_content_miui">Οι χρήστες του Xiaomi HyperOS πρέπει να αλλάξουν το στυλ ειδοποίησης σε "εγγενές στυλ" από το "Γραμμή ειδοποιήσεων και κατάστασης - Ρυθμίσεις εμφάνισης ειδοποιήσεων" στις ρυθμίσεις συστήματος.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Διαφορετικά, ενδέχεται να μην μπορείτε να εισαγάγετε τον κωδικό σύζευξης από την ειδοποίηση.</string>
+    <string name="adb_pairing_tutorial_content_notification">Μια ειδοποίηση από το Shizuku θα σας βοηθήσει να ολοκληρώσετε τη σύζευξη.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Σημειώστε ότι η αριστερή πλευρά της επιλογής "Ασύρματο εντοπισμό σφαλμάτων" μπορεί να κάνει κλικ, κάνοντας κλικ σε αυτήν θα ανοίξει μια νέα σελίδα. Απλώς το να ανοίξεις τον διακόπτη στα δεξιά είναι λάθος.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Πριν από το Android 11, είναι απαραίτητη η σύνδεση με έναν υπολογιστή για την ενεργοποίηση του ασύρματου εντοπισμού σφαλμάτων.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Αναλυτικός οδηγός</string>
+    <string name="adb_pairing_tutorial_content_network">Το Shizuku απαιτεί πρόσβαση στο τοπικό δίκτυο, το οποίο ελέγχεται από δικαιώματα δικτύου.</string>
+    <string name="adb_pairing_button_grant_local_network">Εκχώρηση αδειών τοπικού δικτύου</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Απενεργοποιήστε τη βελτιστοποίηση μπαταρίας για το Shizuku σε ορισμένα συστήματα που δεν επιτρέπουν στις εφαρμογές να έχουν πρόσβαση στο δίκτυο όταν είναι αόρατες, ακόμα κι αν η εφαρμογή χρησιμοποιεί υπηρεσίες προσκηνίου ως βασική.</string>
+    <string name="settings_dynamic_color">Δυναμική επιλογή χρώματος</string>
+    <string name="home_app_management_empty">Δεν υπάρχουν ακόμη εγκεκριμένες εφαρμογές</string>
+    <string name="home_adb_is_limited_title">Πρέπει να κάνετε επιπλέον βήματα</string>
+    <string name="home_adb_is_limited_description">Ο κατασκευαστής της συσκευής σας έχει περιορίσει τα δικαιώματα ADB και οι εφαρμογές που χρησιμοποιούν το Shizuku δεν θα λειτουργούν σωστά. \n\nΣυνήθως, αυτός ο περιορισμός μπορεί να αρθεί προσαρμόζοντας ορισμένες επιλογές στις "Επιλογές προγραμματιστή". Διαβάστε τη βοήθεια για να μάθετε πώς. \n\nΜπορεί να χρειαστεί να επανεκκινήσετε το Shizuku για να τεθεί σε ισχύ η λειτουργία.</string>
+    <string name="about_reference"><![CDATA[Το έργο αυτό βασίζεται στις αλλαγές στο Shizuku που έκανε <b><a href="%1$s">αυτό το έργο</a></b>]]></string>
 </resources>

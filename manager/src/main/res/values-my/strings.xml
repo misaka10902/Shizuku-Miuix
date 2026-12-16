@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Shizuku ကိုသုံးပါ။</string>
+    <string name="permission_description">အက်ပ်အား Shizuku ကို အသုံးပြုခွင့်ပေးသည်။</string>
+    <string name="home_status_service_is_running">%1$s လုပ်ဆောင်နေပါသည်။</string>
+    <string name="home_status_service_version">ဗားရှင်း %2$s၊ %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[ဗားရှင်း %2$s၊ %1$s<br>ဗားရှင်း %3$s သို့ အဆင့်မြှင့်ရန် ထပ်မံစတင်ပါ။]]></string>
+    <string name="home_status_service_not_running">%1$s သည် မလည်ပတ်ပါ။</string>
+    <string name="home_root_button_start">စတင်တည်ထောင်သည်</string>
+    <string name="home_root_button_restart">ပြန်စတင်သည်</string>
+    <string name="home_root_title"><![CDATA[အမြစ်တွယ်ထားသော စက်ပေါ်တွင် တိုက်ရိုက်ဖွင့်ပါ။]]></string>
+    <string name="home_adb_title"><![CDATA[သင့်ကွန်ပျူတာပေါ်တွင် ADB ကို စတင်အသုံးပြုပါ။]]></string>
+    <string name="home_adb_description"><![CDATA[Root မလိုပဲ စက်ပစ္စည်းများအတွက် သင်သည် ဖုန်းကို ကွန်ပျူတာနှင့် ချိတ်ဆက်နိုင်ပြီး Shizuku စတင်ရန် ADB ကို အသုံးပြုနိုင်သည်။ စက်ပစ္စည်းကို ပြန်လည်စတင်ပြီးနောက် ထပ်မံပြုလုပ်ရန် လိုအပ်ပါက၊ ကျေးဇူးပြု၍ <b><a href=\"%1$s\">အကူအညီကို ဖတ်ပါ</a></b>။]]></string>
+    <string name="home_root_description"><![CDATA[Root လုပ်ထားသော စက်ပစ္စည်းများအတွက်၊ Shizuku တိုက်ရိုက်စတင်ရန် အောက်ပါခလုတ်ကို နှိပ်နိုင်ပါသည်။ ထို့အပြင်၊ Shizuku သည် booting လုပ်သည့်အခါအလိုအလျောက်စတင်နိုင်သည်။ ၎င်းသည် အကျိုးသက်ရောက်မှုမရှိပါက၊ သင်၏စနစ် သို့မဟုတ် ပြင်ပအဖွဲ့အစည်းကိရိယာများက Shizuku ကို ကန့်သတ်ထားခြင်းရှိမရှိ စစ်ဆေးပါ။ သင်သည် %s ကို ကိုးကားနိုင်သည်။]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">ကော်ပီ</string>
+    <string name="home_adb_dialog_view_command_button_send">ပို့ပါ။</string>
+    <string name="home_adb_button_view_command">ညွှန်ကြားချက်များကို ကြည့်ရှုပါ။</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* အခြားမှတ်စုအချို့ ရှိပါသည်၊ အကူအညီကို သေချာဖတ်ပါ။]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s သည် ခေတ်မီ Shizuku ကို မပံ့ပိုးပါ။</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[အဟောင်း Shizuku ကို မတ်လ 2019 တွင် ရပ်ဆိုင်းထားသည်။ ထို့အပြင်၊ Shizuku အဟောင်းသည် Android ဗားရှင်းအသစ်များတွင် အလုပ်မလုပ်တော့ပါ။ <p>အပ်ဒိတ်တစ်ခုအတွက် <b>%1$s</b> ၏ developer ကို တောင်းဆိုပါ။]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s သည် Old Shizuku ကို တောင်းဆိုနေသည်။</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> သည် ခေတ်မီ Shizuku ကို ပံ့ပိုးသည်၊ သို့သော် ၎င်းသည် Shizuku အဟောင်းကို တောင်းဆိုနေသည်။ Shizuku အလုပ်မလုပ်ခြင်းကြောင့် ဖြစ်နိုင်သည်၊ ကျေးဇူးပြု၍ Shizuku အက်ပ်အတွင်း စစ်ဆေးပါ။ <p>Old Shizuku ကို မတ်လ 2019 တွင် ငြင်းပယ်ခဲ့သည်။]]></string>
+    <string name="home_app_management_title">လျှောက်လွှာစီမံခန့်ခွဲမှု</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d အက်ပ်များကို ခွင့်ပြုထားသည်။]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Shizuku တောင်းဆိုထားသော သို့မဟုတ် တောင်းဆိုထားသော အက်ပ်များသည် ဤနေရာတွင် ပေါ်လာမည်ဖြစ်ပြီး၊ ခွင့်ပြုထားသောအက်ပ်များကို စီမံခန့်ခွဲရန် နှိပ်ပါ။</string>
+    <string name="toast_copied_to_clipboard">%s\nh ကို ကလစ်ဘုတ်သို့ ကူးယူထားသည်။</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku ကိုဖွင့်ပါ။</string>
+    <string name="action_about">အကြောင်း</string>
+    <string name="about_view_source_code"><![CDATA[အရင်းအမြစ်ကုဒ်ကို %s တွင်ကြည့်ပါ။]]></string>
+    <string name="settings_title">တည်ဆောက်သည်</string>
+    <string name="start_with_root_failed">root ခွင့်ပြုချက်မပေးထားခြင်း သို့မဟုတ် စက်တွင် root မရှိသောကြောင့် ဝန်ဆောင်မှုကို စတင်၍မရပါ။</string>
+    <string name="notification_channel_service_status">ဝန်ဆောင်မှုစတင်မှုအခြေအနေ</string>
+    <string name="notification_service_starting">Shizuku ဝန်ဆောင်မှု စတင်နေပါပြီ...</string>
+    <string name="notification_service_start_failed">Shizuku ဝန်ဆောင်မှုကို စတင်ရန် မအောင်မြင်ပါ။</string>
+    <string name="notification_service_start_no_root">အမြစ်အခွင့်အရေးများ တောင်းဆိုမှု မအောင်မြင်ပါ။</string>
+    <string name="notification_working">အလုပ်မှာ…</string>
+    <string name="settings_language">ဘာသာစကား</string>
+    <string name="settings_user_interface">မျက်နှာပြင်အသွင်အပြင်</string>
+    <string name="settings_startup">စတင်တည်ထောင်သည်</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB ခွင့်ပြုချက်များကို ကန့်သတ်ထားသည်။</string>
+    <string name="app_management_dialog_adb_is_limited_message">သင့်စက်ပစ္စည်းထုတ်လုပ်သူသည် ADB ၏ခွင့်ပြုချက်များကို ကန့်သတ်ထားခြင်းကြောင့် ဖြစ်နိုင်ခြေအရှိဆုံးဖြစ်သည်။ &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;ဤစာရွက်စာတမ်း&lt;/a&gt;&lt;/b&gt;သည် သင့်စနစ်အတွက် ဖြေရှင်းချက်တစ်ခု ရှိနိုင်ပါသည်။</string>
+    <string name="home_adb_button_view_help">ကူညီဖတ်ပါ။</string>
+    <string name="dialog_cannot_open_browser_title">ဘရောက်ဆာကို စတင်၍မရပါ။</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> ကို ကလစ်ဘုတ်သို့ ကူးယူထားပါသည်။]]></string>
+    <string name="home_learn_more_title">Shizuku ကို သိအောင်လုပ်ပါ။</string>
+    <string name="home_learn_more_description">Shizuku ဖြင့် ဖွံ့ဖြိုးတိုးတက်အောင် လေ့လာပါ။</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku ကို root အနေဖြင့်လုပ်ဆောင်ရန်လိုအပ်သည်။</string>
+    <string name="settings_translation_contributors">ဘာသာပြန် ပံ့ပိုးသူ</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">ဘာသာပြန်ခြင်းတွင် ပါဝင်ပါ။</string>
+    <string name="settings_translation_summary">%s ကို သင့်ဘာသာစကားသို့ ဘာသာပြန်ဆိုရန် ကျွန်ုပ်တို့ကို ကူညီပေးပါ။</string>
+    <string name="dialog_adb_port">ဆိပ်ကမ်းနံပါတ်</string>
+    <string name="adb_pairing">တွဲ</string>
+    <string name="dialog_adb_pairing_title">စက်နှင့်တွဲပါ။</string>
+    <string name="dialog_adb_pairing_paring_code">တွဲချိတ်ခြင်းကုဒ်</string>
+    <string name="starter">အစီအစဉ်ကိုစတင်ပါ။</string>
+    <string name="dialog_adb_invalid_port">ပို့တ်နံပါတ်သည် 1 မှ 65535 အထိ ကိန်းပြည့်ဖြစ်သည်။</string>
+    <string name="home_wireless_adb_title"><![CDATA[ကြိုးမဲ့ အမှားရှာပြင်ခြင်းမှတစ်ဆင့် စတင်ပါ။]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Android 11 နှင့် အထက်တွင် သင်သည် ကြိုးမဲ့ အမှားရှာပြင်ခြင်းကို ဖွင့်နိုင်ပြီး ကွန်ပျူတာနှင့် မချိတ်ဆက်ဘဲ သင့်စက်မှ Shizuku ကို တိုက်ရိုက်ဖွင့်နိုင်သည်၊ ဦးစွာ <a href=\"%1$s\">အဆင့်ဆင့်လမ်းညွှန်</a> ကိုကြည့်ပါ။]]></string>
+    <string name="action_stop">Shizuku ရပ်လိုက်ပါ။</string>
+    <string name="dialog_stop_message">Shizuku ဝန်ဆောင်မှုကို ရပ်တန့်ပါမည်။</string>
+    <string name="paring_code_is_wrong">တွဲချိတ်မှုကုဒ် မှားနေသည်။</string>
+    <string name="cannot_connect_port">ကြိုးမဲ့ အမှားရှာပြင်ခြင်း ဝန်ဆောင်မှုသို့ ချိတ်ဆက်၍မရပါ။</string>
+    <string name="adb_pairing_requires_multi_window">ကျေးဇူးပြု၍ မျက်နှာပြင်ခွဲပိုင်း (ဝင်းဒိုးမျိုးစုံ) မုဒ်ကို ဦးစွာ ထည့်သွင်းပါ။</string>
+    <string name="adb_error_key_store">ကြိုးမဲ့ အမှားရှာပြင်ခြင်းအတွက် သော့ကို ထုတ်လုပ်၍မရပါ။ \nဤစက်ပစ္စည်းရှိ KeyStore ယန္တရားကို ပျက်သွားခြင်းကြောင့် ဖြစ်နိုင်ပါသည်။</string>
+    <string name="adb_pair_required">ကျေးဇူးပြု၍ တွဲချိတ်ခြင်းအဆင့်များကို ဦးစွာလုပ်ဆောင်ပါ။</string>
+    <string name="adb_pairing_requires_multi_window_reason">စနစ်သည် တွဲချိတ်သည့် ဒိုင်ယာလော့ဂ်ကို အချိန်တိုင်း မြင်နိုင်စေရန် လိုအပ်ပြီး မျက်နှာပြင်ခွဲမုဒ်ကို အသုံးပြုခြင်းသည် ဤအက်ပ်နှင့် စနစ်ဒိုင်ယာလော့ဂ်ကို တစ်ချိန်တည်းတွင် မြင်နိုင်စေရန် တစ်ခုတည်းသောနည်းလမ်းဖြစ်သည်။</string>
+    <string name="dialog_adb_discovery">ကြိုးမဲ့ အမှားရှာပြင်ခြင်း ဝန်ဆောင်မှုများကို ရှာဖွေနေပါသည်။</string>
+    <string name="dialog_adb_discovery_message">"Developer Options" တွင် "ကြိုးမဲ့ အမှားရှာပြင်ခြင်း" အင်္ဂါရပ်ကို ဖွင့်ပါ။ ကွန်ရက်ပြောင်းလဲသည့်အခါ "ကြိုးမဲ့ အမှားရှာပြင်ခြင်း" ကို အလိုအလျောက် ပိတ်ပါသည်။
+\n
+\nမှတ်ချက်- "Developer Options" သို့မဟုတ် "USB Debugging" ကို မပိတ်ပါနှင့်၊ မဟုတ်ပါက Shizuku ကို ရပ်သွားပါမည်။</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">သင် ဆက်လက်ရှာဖွေနေပါက "ကြိုးမဲ့ အမှားရှာပြင်ခြင်း" ကို ပိတ်ပြီး ဖွင့်ကြည့်ပါ။</string>
+    <string name="dialog_adb_pairing_discovery">ကိုက်ညီမှုရှိသော ဝန်ဆောင်မှုများကို ရှာဖွေခြင်း။</string>
+    <string name="dialog_wireless_adb_not_enabled">ကြိုးမဲ့ အမှားရှာပြင်ခြင်းကို ဖွင့်မထားပါ။
+\nAndroid 11 မတိုင်မီတွင် ကြိုးမဲ့ အမှားရှာပြင်ခြင်းကို ဖွင့်ရန် ကွန်ပျူတာနှင့် ချိတ်ဆက်ရမည်ဖြစ်ကြောင်း ကျေးဇူးပြု၍ သတိပြုပါ။</string>
+    <string name="dialog_adb_pairing_message">တွဲချိတ်ခြင်းစတင်ရန် အောက်ပါအဆင့်များကို လိုက်နာပါ- "ဆော့ဖ်ဝဲအင်ဂျင်နီယာ ရွေးချယ်စရာများ - ကြိုးမဲ့ အမှားရှာပြင်ခြင်း - တွဲချိတ်ခြင်းကုဒ်ကို အသုံးပြုသည့် ကိရိယာကို တွဲချိတ်ပါ"။
+\n
+\nတွဲချိတ်ခြင်းလုပ်ငန်းစဉ်စတင်သည်နှင့်၊ သင်သည် တွဲချိတ်ခြင်းကုဒ်ကို ထည့်သွင်းနိုင်မည်ဖြစ်သည်။</string>
+    <string name="development_settings">ဆော့ဖ်ဝဲရွေးချယ်စရာများ</string>
+    <string name="settings_start_on_boot_summary">Root လုပ်ထားသော စက်များအတွက် Shizuku ကို boot တွင် စတင်နိုင်ပါသည်။</string>
+    <string name="settings_start_on_boot">boot လုပ်ကြည့်ပါ။</string>
+    <string name="permission_warning_template"><![CDATA[<b>%1$s</b>%2$s ကို ခွင့်ပြုမလား။]]></string>
+    <string name="grant_dialog_button_allow_always">အမြဲတမ်းခွင့်ပြုပါတယ်။</string>
+    <string name="grant_dialog_button_deny">ငြင်းပယ်</string>
+    <string name="home_terminal_title">terminal အက်ပ်တွင် Shizuku ကိုအသုံးပြုခြင်း။</string>
+    <string name="home_terminal_page_title">terminal တွင်အသုံးပြုပါ။</string>
+    <string name="home_terminal_description">Terminal အက်ပ်တွင် Shizuku မှတစ်ဆင့် ညွှန်ကြားချက်များကို လုပ်ဆောင်ပါ။</string>
+    <string name="terminal_tutorial_1">ပထမဦးစွာ သင်အလိုရှိသော မည်သည့်နေရာတွင်မဆို ဖိုင်ကို တင်ပို့ပါ။ ဖိုင်နှစ်ခု၊ %1$s နှင့် %2$s ကို သင်တွေ့လိမ့်မည်။</string>
+    <string name="terminal_tutorial_1_description">ရွေးချယ်ထားသောဖိုင်တွဲတွင် အမည်တူဖိုင်များ ရှိနှင့်ပြီးဖြစ်ပါက ၎င်းတို့ကို ဖျက်ပစ်ပါမည်။ \n\nပို့ကုန်လုပ်ဆောင်ချက်သည် SAF (Storage Access Framework) ကို အသုံးပြုသည်။</string>
+    <string name="terminal_export_files">ဖိုင်ကို ထုတ်ယူပါ။</string>
+    <string name="terminal_tutorial_2">ထို့နောက် %1$s ကိုဖွင့်ပြီး တည်းဖြတ်ရန် မည်သည့်စာသားတည်းဖြတ်မှုကိုမဆို အသုံးပြုပါ။</string>
+    <string name="terminal_tutorial_2_description">ဥပမာအားဖြင့်၊ သင်သည် %1$s တွင် Shizuku ကို အသုံးပြုလိုပါက %2$s ကို %3$s ဖြင့် အစားထိုးသင့်သည် (%4$s သည် %1$s ၏ ပက်ကေ့ချ်အမည်) ဖြစ်သည်။</string>
+    <string name="terminal_tutorial_3">နောက်ဆုံးတွင်၊ Terminal အပလီကေးရှင်းမှ ၎င်းကိုဝင်ရောက်နိုင်သည့်နေရာသို့ ဖိုင်ကိုရွှေ့ခြင်းဖြင့်၊ Shizuku မှတစ်ဆင့် ညွှန်ကြားချက်များကို လုပ်ဆောင်ရန် %1$s ကို အသုံးပြုနိုင်သည်။</string>
+    <string name="terminal_tutorial_3_description">အကြံပြုချက်အချို့- %1$s အား ခွင့်ပြုချက်ပေး၍ ၎င်းကို %2$s သို့ ပေါင်းထည့်ပါက %1$s ကို တိုက်ရိုက်အသုံးပြုနိုင်ပါမည်။</string>
+    <string name="rish_description"><![CDATA[
+ဖြတ်သန်းပါ။%1$sသင်သည် မည်သည့် terminal application မှ Shizuku လည်ပတ်သည့် shell နှင့် ချိတ်ဆက်ပြီး အပြန်အလှန် တုံ့ပြန်နိုင်ပါသည်။
+<p>ဆက်စပ်%1$sအသုံးပြုနည်း၊ စာရွက်စာတမ်းကိုဖတ်ရန် နှိပ်ပါ။
+]]></string>
+    <string name="adb_pairing_tutorial_title">Shizuku ကို သင့်စက်နှင့် တွဲချိတ်ပါ။</string>
+    <string name="adb_pairing_tutorial_content_steps">"Developer Options - Wireless Debugging" ကိုရိုက်ထည့်ပါ။ "စက်ကို ကုဒ်ဖြင့် တွဲချိတ်ပါ" ကို နှိပ်ပြီး ဂဏန်းခြောက်လုံး ကုဒ်ကို တွေ့ရပါမည်။</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">တွဲချိတ်ခြင်းကို အပြီးသတ်ရန် အကြောင်းကြားချက်တွင် ကုဒ်ကို ထည့်ပါ။</string>
+    <string name="adb_pairing_tutorial_content_finish">Shizuku သို့ပြန်သွားပြီး Shizuku ကိုဖွင့်ပါ။</string>
+    <string name="notification_channel_adb_pairing">ကြိုးမဲ့ အမှားရှာပြင်ခြင်း တွဲချိတ်ခြင်း။</string>
+    <string name="notification_adb_pairing_input_paring_code">တွဲချိတ်ခြင်းကုဒ်ကို ထည့်ပါ။</string>
+    <string name="notification_adb_pairing_searching_for_service_title">ကိုက်ညီမှုရှိသော ဝန်ဆောင်မှုများကို ရှာဖွေခြင်း။</string>
+    <string name="notification_adb_pairing_service_found_title">ကိုက်ညီသောဝန်ဆောင်မှုကို တွေ့ရှိခဲ့သည်။</string>
+    <string name="notification_adb_pairing_stop_searching">ရှာဖွေမှုကို ရပ်လိုက်ပါ။</string>
+    <string name="notification_adb_pairing_working_title">တွဲနေပါသည်။</string>
+    <string name="notification_adb_pairing_succeed_title">တွဲချိတ်တာ အောင်မြင်တယ်။</string>
+    <string name="notification_adb_pairing_succeed_text">ယခုသင် Shizuku ဝန်ဆောင်မှုကို စတင်နိုင်ပါပြီ။</string>
+    <string name="notification_adb_pairing_failed_title">တွဲချိတ်ခြင်း မအောင်မြင်ပါ။</string>
+    <string name="notification_adb_pairing_retry">ထပ်ကြိုးစားပါ။</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">တွဲချိတ်ခြင်းလုပ်ငန်းစဉ်သည် Shizuku ၏သတိပေးချက်များနှင့် အပြန်အလှန်တုံ့ပြန်ရန်လိုအပ်သည်၊ ကျေးဇူးပြု၍ Shizuku အား အကြောင်းကြားချက်များကို ပို့စ်တင်ခွင့်ပြုပါ။</string>
+    <string name="notification_settings">အကြောင်းကြားချက် ဆက်တင်များ</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS အသုံးပြုသူများသည် စနစ်ဆက်တင်များရှိ "အကြောင်းကြားချက်များနှင့် အခြေအနေဘား - အကြောင်းကြားချက်ပြသမှု ဆက်တင်များ" မှ "ဇာတိစတိုင်" သို့ ပြောင်းလဲရန် လိုအပ်သည်။</string>
+    <string name="adb_pairing_tutorial_content_miui_2">မဟုတ်ပါက သင်သည် အကြောင်းကြားချက်မှ တွဲချိတ်ခြင်းကုဒ်ကို ထည့်သွင်းနိုင်မည်မဟုတ်ပေ။</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku ထံမှ အကြောင်းကြားချက်သည် တွဲချိတ်ခြင်းကို အပြီးသတ်ရန် ကူညီပေးပါမည်။</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">"Wireless Debugging" option ၏ဘယ်ဘက်ခြမ်းကို ကလစ်နှိပ်၍ရနိုင်သည်ကို သတိပြုပါ၊ ၎င်းကိုနှိပ်ပါက စာမျက်နှာအသစ်တစ်ခုဖွင့်ပါမည်။ ညာဘက်က ခလုတ်ကို ဖွင့်လိုက်ရုံနဲ့ မှားသွားပါပြီ။</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 မတိုင်မီ၊ ကြိုးမဲ့ အမှားရှာပြင်ခြင်းကို ဖွင့်ရန် ကွန်ပျူတာနှင့် ချိတ်ဆက်မှု လိုအပ်ပါသည်။]]></string>
+    <string name="home_wireless_adb_view_guide_button">အဆင့်ဆင့်လမ်းညွှန်</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku သည် ကွန်ရက်ခွင့်ပြုချက်များဖြင့် ထိန်းချုပ်ထားသည့် ဒေသတွင်းကွန်ရက်သို့ ဝင်ရောက်ခွင့် လိုအပ်သည်။</string>
+    <string name="adb_pairing_button_grant_local_network">ဒေသတွင်း ကွန်ရက်ခွင့်ပြုချက်များ ပေးပါ။</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">အပလီကေးရှင်းသည် နောက်ခံဝန်ဆောင်မှုများကို စံအဖြစ်အသုံးပြုနေသော်လည်း မမြင်နိုင်သည့်အခါတွင် အက်ပ်များကို ကွန်ရက်သို့ဝင်ရောက်ခွင့်မပြုသော အချို့သောစနစ်များတွင် Shizuku အတွက် ဘက်ထရီ ပိုမိုကောင်းမွန်အောင်ပြုလုပ်ခြင်းကို ပိတ်ပါ။</string>
+    <string name="settings_dynamic_color">ပြောင်းလဲနေသောအရောင်ရွေးချယ်မှု</string>
+    <string name="home_app_management_empty">တရားဝင်ခွင့်ပြုထားသော လျှောက်လွှာများ မရှိသေးပါ။</string>
+    <string name="home_adb_is_limited_title">နောက်ထပ်အဆင့်များ လုပ်ဆောင်ရန် လိုအပ်သည်။</string>
+    <string name="home_adb_is_limited_description">သင့်စက်ပစ္စည်းထုတ်လုပ်သူသည် ADB ခွင့်ပြုချက်များကို ကန့်သတ်ထားပြီး Shizuku ကိုအသုံးပြုသည့်အက်ပ်များသည် ကောင်းမွန်စွာအလုပ်လုပ်မည်မဟုတ်ပါ။ \n\nပုံမှန်အားဖြင့်၊ "Developer Options" တွင် ရွေးချယ်စရာအချို့ကို ချိန်ညှိခြင်းဖြင့် ဤကန့်သတ်ချက်ကို ရုတ်သိမ်းနိုင်သည်။ မည်ကဲ့သို့လေ့လာရန် အကူအညီကို ဖတ်ရှုပါ။ \n\nလုပ်ဆောင်ချက် အကျိုးသက်ရောက်စေရန် Shizuku ကို ပြန်လည်စတင်ရန် လိုအပ်နိုင်ပါသည်။</string>
+    <string name="about_reference"><![CDATA[ဤပရောဂျက်သည် Shizuku တွင် <b><a href="%1$s">ဤပရောဂျက်</a></b> ပြုလုပ်ခဲ့သော ပြောင်းလဲမှုများကို ရည်ညွှန်းသည်]]></string>
+</resources>

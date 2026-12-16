@@ -2,9 +2,7 @@ package moe.shizuku.manager.home
 
 import android.content.Intent
 import android.os.Build
-import android.os.Process
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -30,10 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -43,7 +37,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.Image
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.management.AppsViewModel
@@ -56,41 +49,26 @@ import moe.shizuku.manager.starter.StarterActivity
 import moe.shizuku.manager.ui.AnimatedGlassDialog
 
 import moe.shizuku.manager.ui.CardActionButton
+import moe.shizuku.manager.ui.HapticGlassDialogButton
 import moe.shizuku.manager.ui.CardHeaderBlock
 import moe.shizuku.manager.ui.CardIcon
 import moe.shizuku.manager.ui.CardSpacing
-import moe.shizuku.manager.ui.GlassMenuEntry
-import moe.shizuku.manager.ui.GlassMenuPopup
 import moe.shizuku.manager.ui.MiuixPage
-import moe.shizuku.manager.ui.PageListPadding
 import moe.shizuku.manager.ui.SettingsCard
 import moe.shizuku.manager.ui.TopBarGlassAction
-import moe.shizuku.manager.ui.TopBarIconDefaults
-import moe.shizuku.manager.ui.TopBarIcon
 import moe.shizuku.manager.ui.htmlText
-import moe.shizuku.manager.ui.pageScroll
-import moe.shizuku.manager.utils.AppIconCache
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.core.util.ClipboardUtils
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants
-import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.basic.ScrollBehavior
-import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
-import top.yukonga.miuix.kmp.glass.GlassIconButton
-import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
-import top.yukonga.miuix.kmp.glass.glassPopupAnchor
-import top.yukonga.miuix.kmp.glass.glassPopupAnchorContent
-import top.yukonga.miuix.kmp.glass.rememberGlassPopupAnchor
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.icon.symbol.All
@@ -99,11 +77,7 @@ import top.yukonga.miuix.kmp.icon.symbol.Close2
 import top.yukonga.miuix.kmp.icon.symbol.Computer
 import top.yukonga.miuix.kmp.icon.symbol.Error1
 import top.yukonga.miuix.kmp.icon.symbol.HtmlViewer
-import top.yukonga.miuix.kmp.icon.symbol.Info
-import top.yukonga.miuix.kmp.icon.symbol.More
-import top.yukonga.miuix.kmp.icon.symbol.Ok
 import top.yukonga.miuix.kmp.icon.symbol.Power
-import top.yukonga.miuix.kmp.icon.symbol.Send
 import top.yukonga.miuix.kmp.icon.symbol.Settings
 import top.yukonga.miuix.kmp.icon.symbol.Wlan
 import top.yukonga.miuix.kmp.symbol.Symbol
@@ -131,7 +105,10 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
 
     val adbPermission = status.permission
     val running = status.isRunning
-    val isPrimaryUser = UserHandleCompat.myUserId() == 0
+    val isPrimaryUser = remember { UserHandleCompat.myUserId() == 0 }
+    val rooted = remember { EnvironmentUtils.isRooted() }
+    val adbTcpPort = remember { EnvironmentUtils.getAdbTcpPort() }
+    val rootRestart = running && status.uid == 0
 
     MiuixPage(
         title = stringResource(R.string.app_name),
@@ -155,7 +132,7 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                 },
             )
         },
-    ) { scene, topPadding, scrollBehavior, backdrop ->
+    ) { pagePadding, scrollBehavior, backdrop ->
         LazyColumn(
             state = listState,
             modifier = Modifier
@@ -165,7 +142,7 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                 })
                 .nestedScroll(scrollBehavior.nestedScrollConnection)
                 .scrollEndHaptic(hapticFeedbackType = HapticFeedbackType.TextHandleMove),
-            contentPadding = PageListPadding(topPadding),
+            contentPadding = pagePadding,
             verticalArrangement = Arrangement.spacedBy(CardSpacing),
         ) {
             item(key = "status") {
@@ -191,9 +168,7 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                 }
             }
             if (isPrimaryUser) {
-                val root = EnvironmentUtils.isRooted()
-                val rootRestart = running && status.uid == 0
-                if (root) {
+                if (rooted) {
                     item(key = "root") {
                         StartRootCard(restart = rootRestart) {
                             context.startActivity(
@@ -203,7 +178,7 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                         }
                     }
                 }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.getAdbTcpPort() > 0) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || adbTcpPort > 0) {
                     item(key = "wireless_adb") {
                         StartWirelessAdbCard(onStart = { showAdbDiscovery = true })
                     }
@@ -211,7 +186,7 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                 item(key = "adb") {
                     StartAdbCard(onViewCommand = { showAdbCommand = true })
                 }
-                if (!root) {
+                if (!rooted) {
                     item(key = "root") {
                         StartRootCard(restart = rootRestart) {
                             context.startActivity(
@@ -240,7 +215,7 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                GlassDialogButton(
+                HapticGlassDialogButton(
                     onClick = { showStop = false },
                     modifier = Modifier.weight(1f),
                 ) {
@@ -249,7 +224,7 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                         style = MiuixTheme.textStyles.button,
                     )
                 }
-                GlassDialogButton(
+                HapticGlassDialogButton(
                     onClick = {
                         showStop = false
                         try {
@@ -289,7 +264,7 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        GlassDialogButton(
+                        HapticGlassDialogButton(
                             onClick = {
                                 if (ClipboardUtils.put(context, Starter.adbCommand)) {
                                     Toast.makeText(
@@ -306,7 +281,7 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                                 style = MiuixTheme.textStyles.button,
                             )
                         }
-                        GlassDialogButton(
+                        HapticGlassDialogButton(
                             onClick = {
                                 val sendIntent = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
@@ -545,14 +520,10 @@ private fun AdbLimitedCard(onHelp: () -> Unit) {
 @Composable
 private fun StartRootCard(restart: Boolean, onClick: () -> Unit) {
     val context = LocalContext.current
-    val body = buildString {
-        append(
-            context.getString(
-                R.string.home_root_description,
-                "<b><a href=\"https://dontkillmyapp.com/\">Don't kill my app!</a></b>",
-            ),
-        )
-    }
+    val body = context.getString(
+        R.string.home_root_description,
+        "<b><a href=\"https://dontkillmyapp.com/\">Don't kill my app!</a></b>",
+    )
     SettingsCard {
         CardHeaderBlock(
             symbol = MiuixIcons.Symbol.Power,

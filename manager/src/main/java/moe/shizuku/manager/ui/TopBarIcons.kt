@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.Icon
@@ -25,8 +24,6 @@ object TopBarIconDefaults {
     val Spacing: Dp = 8.dp
 }
 
-fun VariableSymbol.toTopBarVector(): ImageVector = toImageVector(TopBarIconDefaults.Weight)
-
 @Composable
 fun TopBarIcon(
     symbol: VariableSymbol,
@@ -35,7 +32,7 @@ fun TopBarIcon(
     tint: Color = MiuixTheme.colorScheme.onSurface,
 ) {
     Icon(
-        imageVector = symbol.toTopBarVector(),
+        imageVector = symbol.toImageVector(TopBarIconDefaults.Weight),
         contentDescription = contentDescription,
         modifier = modifier.size(TopBarIconDefaults.Size),
         tint = tint,

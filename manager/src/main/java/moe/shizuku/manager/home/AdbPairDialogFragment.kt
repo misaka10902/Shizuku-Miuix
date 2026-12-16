@@ -10,7 +10,6 @@ import android.view.Gravity
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,7 +22,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -60,6 +61,7 @@ class AdbPairDialogFragment : MiuixDialogFragment() {
     @Composable
     override fun Content() {
         val context = LocalContext.current
+        val haptic = LocalHapticFeedback.current
         val activity = requireActivity()
         val inMultiScreenOrDisplay = activity.isInMultiWindowMode ||
             ((activity.window?.decorView?.display?.displayId ?: -1) > 0)
@@ -175,7 +177,10 @@ class AdbPairDialogFragment : MiuixDialogFragment() {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Button(
-                onClick = { dismissDialog() },
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                    dismissDialog()
+                },
                 modifier = Modifier.weight(1f),
             ) {
                 Text(
@@ -186,6 +191,7 @@ class AdbPairDialogFragment : MiuixDialogFragment() {
             if (discovered) {
                 Button(
                     onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.Confirm)
                         val portValue = port.toIntOrNull() ?: -1
                         if (portValue > 65535 || portValue < 1) {
                             portError = context.getString(R.string.dialog_adb_invalid_port)
@@ -203,7 +209,10 @@ class AdbPairDialogFragment : MiuixDialogFragment() {
                 }
             } else {
                 Button(
-                    onClick = { openDeveloperSettings(context) },
+                    onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                        openDeveloperSettings(context)
+                    },
                     modifier = Modifier.weight(1f),
                 ) {
                     Text(

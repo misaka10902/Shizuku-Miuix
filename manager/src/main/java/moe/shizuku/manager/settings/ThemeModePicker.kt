@@ -121,7 +121,6 @@ private fun ThemeModeIllustration(
             ),
         )
         val illustrationWidth = size.width
-        val start = 0f
         val unitX = illustrationWidth / 680f
         val unitY = size.height / 680f
         val cornerUnit = minOf(unitX, unitY)
@@ -131,14 +130,14 @@ private fun ThemeModeIllustration(
         for (top in listOf(148f, 356f)) {
             drawRoundRect(
                 color = panelColor,
-                topLeft = Offset(start + 48f * unitX, top * unitY),
+                topLeft = Offset(48f * unitX, top * unitY),
                 size = Size(584f * unitX, 176f * unitY),
                 cornerRadius = CornerRadius(44f * cornerUnit),
             )
             for ((offset, width) in listOf(52f to 460f, 100f to 312f)) {
                 drawRoundRect(
                     color = lineColor,
-                    topLeft = Offset(start + 112f * unitX, (top + offset) * unitY),
+                    topLeft = Offset(112f * unitX, (top + offset) * unitY),
                     size = Size(width * unitX, 24f * unitY),
                     cornerRadius = CornerRadius(12f * cornerUnit),
                 )

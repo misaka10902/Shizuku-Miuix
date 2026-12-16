@@ -1,3 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="home_status_service_version">Versie %2$s, %1$s</string> <string name="home_status_service_not_running">%1$s is niet actief</string> <string name="home_status_service_is_running">%1$s is actief</string>
+<resources>
+    <string name="permission_label">Gebruik Shizuku</string>
+    <string name="permission_description">Hiermee kan de app Shizuku gebruiken.</string>
+    <string name="home_status_service_is_running">%1$s is actief</string>
+    <string name="home_status_service_version">Versie %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Versie %2$s, %1$s<br>Begin opnieuw om te upgraden naar versie %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s is niet actief</string>
+    <string name="home_root_button_start">opstarten</string>
+    <string name="home_root_button_restart">Opnieuw opstarten</string>
+    <string name="home_root_title"><![CDATA[Start rechtstreeks op een geroot apparaat]]></string>
+    <string name="home_adb_title"><![CDATA[Begin met het gebruik van ADB op uw computer]]></string>
+    <string name="home_adb_description"><![CDATA[Voor apparaten zonder root kunt u de telefoon op de computer aansluiten en ADB gebruiken om Shizuku te starten. Als u dit opnieuw moet doen nadat u het apparaat opnieuw hebt opgestart, <b><a href=\"%1$s\">lees dan de Help</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Voor geroote apparaten kunt u op de onderstaande knop klikken om Shizuku direct te starten. Bovendien kan Shizuku automatisch starten tijdens het opstarten. Als dit niet van kracht wordt, controleer dan of uw systeem of tools van derden Shizuku beperken. U kunt verwijzen naar %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">kopiëren</string>
+    <string name="home_adb_dialog_view_command_button_send">versturen</string>
+    <string name="home_adb_button_view_command">Bekijk instructies</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Er zijn nog enkele andere opmerkingen. Zorg ervoor dat u de Help leest.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s ondersteunt geen moderne Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[De oude Shizuku is in maart 2019 verouderd. Bovendien werkt de oude Shizuku niet op nieuwere versies van Android. <p>Vraag de ontwikkelaar van <b>%1$s</b> om een ​​update.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s vraagt ​​om oude Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> ondersteunt moderne Shizuku, maar vraagt ​​oude Shizuku aan. Dit kan komen omdat Shizuku niet actief is. Controleer dit in de Shizuku-app. <p>Het oude Shizuku is in maart 2019 verouderd.]]></string>
+    <string name="home_app_management_title">Applicatiebeheer</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d apps geautoriseerd]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Apps die Shizuku hebben aangevraagd of geclaimd, verschijnen hier. Tik om geautoriseerde apps te beheren</string>
+    <string name="toast_copied_to_clipboard">%s\nis naar het klembord gekopieerd.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku openen</string>
+    <string name="action_about">over</string>
+    <string name="about_view_source_code"><![CDATA[Bekijk de broncode op %s]]></string>
+    <string name="settings_title">opgezet</string>
+    <string name="start_with_root_failed">De service kan niet worden gestart omdat er geen root-rechten zijn verleend of het apparaat geen root heeft.</string>
+    <string name="notification_channel_service_status">Opstartstatus van de service</string>
+    <string name="notification_service_starting">De Shizuku-service begint...</string>
+    <string name="notification_service_start_failed">Kan de Shizuku-service niet starten.</string>
+    <string name="notification_service_start_no_root">Verzoek om rootrechten is mislukt.</string>
+    <string name="notification_working">Op het werk…</string>
+    <string name="settings_language">taal</string>
+    <string name="settings_user_interface">Interface-uiterlijk</string>
+    <string name="settings_startup">opstarten</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB-machtigingen beperkt</string>
+    <string name="app_management_dialog_adb_is_limited_message">Het is zeer waarschijnlijk dat de fabrikant van uw apparaat de machtigingen van ADB heeft beperkt. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Dit document&lt;/a&gt;&lt;/b&gt; biedt mogelijk een oplossing voor uw systeem.</string>
+    <string name="home_adb_button_view_help">Hulp lezen</string>
+    <string name="dialog_cannot_open_browser_title">Kan browser niet starten</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> is naar het klembord gekopieerd.]]></string>
+    <string name="home_learn_more_title">Maak kennis met Shizuku</string>
+    <string name="home_learn_more_description">Leer hoe u zich kunt ontwikkelen met Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku moet als root worden uitgevoerd</string>
+    <string name="settings_translation_contributors">Vertaling bijdrager</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Deelnemen aan vertaling</string>
+    <string name="settings_translation_summary">Help ons %s naar jouw taal te vertalen</string>
+    <string name="dialog_adb_port">poortnummer</string>
+    <string name="adb_pairing">paar</string>
+    <string name="dialog_adb_pairing_title">Koppelen met apparaat</string>
+    <string name="dialog_adb_pairing_paring_code">koppelingscode</string>
+    <string name="starter">Start het programma</string>
+    <string name="dialog_adb_invalid_port">Het poortnummer is een geheel getal van 1 tot 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Start via draadloze foutopsporing]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Op Android 11 of hoger kun je draadloze foutopsporing inschakelen en Shizuku rechtstreeks vanaf je apparaat starten zonder verbinding te maken met een computer. Bekijk eerst de <a href=\"%1$s\">stapsgewijze handleiding</a>.]]></string>
+    <string name="action_stop">Houd Shizuku tegen</string>
+    <string name="dialog_stop_message">De Shizuku-service wordt stopgezet.</string>
+    <string name="paring_code_is_wrong">Verkeerde koppelingscode.</string>
+    <string name="cannot_connect_port">Kan geen verbinding maken met de draadloze foutopsporingsservice.</string>
+    <string name="adb_pairing_requires_multi_window">Ga eerst naar de modus voor gesplitst scherm (meerdere vensters).</string>
+    <string name="adb_error_key_store">Kan geen sleutel genereren voor draadloze foutopsporing. \nDit kan komen doordat het KeyStore-mechanisme op dit apparaat defect is.</string>
+    <string name="adb_pair_required">Doorloop eerst de koppelingsstappen.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Het systeem vereist dat het koppelingsdialoogvenster te allen tijde zichtbaar is, en het gebruik van de gesplitste schermmodus is de enige manier om zowel deze app als het systeemdialoogvenster tegelijkertijd zichtbaar te maken.</string>
+    <string name="dialog_adb_discovery">Zoeken naar draadloze foutopsporingsservices</string>
+    <string name="dialog_adb_discovery_message">Schakel de functie "Draadloos foutopsporing" in onder "Ontwikkelaarsopties". "Draadloze foutopsporing" wordt automatisch uitgeschakeld wanneer het netwerk verandert.
+\n
+\nOpmerking: Schakel "Ontwikkelaarsopties" of "USB-foutopsporing" niet uit, anders wordt Shizuku gestopt.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Als u blijft zoeken, probeer dan "Wireless Debugging" uit en weer in te schakelen.</string>
+    <string name="dialog_adb_pairing_discovery">Zoeken naar matchmakingdiensten</string>
+    <string name="dialog_wireless_adb_not_enabled">Draadloze foutopsporing is niet ingeschakeld.
+\nHoud er rekening mee dat vóór Android 11 een computer moet zijn aangesloten om draadloze foutopsporing mogelijk te maken.</string>
+    <string name="dialog_adb_pairing_message">Volg de onderstaande stappen om te beginnen met koppelen: "Opties voor ontwikkelaars - Draadloze foutopsporing - Apparaat koppelen met behulp van koppelingscode".
+\n
+\nZodra het koppelingsproces begint, kunt u de koppelingscode invoeren.</string>
+    <string name="development_settings">Opties voor ontwikkelaars</string>
+    <string name="settings_start_on_boot_summary">Voor geroote apparaten kan Shizuku tijdens het opstarten worden gestart</string>
+    <string name="settings_start_on_boot">Probeer op te starten</string>
+    <string name="permission_warning_template"><![CDATA[<b>%1$s</b>%2$s toestaan?]]></string>
+    <string name="grant_dialog_button_allow_always">altijd toegestaan</string>
+    <string name="grant_dialog_button_deny">afwijzen</string>
+    <string name="home_terminal_title">Shizuku gebruiken in een terminal-app</string>
+    <string name="home_terminal_page_title">Gebruik in terminal</string>
+    <string name="home_terminal_description">Voer opdrachten uit via Shizuku in de Terminal-app</string>
+    <string name="terminal_tutorial_1">Exporteer eerst het bestand naar elke gewenste locatie. Je zult twee bestanden vinden, %1$s en %2$s.</string>
+    <string name="terminal_tutorial_1_description">Als er al bestanden met dezelfde naam in de geselecteerde map bestaan, worden deze verwijderd. \n\nDe exportfunctie maakt gebruik van SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Bestand exporteren</string>
+    <string name="terminal_tutorial_2">Gebruik vervolgens een teksteditor om %1$s te openen en te bewerken.</string>
+    <string name="terminal_tutorial_2_description">Als u bijvoorbeeld Shizuku in %1$s wilt gebruiken, moet u %2$s vervangen door %3$s (%4$s is de pakketnaam van %1$s).</string>
+    <string name="terminal_tutorial_3">Ten slotte kunt u, door het bestand te verplaatsen naar een locatie waar de Terminal-toepassing er toegang toe heeft, %1$s gebruiken om opdrachten uit te voeren via Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Enkele tips: Verleen uitvoerrechten aan %1$s en voeg deze toe aan %2$s, zodat u %1$s direct kunt gebruiken.</string>
+    <string name="rish_description"><![CDATA[
+doorgang %1$s, kunt u vanuit elke terminaltoepassing verbinding maken met en communiceren met de shell van Shizuku.
+<p>verwant%1$sHoe u het kunt gebruiken, klik om het document te lezen.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Koppel Shizuku met uw apparaat</string>
+    <string name="adb_pairing_tutorial_content_steps">Voer "Opties voor ontwikkelaars - Draadloos foutopsporing" in. Tik op ‘Apparaat koppelen met code’ en je ziet een zescijferige code.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Voer de code in de melding in om het koppelen te voltooien.</string>
+    <string name="adb_pairing_tutorial_content_finish">Keer terug naar Shizuku en activeer Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Draadloze foutopsporingskoppeling</string>
+    <string name="notification_adb_pairing_input_paring_code">Voer de koppelingscode in</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Zoeken naar matchmakingdiensten</string>
+    <string name="notification_adb_pairing_service_found_title">Bijpassende dienst gevonden</string>
+    <string name="notification_adb_pairing_stop_searching">Stop met zoeken</string>
+    <string name="notification_adb_pairing_working_title">Koppelen wordt uitgevoerd</string>
+    <string name="notification_adb_pairing_succeed_title">Koppelen gelukt</string>
+    <string name="notification_adb_pairing_succeed_text">U kunt nu de Shizuku-service starten.</string>
+    <string name="notification_adb_pairing_failed_title">Koppelen is mislukt</string>
+    <string name="notification_adb_pairing_retry">Probeer het opnieuw</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Voor het koppelingsproces is interactie met de meldingen van Shizuku vereist. Geef Shizuku toestemming om meldingen te plaatsen.</string>
+    <string name="notification_settings">Meldingsinstellingen</string>
+    <string name="adb_pairing_tutorial_content_miui">Gebruikers van Xiaomi HyperOS moeten de meldingsstijl wijzigen naar "native style" via "Meldingen en statusbalk - Instellingen voor weergave van meldingen" in de systeeminstellingen.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Anders kunt u de koppelingscode uit de melding mogelijk niet invoeren.</string>
+    <string name="adb_pairing_tutorial_content_notification">Een melding van Shizuku helpt je bij het voltooien van de koppeling.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Merk op dat de linkerkant van de optie "Draadloos foutopsporing" klikbaar is. Als u erop klikt, wordt een nieuwe pagina geopend. Gewoon de schakelaar aan de rechterkant aanzetten is een vergissing.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Vóór Android 11 was een verbinding met een computer vereist om draadloze foutopsporing mogelijk te maken.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Stap-voor-stap handleiding</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku heeft toegang tot het lokale netwerk nodig, dat wordt beheerd door netwerkmachtigingen.</string>
+    <string name="adb_pairing_button_grant_local_network">Verleen lokale netwerkmachtigingen</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Schakel Batterijoptimalisatie voor Shizuku uit op sommige systemen waarop apps geen toegang hebben tot het netwerk wanneer ze onzichtbaar zijn, zelfs als de app standaard voorgrondservices gebruikt.</string>
+    <string name="settings_dynamic_color">Dynamische kleurselectie</string>
+    <string name="home_app_management_empty">Nog geen geautoriseerde toepassingen</string>
+    <string name="home_adb_is_limited_title">U moet aanvullende stappen ondernemen</string>
+    <string name="home_adb_is_limited_description">De fabrikant van uw apparaat heeft beperkte ADB-machtigingen en apps die Shizuku gebruiken, werken niet correct. \n\nMeestal kan deze beperking worden opgeheven door enkele opties in "Ontwikkelaarsopties" aan te passen. Lees de help om te leren hoe. \n\nMogelijk moet u Shizuku opnieuw opstarten om de bewerking te laten plaatsvinden.</string>
+    <string name="about_reference"><![CDATA[Dit project verwijst naar de wijzigingen aan Shizuku die door <b><a href="%1$s">dit project</a></b> zijn aangebracht]]></string>
 </resources>

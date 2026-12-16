@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Použite Shizuku</string>
+    <string name="permission_description">Umožňuje aplikácii používať Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s je spustený</string>
+    <string name="home_status_service_version">Verzia %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Verzia %2$s, %1$s<br>Ak chcete inovovať na verziu %3$s, začnite znova]]></string>
+    <string name="home_status_service_not_running">%1$s nie je spustený</string>
+    <string name="home_root_button_start">naštartovať</string>
+    <string name="home_root_button_restart">Reštartujte</string>
+    <string name="home_root_title"><![CDATA[Spustite priamo na rootovanom zariadení]]></string>
+    <string name="home_adb_title"><![CDATA[Začnite používať ADB na svojom počítači]]></string>
+    <string name="home_adb_description"><![CDATA[Pre zariadenia bez root môžete pripojiť telefón k počítaču a použiť ADB na spustenie Shizuku. Ak to po reštartovaní zariadenia potrebujete urobiť znova, <b><a href=\"%1$s\">prečítajte si pomocníka</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[V prípade zakorenených zariadení môžete priamo spustiť Shizuku kliknutím na tlačidlo nižšie. Okrem toho sa Shizuku môže spustiť automaticky pri bootovaní. Ak sa neprejaví, skontrolujte, či váš systém alebo nástroje tretích strán neobmedzujú Shizuku. Môžete sa obrátiť na %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">kopírovať</string>
+    <string name="home_adb_dialog_view_command_button_send">poslať</string>
+    <string name="home_adb_button_view_command">Zobraziť pokyny</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Existuje niekoľko ďalších poznámok, nezabudnite si prečítať pomocníka.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s nepodporuje moderné Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Staré Shizuku bolo zastarané v marci 2019. Okrem toho staré Shizuku nebude fungovať na novších verziách Androidu. <p>Požiadajte vývojára aplikácie <b>%1$s</b> o aktualizáciu.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s požaduje starého Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> podporuje moderné Shizuku, ale vyžaduje staré Shizuku. Môže to byť spôsobené tým, že Shizuku nebeží, skontrolujte to v aplikácii Shizuku. <p>Staré Shizuku bolo zastarané v marci 2019.]]></string>
+    <string name="home_app_management_title">Správa aplikácií</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[Počet autorizovaných aplikácií: %d]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Tu sa zobrazia aplikácie, ktoré si vyžiadali alebo si uplatnili nárok na Shizuku, klepnutím môžete spravovať autorizované aplikácie</string>
+    <string name="toast_copied_to_clipboard">%s\nbol skopírovaný do schránky.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Otvorte Shizuku</string>
+    <string name="action_about">o</string>
+    <string name="about_view_source_code"><![CDATA[Zobraziť zdrojový kód na %s]]></string>
+    <string name="settings_title">nastaviť</string>
+    <string name="start_with_root_failed">Službu nie je možné spustiť, pretože neboli udelené oprávnenia typu root alebo zariadenie nemá root.</string>
+    <string name="notification_channel_service_status">Stav spustenia služby</string>
+    <string name="notification_service_starting">Služba Shizuku začína...</string>
+    <string name="notification_service_start_failed">Nepodarilo sa spustiť službu Shizuku.</string>
+    <string name="notification_service_start_no_root">Žiadosť o oprávnenia root zlyhala.</string>
+    <string name="notification_working">V práci…</string>
+    <string name="settings_language">jazyk</string>
+    <string name="settings_user_interface">Vzhľad rozhrania</string>
+    <string name="settings_startup">naštartovať</string>
+    <string name="app_management_dialog_adb_is_limited_title">Povolenia ADB sú obmedzené</string>
+    <string name="app_management_dialog_adb_is_limited_message">Je veľmi pravdepodobné, že výrobca vášho zariadenia obmedzil povolenia ADB. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Tento dokument&lt;/a&gt;&lt;/b&gt; môže mať riešenie pre váš systém.</string>
+    <string name="home_adb_button_view_help">Prečítajte si pomoc</string>
+    <string name="dialog_cannot_open_browser_title">Nedá sa spustiť prehliadač</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> bolo skopírované do schránky.]]></string>
+    <string name="home_learn_more_title">Spoznajte Shizuku</string>
+    <string name="home_learn_more_description">Naučte sa, ako sa rozvíjať so Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku je potrebné spustiť ako root</string>
+    <string name="settings_translation_contributors">Prispievateľ prekladu</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Zúčastnite sa prekladu</string>
+    <string name="settings_translation_summary">Pomôžte nám preložiť %s do vášho jazyka</string>
+    <string name="dialog_adb_port">číslo portu</string>
+    <string name="adb_pairing">pár</string>
+    <string name="dialog_adb_pairing_title">Spárujte so zariadením</string>
+    <string name="dialog_adb_pairing_paring_code">párovací kód</string>
+    <string name="starter">Spustite program</string>
+    <string name="dialog_adb_invalid_port">Číslo portu je celé číslo od 1 do 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Spustite cez bezdrôtové ladenie]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[V systéme Android 11 alebo novšom môžete povoliť bezdrôtové ladenie a spustiť Shizuku priamo zo svojho zariadenia bez pripojenia k počítaču. Najprv si pozrite <a href=\"%1$s\">podrobnú príručku</a>.]]></string>
+    <string name="action_stop">Zastav Shizuku</string>
+    <string name="dialog_stop_message">Služba Shizuku bude zastavená.</string>
+    <string name="paring_code_is_wrong">Nesprávny párovací kód.</string>
+    <string name="cannot_connect_port">Nedá sa pripojiť k službe bezdrôtového ladenia.</string>
+    <string name="adb_pairing_requires_multi_window">Najprv zadajte režim rozdelenej obrazovky (viac okien).</string>
+    <string name="adb_error_key_store">Nepodarilo sa vygenerovať kľúč na bezdrôtové ladenie. \nMôže to byť spôsobené tým, že mechanizmus KeyStore na tomto zariadení je poškodený.</string>
+    <string name="adb_pair_required">Najprv prejdite krokmi párovania.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Systém vyžaduje, aby bolo dialógové okno párovania vždy viditeľné, a použitie režimu rozdelenej obrazovky je jediný spôsob, ako túto aplikáciu aj systémové dialógové okno zviditeľniť súčasne.</string>
+    <string name="dialog_adb_discovery">Hľadajú sa služby bezdrôtového ladenia</string>
+    <string name="dialog_adb_discovery_message">Povoľte funkciu "Bezdrôtové ladenie" v "Možnosti vývojára". "Bezdrôtové ladenie" sa automaticky vypne pri zmene siete.
+\n
+\nPoznámka: Nevypínajte "Možnosti vývojára" alebo "Ladenie USB", inak bude Shizuku zastavené.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ak budete pokračovať vo vyhľadávaní, skúste vypnúť a povoliť „Wireless Debugging“.</string>
+    <string name="dialog_adb_pairing_discovery">Hľadanie dohadzovacích služieb</string>
+    <string name="dialog_wireless_adb_not_enabled">Bezdrôtové ladenie nie je povolené.
+\nUpozorňujeme, že pred verziou Android 11 musí byť počítač pripojený, aby bolo možné bezdrôtové ladenie.</string>
+    <string name="dialog_adb_pairing_message">Na začatie párovania postupujte podľa nasledujúcich krokov: „Možnosti vývojára – Bezdrôtové ladenie – Spárovať zariadenie pomocou párovacieho kódu“.
+\n
+\nPo začatí procesu párovania budete môcť zadať párovací kód.</string>
+    <string name="development_settings">Možnosti vývojára</string>
+    <string name="settings_start_on_boot_summary">Pre zakorenené zariadenia je možné Shizuku spustiť pri štarte</string>
+    <string name="settings_start_on_boot">Skúste naštartovať</string>
+    <string name="permission_warning_template"><![CDATA[Povoliť <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">vždy povolené</string>
+    <string name="grant_dialog_button_deny">odmietnuť</string>
+    <string name="home_terminal_title">Používanie Shizuku v terminálovej aplikácii</string>
+    <string name="home_terminal_page_title">Použitie v termináli</string>
+    <string name="home_terminal_description">Spúšťajte príkazy cez Shizuku v aplikácii Terminál</string>
+    <string name="terminal_tutorial_1">Najprv exportujte súbor do ľubovoľného umiestnenia. Nájdete tu dva súbory, %1$s a %2$s.</string>
+    <string name="terminal_tutorial_1_description">Ak už vo vybranom priečinku existujú súbory s rovnakým názvom, budú odstránené. \n\nFunkcia exportu používa SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Exportovať súbor</string>
+    <string name="terminal_tutorial_2">Potom pomocou ľubovoľného textového editora otvorte a upravte %1$s.</string>
+    <string name="terminal_tutorial_2_description">Napríklad, ak chcete použiť Shizuku v %1$s, mali by ste nahradiť %2$s za %3$s (%4$s je názov balíka %1$s).</string>
+    <string name="terminal_tutorial_3">Nakoniec, presunutím súboru na miesto, kde k nemu môže pristupovať aplikácia Terminal, môžete použiť %1$s na spúšťanie príkazov cez Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Niekoľko tipov: Udeľte povolenie na vykonanie %1$s a pridajte ho do %2$s a budete môcť %1$s priamo používať.</string>
+    <string name="rish_description"><![CDATA[
+prejsť%1$s, môžete sa pripojiť k shellu, ktorý prevádzkuje Shizuku, a pracovať s ním z akejkoľvek terminálovej aplikácie.
+<p>súvisiace%1$sAko ho používať, kliknutím si prečítajte dokument.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Spárujte Shizuku so svojím zariadením</string>
+    <string name="adb_pairing_tutorial_content_steps">Zadajte "Možnosti vývojára - Bezdrôtové ladenie". Klepnite na „Spárovať zariadenie s kódom“ a zobrazí sa šesťmiestny kód.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Na dokončenie párovania zadajte kód do upozornenia.</string>
+    <string name="adb_pairing_tutorial_content_finish">Vráťte sa do Shizuku a aktivujte Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Bezdrôtové ladiace párovanie</string>
+    <string name="notification_adb_pairing_input_paring_code">Zadajte párovací kód</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Hľadanie dohadzovacích služieb</string>
+    <string name="notification_adb_pairing_service_found_title">Bola nájdená zodpovedajúca služba</string>
+    <string name="notification_adb_pairing_stop_searching">Zastavte vyhľadávanie</string>
+    <string name="notification_adb_pairing_working_title">Prebieha párovanie</string>
+    <string name="notification_adb_pairing_succeed_title">Párovanie bolo úspešné</string>
+    <string name="notification_adb_pairing_succeed_text">Teraz môžete spustiť službu Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">Párovanie zlyhalo</string>
+    <string name="notification_adb_pairing_retry">Skúste to znova</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Proces párovania vyžaduje, aby ste interagovali s upozorneniami Shizuku, povoľte Shizuku uverejňovať upozornenia.</string>
+    <string name="notification_settings">Nastavenia upozornení</string>
+    <string name="adb_pairing_tutorial_content_miui">Používatelia Xiaomi HyperOS si musia prepnúť štýl upozornení na „native style“ z „Notifications and Status Bar – Notification Display Settings“ v systémových nastaveniach.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">V opačnom prípade možno nebudete môcť zadať párovací kód z upozornenia.</string>
+    <string name="adb_pairing_tutorial_content_notification">Oznámenie od Shizuku vám pomôže dokončiť párovanie.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Všimnite si, že na ľavú stranu možnosti "Bezdrôtové ladenie" sa dá kliknúť, kliknutím na ňu sa otvorí nová stránka. Len zapnutie vypínača vpravo je chyba.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Pred Androidom 11 bolo na umožnenie bezdrôtového ladenia potrebné pripojenie k počítaču.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Sprievodca krok za krokom</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku vyžaduje prístup k lokálnej sieti, ktorá je riadená sieťovými povoleniami.</string>
+    <string name="adb_pairing_button_grant_local_network">Udeľte povolenia pre lokálnu sieť</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Zakážte optimalizáciu batérie pre Shizuku na niektorých systémoch, ktoré neumožňujú aplikáciám prístup k sieti, keď sú neviditeľné, aj keď aplikácia štandardne používa služby v popredí.</string>
+    <string name="settings_dynamic_color">Dynamický výber farieb</string>
+    <string name="home_app_management_empty">Zatiaľ žiadne autorizované aplikácie</string>
+    <string name="home_adb_is_limited_title">Musíte podniknúť ďalšie kroky</string>
+    <string name="home_adb_is_limited_description">Výrobca vášho zariadenia obmedzil povolenia ADB a aplikácie používajúce Shizuku nebudú správne fungovať. \n\nZvyčajne je možné toto obmedzenie zrušiť úpravou niektorých možností v "Možnosti pre vývojárov". Prečítajte si pomocníka a zistite, ako na to. \n\nMožno budete musieť reštartovať Shizuku, aby sa operácia prejavila.</string>
+    <string name="about_reference"><![CDATA[Tento projekt vychádza zo zmien, ktoré v Shizuku vykonal <b><a href="%1$s">tento projekt</a></b>]]></string>
+</resources>

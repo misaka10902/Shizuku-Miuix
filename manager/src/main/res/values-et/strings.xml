@@ -1,3 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="home_adb_dialog_view_command_button_send">Saada</string> <string name="home_adb_dialog_view_command_copy_button">Kopeeri</string> <string name="home_status_service_version">Versioon %2$s, %1$s</string>
+<resources>
+    <string name="permission_label">Kasutage Shizukut</string>
+    <string name="permission_description">Võimaldab rakendusel kasutada Shizukut.</string>
+    <string name="home_status_service_is_running">%1$s töötab</string>
+    <string name="home_status_service_version">Versioon %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Versioon %2$s, %1$s<br>Alustage uuesti, et minna üle versioonile %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s ei tööta</string>
+    <string name="home_root_button_start">käivitada</string>
+    <string name="home_root_button_restart">Taaskäivitage</string>
+    <string name="home_root_title"><![CDATA[Käivitage otse juurdunud seadmes]]></string>
+    <string name="home_adb_title"><![CDATA[Alustage oma arvutis ADB kasutamist]]></string>
+    <string name="home_adb_description"><![CDATA[Rootita seadmete puhul saate ühendada telefoni arvutiga ja kasutada Shizuku käivitamiseks ADB-d. Kui peate seda pärast seadme taaskäivitamist uuesti tegema, <b><a href=\"%1$s\">lugege abi</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Juurdunud seadmete puhul võite Shizuku otse käivitamiseks klõpsata alloleval nupul. Lisaks saab Shizuku alglaadimisel automaatselt käivituda. Kui see ei jõustu, kontrollige, kas teie süsteem või kolmanda osapoole tööriistad piiravad Shizuku kasutamist. Võite viidata aadressile %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Kopeeri</string>
+    <string name="home_adb_dialog_view_command_button_send">Saada</string>
+    <string name="home_adb_button_view_command">Vaadake juhiseid</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* On veel mõned märkused, lugege kindlasti abi.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s ei toeta tänapäevast Shizukut</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Vana Shizuku tugi katkestati 2019. aasta märtsis. Lisaks ei tööta vana Shizuku Androidi uuemate versioonidega. <p>Küsige rakenduse <b>%1$s</b> arendajalt värskendust.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s taotleb vana Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> toetab tänapäevast Shizukut, kuid taotleb vana Shizukut. Selle põhjuseks võib olla see, et Shizuku ei tööta. Kontrollige Shizuku rakendusest. <p>Vana Shizuku tugi katkestati 2019. aasta märtsis.]]></string>
+    <string name="home_app_management_title">Rakenduste haldamine</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d rakendust on lubatud]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Siin kuvatakse rakendused, mis on taotlenud või taotlenud Shizukut, puudutage volitatud rakenduste haldamiseks</string>
+    <string name="toast_copied_to_clipboard">%s\non lõikepuhvrisse kopeeritud.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Avage Shizuku</string>
+    <string name="action_about">umbes</string>
+    <string name="about_view_source_code"><![CDATA[Vaadake lähtekoodi aadressil %s]]></string>
+    <string name="settings_title">üles seada</string>
+    <string name="start_with_root_failed">Teenust ei saa käivitada, kuna juurõigusi pole antud või seadmel puudub juurõigus.</string>
+    <string name="notification_channel_service_status">Teenuse käivitamise olek</string>
+    <string name="notification_service_starting">Shizuku teenindus algab...</string>
+    <string name="notification_service_start_failed">Shizuku teenuse käivitamine ebaõnnestus.</string>
+    <string name="notification_service_start_no_root">Juurõiguste taotlus ebaõnnestus.</string>
+    <string name="notification_working">Tööl…</string>
+    <string name="settings_language">keel</string>
+    <string name="settings_user_interface">Liidese välimus</string>
+    <string name="settings_startup">käivitada</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB õigused on piiratud</string>
+    <string name="app_management_dialog_adb_is_limited_message">Tõenäoliselt on teie seadme tootja ADB õigusi piiranud. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Selles dokumendis&lt;/a&gt;&lt;/b&gt; võib olla teie süsteemi jaoks lahendus.</string>
+    <string name="home_adb_button_view_help">Lugege abi</string>
+    <string name="dialog_cannot_open_browser_title">Brauserit ei saa käivitada</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> on lõikelauale kopeeritud.]]></string>
+    <string name="home_learn_more_title">Saage tuttavaks Shizukuga</string>
+    <string name="home_learn_more_description">Siit saate teada, kuidas Shizukuga areneda</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku tuleb käivitada administraatorina</string>
+    <string name="settings_translation_contributors">Tõlke kaasautor</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Osalege tõlkimises</string>
+    <string name="settings_translation_summary">Aidake meil tõlkida %s teie keelde</string>
+    <string name="dialog_adb_port">pordi number</string>
+    <string name="adb_pairing">paar</string>
+    <string name="dialog_adb_pairing_title">Siduge seadmega</string>
+    <string name="dialog_adb_pairing_paring_code">sidumiskood</string>
+    <string name="starter">Käivitage programm</string>
+    <string name="dialog_adb_invalid_port">Pordi number on täisarv vahemikus 1 kuni 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Käivitage juhtmevaba silumise kaudu]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Operatsioonisüsteemis Android 11 või uuemates versioonides saate lubada juhtmevaba silumise ja käivitada Shizuku otse oma seadmest ilma arvutiga ühendamata. Esmalt vaadake <a href=\"%1$s\">samm-sammulist juhendit</a>.]]></string>
+    <string name="action_stop">Peatage Shizuku</string>
+    <string name="dialog_stop_message">Shizuku teenus peatatakse.</string>
+    <string name="paring_code_is_wrong">Vale sidumiskood.</string>
+    <string name="cannot_connect_port">Traadita silumisteenusega ei saa ühendust luua.</string>
+    <string name="adb_pairing_requires_multi_window">Sisestage esmalt jagatud ekraani (mitme akna) režiim.</string>
+    <string name="adb_error_key_store">Juhtmevaba silumise võtit ei saa luua. \nSee võib olla tingitud sellest, et selle seadme KeyStore\'i mehhanism on katki.</string>
+    <string name="adb_pair_required">Palun tehke esmalt läbi sidumise etapid.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Süsteem nõuab, et sidumisdialoog oleks kogu aeg nähtav ja jagatud ekraani režiimi kasutamine on ainus viis nii selle rakenduse kui ka süsteemidialoogi üheaegseks nähtavaks tegemiseks.</string>
+    <string name="dialog_adb_discovery">Traadita silumisteenuste otsimine</string>
+    <string name="dialog_adb_discovery_message">Lubage jaotises "Arendaja suvandid" funktsioon "Traadita silumine". "Traadita silumine" keelatakse võrgu muutumisel automaatselt.
+\n
+\nMärkus. Ärge keelake "Arendaja valikud" ega "USB silumine", vastasel juhul peatatakse Shizuku.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Kui jätkate otsimist, proovige keelata ja lubada "Traadita silumine".</string>
+    <string name="dialog_adb_pairing_discovery">Kohtumisteenuste otsimine</string>
+    <string name="dialog_wireless_adb_not_enabled">Traadita silumine pole lubatud.
+\nPange tähele, et enne Android 11 peab arvuti olema ühendatud, et võimaldada traadita silumine.</string>
+    <string name="dialog_adb_pairing_message">Sidumise alustamiseks järgige allolevaid samme: "Arendaja valikud – traadita silumine – seadme sidumine sidumiskoodi abil".
+\n
+\nKui sidumisprotsess algab, saate sisestada sidumiskoodi.</string>
+    <string name="development_settings">Arendaja valikud</string>
+    <string name="settings_start_on_boot_summary">Juurdunud seadmete puhul saab Shizuku käivitada alglaadimisel</string>
+    <string name="settings_start_on_boot">Proovige käivitada</string>
+    <string name="permission_warning_template"><![CDATA[Kas lubada <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">alati lubatud</string>
+    <string name="grant_dialog_button_deny">tagasi lükata</string>
+    <string name="home_terminal_title">Shizuku kasutamine terminalirakenduses</string>
+    <string name="home_terminal_page_title">Kasuta terminalis</string>
+    <string name="home_terminal_description">Käivitage käsud Shizuku kaudu terminali rakenduses</string>
+    <string name="terminal_tutorial_1">Esmalt eksportige fail mis tahes soovitud asukohta. Leiate kaks faili, %1$s ja %2$s.</string>
+    <string name="terminal_tutorial_1_description">Kui valitud kaustas on sama nimega failid juba olemas, siis need kustutatakse. \n\nEkspordifunktsioon kasutab SAF-i (Storage Access Framework).</string>
+    <string name="terminal_export_files">Ekspordi fail</string>
+    <string name="terminal_tutorial_2">Seejärel kasutage %1$s avamiseks ja muutmiseks mis tahes tekstiredaktorit.</string>
+    <string name="terminal_tutorial_2_description">Näiteks kui soovite kasutada Shizukut rakenduses %1$s, peaksite asendama %2$s tekstiga %3$s (%4$s on %1$s paketi nimi).</string>
+    <string name="terminal_tutorial_3">Lõpuks, teisaldades faili kohta, kus terminalirakendus sellele juurde pääseb, saate kasutada %1$s käskude käivitamiseks Shizuku kaudu.</string>
+    <string name="terminal_tutorial_3_description">Mõned näpunäited: andke rakendusele %1$s käitamisluba ja lisage see teenusesse %2$s ning saate rakendust %1$s otse kasutada.</string>
+    <string name="rish_description"><![CDATA[
+läbida%1$s, saate Shizuku hallatava kestaga ühenduse luua ja sellega suhelda mis tahes terminalirakendusest.
+<p>seotud%1$sKuidas seda kasutada, klõpsake dokumendi lugemiseks.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Siduge Shizuku oma seadmega</string>
+    <string name="adb_pairing_tutorial_content_steps">Sisestage "Arendaja valikud – traadita silumine". Puudutage valikut "Seadme sidumine koodiga" ja näete kuuekohalist koodi.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Sidumise lõpuleviimiseks sisestage teatises olev kood.</string>
+    <string name="adb_pairing_tutorial_content_finish">Naaske Shizukusse ja aktiveerige Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Juhtmevaba silumine sidumine</string>
+    <string name="notification_adb_pairing_input_paring_code">Sisestage sidumiskood</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Kohtumisteenuste otsimine</string>
+    <string name="notification_adb_pairing_service_found_title">Leiti sobiv teenus</string>
+    <string name="notification_adb_pairing_stop_searching">Lõpeta otsing</string>
+    <string name="notification_adb_pairing_working_title">Sidumine on pooleli</string>
+    <string name="notification_adb_pairing_succeed_title">Sidumine õnnestus</string>
+    <string name="notification_adb_pairing_succeed_text">Nüüd saate Shizuku teenuse käivitada.</string>
+    <string name="notification_adb_pairing_failed_title">Sidumine ebaõnnestus</string>
+    <string name="notification_adb_pairing_retry">Proovi uuesti</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Sidumisprotsess nõuab Shizuku märguannetega suhtlemist. Lubage Shizukul märguandeid postitada.</string>
+    <string name="notification_settings">Teavituste seaded</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS-i kasutajad peavad süsteemiseadete jaotisest „Teavitused ja olekuriba – teavituskuva seaded” lülitama teavitusstiiliks „native style”.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Vastasel juhul ei pruugi olla võimalik märguandest sidumiskoodi sisestada.</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku teatis aitab teil sidumist lõpule viia.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Pange tähele, et valiku "Traadita silumine" vasak pool on klõpsatav, sellel klõpsates avaneb uus leht. Lihtsalt parempoolse lüliti sisselülitamine on viga.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Enne Android 11 oli juhtmevaba silumise lubamiseks vajalik ühendus arvutiga.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Samm-sammuline juhend</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku nõuab juurdepääsu kohalikule võrgule, mida juhivad võrguload.</string>
+    <string name="adb_pairing_button_grant_local_network">Andke kohaliku võrgu load</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Keelake Shizuku jaoks aku optimeerimine mõnes süsteemis, mis ei võimalda rakendustel nähtamatuna võrgule juurde pääseda, isegi kui rakendus kasutab standardina esiplaani teenuseid.</string>
+    <string name="settings_dynamic_color">Dünaamiline värvivalik</string>
+    <string name="home_app_management_empty">Volitatud rakendusi pole veel</string>
+    <string name="home_adb_is_limited_title">Peate astuma täiendavaid samme</string>
+    <string name="home_adb_is_limited_description">Teie seadme tootja on piiranud ADB õigusi ja Shizukut kasutavad rakendused ei tööta korralikult. \n\nTavaliselt saab selle piirangu tühistada, kohandades mõnda valikut jaotises "Arendaja valikud". Palun lugege abi, et teada saada, kuidas. \n\nToimingu jõustumiseks peate võib-olla Shizuku taaskäivitama.</string>
+    <string name="about_reference"><![CDATA[See projekt viitab muudatustele Shizukus, mille on teinud <b><a href="%1$s">see projekt</a></b>]]></string>
 </resources>

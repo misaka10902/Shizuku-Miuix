@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.R
@@ -113,6 +115,7 @@ private fun LegacyDialog(
     onNeutral: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val haptic = LocalHapticFeedback.current
     Text(
         text = title,
         style = MiuixTheme.textStyles.title3,
@@ -131,14 +134,20 @@ private fun LegacyDialog(
     ) {
         if (neutralText != null) {
             Button(
-                onClick = onNeutral,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                    onNeutral()
+                },
                 modifier = Modifier.weight(1f),
             ) {
                 Text(text = neutralText, style = MiuixTheme.textStyles.button)
             }
         }
         Button(
-            onClick = onDismiss,
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                onDismiss()
+            },
             modifier = Modifier.weight(1f),
             colors = ButtonDefaults.buttonColorsPrimary(),
         ) {

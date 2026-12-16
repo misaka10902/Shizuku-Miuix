@@ -1,3 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="home_adb_button_view_command">ბრძანების ნახვა</string> <string name="home_adb_button_view_help">წაიკითხეთ დახმარება</string> <string name="home_adb_description">არა დარუთული მოწყობილობებისთვის, Shizuku რომ ჩართო შენ გჭირდება ადბ-ს გამოყენება(საჭიროებს კომპიუტერთან კავშირს). ეს პროცესი უნდა გაიმეოროთ თქვენი მოწყობილობის ყოველ გადატვირთვაზე. გთხოვთ <b><a href="%1$s">წაიკითხოთ დახმარება</a></b>.</string> <string name="home_adb_title">დაიწყე კომპიუტერთან დაკავშირებით</string> <string name="home_status_service_version_update">ვერსია %2$, %1$&lt;br&gt;თავიდან ჩართე, რომ განაახლო %3$s ვერსიაზე</string> <string name="home_status_service_version">ვერსია</string> <string name="home_status_service_not_running">არ მუშაობს</string> <string name="home_status_service_is_running">მთავარი-სტატუსი</string> <string name="translation_contributors">მთარგმნელები</string>
+<resources>
+    <string name="permission_label">გამოიყენეთ Shizuku</string>
+    <string name="permission_description">აპს უფლებას აძლევს გამოიყენოს Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s მუშაობს</string>
+    <string name="home_status_service_version">ვერსია %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[ვერსია %2$s, %1$s<br>ხელახლა დაიწყეთ %3$s ვერსიაზე გადასვლა]]></string>
+    <string name="home_status_service_not_running">%1$s არ მუშაობს</string>
+    <string name="home_root_button_start">დაწყება</string>
+    <string name="home_root_button_restart">გადატვირთეთ</string>
+    <string name="home_root_title"><![CDATA[გაშვება პირდაპირ root მოწყობილობაზე]]></string>
+    <string name="home_adb_title"><![CDATA[დაიწყეთ ADB-ის გამოყენება თქვენს კომპიუტერში]]></string>
+    <string name="home_adb_description"><![CDATA[მოწყობილობებისთვის Root-ის გარეშე, შეგიძლიათ დაუკავშიროთ ტელეფონი კომპიუტერს და გამოიყენოთ ADB Shizuku-ს დასაწყებად. თუ მოწყობილობის გადატვირთვის შემდეგ ისევ დაგჭირდებათ ამის გაკეთება, გთხოვთ, <b><a href=\"%1$s\">წაიკითხოთ დახმარება</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Rooted მოწყობილობებისთვის, შეგიძლიათ დააჭიროთ ქვემოთ მოცემულ ღილაკს, რომ პირდაპირ დაიწყოთ Shizuku. გარდა ამისა, Shizuku შეიძლება ავტომატურად დაიწყოს ჩატვირთვისას. თუ ის ძალაში არ შედის, გთხოვთ, შეამოწმოთ, ზღუდავს თუ არა თქვენი სისტემა ან მესამე მხარის ხელსაწყოები Shizuku-ს. შეგიძლიათ მიმართოთ %s-ს.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">კოპირება</string>
+    <string name="home_adb_dialog_view_command_button_send">გაგზავნა</string>
+    <string name="home_adb_button_view_command">ბრძანების ნახვა</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* არის სხვა შენიშვნები, გთხოვთ, დარწმუნდით, რომ წაიკითხეთ დახმარება.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s-ს არ აქვს თანამედროვე Shizuku მხარდაჭერა</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[ძველი Shizuku მოძველდა 2019 წლის მარტში. გარდა ამისა, ძველი Shizuku არ იმუშავებს Android-ის ახალ ვერსიებზე. <p>გთხოვთ სთხოვეთ <b>%1$s</b>-ის დეველოპერს განახლება.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s ითხოვს მემკვიდრეობას Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> მხარს უჭერს თანამედროვე Shizuku, მაგრამ ითხოვს მოძველებულ Shizuku. ეს შეიძლება იმიტომ, რომ Shizuku არ მუშაობს, გთხოვთ, შეამოწმოთ Shizuku აპში. <p>ძველი სტილი Shizuku მოძველდა 2019 წლის მარტში.]]></string>
+    <string name="home_app_management_title">აპლიკაციის მენეჯმენტი</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[ავტორიზებულია %d აპი]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">აპები, რომლებმაც მოითხოვეს ან მოითხოვეს Shizuku, აქ გამოჩნდება, შეეხეთ ავტორიზებული აპების სამართავად</string>
+    <string name="toast_copied_to_clipboard">%s\nკოპირებულია ბუფერში.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">გახსენით Shizuku</string>
+    <string name="action_about">შესახებ</string>
+    <string name="about_view_source_code"><![CDATA[იხილეთ საწყისი კოდი %s-ზე]]></string>
+    <string name="settings_title">შეიქმნა</string>
+    <string name="start_with_root_failed">სერვისის დაწყება შეუძლებელია, რადგან არ არის მინიჭებული root ნებართვები ან მოწყობილობას არ აქვს root.</string>
+    <string name="notification_channel_service_status">სერვისის გაშვების სტატუსი</string>
+    <string name="notification_service_starting">Shizuku სერვისი იწყება...</string>
+    <string name="notification_service_start_failed">Shizuku სერვისის დაწყება ვერ მოხერხდა.</string>
+    <string name="notification_service_start_no_root">Root პრივილეგიების მოთხოვნა ვერ მოხერხდა.</string>
+    <string name="notification_working">სამსახურში…</string>
+    <string name="settings_language">ენა</string>
+    <string name="settings_user_interface">ინტერფეისის გარეგნობა</string>
+    <string name="settings_startup">დაწყება</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB ნებართვები შეზღუდულია</string>
+    <string name="app_management_dialog_adb_is_limited_message">სავარაუდოდ, თქვენი მოწყობილობის მწარმოებელმა შეზღუდა ADB-ის ნებართვები. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;ამ დოკუმენტს&lt;/a&gt;&lt;/b&gt; შეიძლება ჰქონდეს გამოსავალი თქვენი სისტემისთვის.</string>
+    <string name="home_adb_button_view_help">წაიკითხეთ დახმარება</string>
+    <string name="dialog_cannot_open_browser_title">ბრაუზერის გაშვება შეუძლებელია</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> დაკოპირდა ბუფერში.]]></string>
+    <string name="home_learn_more_title">გაიცანით Shizuku</string>
+    <string name="home_learn_more_description">ისწავლეთ როგორ განვითარდეთ Shizuku-სთან ერთად</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku უნდა შესრულდეს როგორც root</string>
+    <string name="settings_translation_contributors">თარგმანის თანამშრომელი</string>
+    <string name="translation_contributors">მთარგმნელები</string>
+    <string name="settings_translation">თარგმანში მონაწილეობა</string>
+    <string name="settings_translation_summary">დაგვეხმარეთ %s-ის თქვენს ენაზე თარგმნაში</string>
+    <string name="dialog_adb_port">პორტის ნომერი</string>
+    <string name="adb_pairing">წყვილი</string>
+    <string name="dialog_adb_pairing_title">მოწყობილობასთან დაწყვილება</string>
+    <string name="dialog_adb_pairing_paring_code">დაწყვილების კოდი</string>
+    <string name="starter">დაიწყეთ პროგრამა</string>
+    <string name="dialog_adb_invalid_port">პორტის ნომერი არის მთელი რიცხვი 1-დან 65535-მდე.</string>
+    <string name="home_wireless_adb_title"><![CDATA[გაშვება უკაბელო გამართვის საშუალებით]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Android 11 ან უფრო მაღალ ვერსიაზე შეგიძლიათ ჩართოთ უსადენო გამართვა და გაუშვათ Shizuku პირდაპირ თქვენი მოწყობილობიდან კომპიუტერთან დაკავშირების გარეშე. ჯერ გადახედეთ <a href=\"%1$s\">ნაბიჯ-ნაბიჯ სახელმძღვანელო</a>.]]></string>
+    <string name="action_stop">გაჩერდი Shizuku</string>
+    <string name="dialog_stop_message">Shizuku სერვისი შეჩერდება.</string>
+    <string name="paring_code_is_wrong">არასწორი დაწყვილების კოდი.</string>
+    <string name="cannot_connect_port">უსადენო გამართვის სერვისთან დაკავშირება შეუძლებელია.</string>
+    <string name="adb_pairing_requires_multi_window">გთხოვთ, ჯერ შეიყვანოთ გაყოფილი ეკრანის (მრავალფანჯრის) რეჟიმი.</string>
+    <string name="adb_error_key_store">უკაბელო გამართვის გასაღების გენერირება შეუძლებელია. \nშეიძლება იმიტომ, რომ ამ მოწყობილობაზე KeyStore მექანიზმი გატეხილია.</string>
+    <string name="adb_pair_required">გთხოვთ, ჯერ გაიაროთ დაწყვილების საფეხურები.</string>
+    <string name="adb_pairing_requires_multi_window_reason">სისტემა მოითხოვს, რომ დაწყვილების დიალოგი ყოველთვის ხილული იყოს, ხოლო ეკრანის გაყოფილი რეჟიმის გამოყენება ერთადერთი გზაა ამ აპლიკაციისა და სისტემის დიალოგის ერთდროულად ხილვისთვის.</string>
+    <string name="dialog_adb_discovery">უკაბელო გამართვის სერვისების ძიება</string>
+    <string name="dialog_adb_discovery_message">გთხოვთ, ჩართოთ „უკაბელო გამართვის“ ფუნქცია „დეველოპერის ოფციებში“. "უკაბელო გამართვა" ავტომატურად გამორთულია, როდესაც ქსელი იცვლება.
+\n
+\nშენიშვნა: გთხოვთ, არ გამორთოთ „დეველოპერის პარამეტრები“ ან „USB გამართვა“, წინააღმდეგ შემთხვევაში Shizuku შეჩერდება.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">თუ ძიებას განაგრძობთ, სცადეთ გამორთოთ და ჩართოთ „უკაბელო გამართვა“.</string>
+    <string name="dialog_adb_pairing_discovery">მაჭანკლობის სერვისების ძიება</string>
+    <string name="dialog_wireless_adb_not_enabled">უსადენო გამართვა არ არის ჩართული.
+\nგთხოვთ, გაითვალისწინოთ, რომ Android 11-მდე კომპიუტერი უნდა იყოს დაკავშირებული უსადენო გამართვის ჩასართავად.</string>
+    <string name="dialog_adb_pairing_message">გთხოვთ, მიჰყვეთ ქვემოთ მოცემულ ნაბიჯებს დაწყვილების დასაწყებად: "დეველოპერის პარამეტრები - უსადენო გამართვა - მოწყობილობის დაწყვილება დაწყვილების კოდის გამოყენებით".
+\n
+\nდაწყვილების პროცესის დაწყების შემდეგ, თქვენ შეძლებთ შეიყვანოთ დაწყვილების კოდი.</string>
+    <string name="development_settings">დეველოპერის პარამეტრები</string>
+    <string name="settings_start_on_boot_summary">Rooted მოწყობილობებისთვის, Shizuku შეიძლება დაიწყოს ჩატვირთვისას</string>
+    <string name="settings_start_on_boot">სცადეთ ჩატვირთვა</string>
+    <string name="permission_warning_template"><![CDATA[დაუშვათ <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">ყოველთვის დაშვებული</string>
+    <string name="grant_dialog_button_deny">უარყოფა</string>
+    <string name="home_terminal_title">Shizuku-ს გამოყენება ტერმინალის აპლიკაციაში</string>
+    <string name="home_terminal_page_title">გამოიყენეთ ტერმინალში</string>
+    <string name="home_terminal_description">შეასრულეთ ბრძანებები Shizuku-ს მეშვეობით ტერმინალის აპში</string>
+    <string name="terminal_tutorial_1">პირველ რიგში, ფაილის ექსპორტი სასურველ ადგილას. თქვენ იპოვით ორ ფაილს, %1$s და %2$s.</string>
+    <string name="terminal_tutorial_1_description">თუ არჩეულ საქაღალდეში უკვე არსებობს იგივე სახელის ფაილები, ისინი წაიშლება. \n\nექსპორტის ფუნქცია იყენებს SAF-ს (Storage Access Framework).</string>
+    <string name="terminal_export_files">ფაილის ექსპორტი</string>
+    <string name="terminal_tutorial_2">შემდეგ გამოიყენეთ ნებისმიერი ტექსტური რედაქტორი %1$s-ის გასახსნელად და რედაქტირებისთვის.</string>
+    <string name="terminal_tutorial_2_description">მაგალითად, თუ გსურთ გამოიყენოთ Shizuku %1$s-ში, უნდა შეცვალოთ %2$s %3$s-ით (%4$s არის %1$s-ის პაკეტის სახელი).</string>
+    <string name="terminal_tutorial_3">და ბოლოს, ფაილის გადატანით იმ ადგილას, სადაც ტერმინალის აპლიკაციას შეუძლია მასზე წვდომა, შეგიძლიათ გამოიყენოთ %1$s ბრძანებების გასაშვებად Shizuku-ს მეშვეობით.</string>
+    <string name="terminal_tutorial_3_description">რამდენიმე რჩევა: მიანიჭეთ %1$s-ს შესრულების ნებართვა და დაამატეთ %2$s-ს და შეძლებთ %1$s-ის პირდაპირ გამოყენებას.</string>
+    <string name="rish_description"><![CDATA[
+გაივლის%1$s, შეგიძლიათ დაუკავშირდეთ Shizuku გარსს და დაუკავშირდეთ მას ნებისმიერი ტერმინალის აპლიკაციიდან.
+<p>დაკავშირებული%1$sროგორ გამოვიყენოთ იგი, დააწკაპუნეთ დოკუმენტის წასაკითხად.
+]]></string>
+    <string name="adb_pairing_tutorial_title">დააწყვილეთ Shizuku თქვენს მოწყობილობასთან</string>
+    <string name="adb_pairing_tutorial_content_steps">შეიყვანეთ "დეველოპერის პარამეტრები - უსადენო გამართვა". შეეხეთ „მოწყობილობის დაწყვილებას კოდით“ და დაინახავთ ექვსნიშნა კოდს.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">შეიყვანეთ კოდი შეტყობინებაში დაწყვილების დასასრულებლად.</string>
+    <string name="adb_pairing_tutorial_content_finish">დაბრუნდით Shizuku-ზე და დაიწყეთ Shizuku.</string>
+    <string name="notification_channel_adb_pairing">უსადენო გამართვის დაწყვილება</string>
+    <string name="notification_adb_pairing_input_paring_code">შეიყვანეთ დაწყვილების კოდი</string>
+    <string name="notification_adb_pairing_searching_for_service_title">მაჭანკლობის სერვისების ძიება</string>
+    <string name="notification_adb_pairing_service_found_title">ნაპოვნია შესატყვისი სერვისი</string>
+    <string name="notification_adb_pairing_stop_searching">შეაჩერე ძებნა</string>
+    <string name="notification_adb_pairing_working_title">დაწყვილება მიმდინარეობს</string>
+    <string name="notification_adb_pairing_succeed_title">დაწყვილება წარმატებულია</string>
+    <string name="notification_adb_pairing_succeed_text">ახლა შეგიძლიათ დაიწყოთ Shizuku სერვისი.</string>
+    <string name="notification_adb_pairing_failed_title">დაწყვილება ვერ მოხერხდა</string>
+    <string name="notification_adb_pairing_retry">სცადეთ ხელახლა</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">დაწყვილების პროცესი მოითხოვს თქვენგან ინტერაქციას Shizuku-ის შეტყობინებებთან, გთხოვთ, დაუშვათ Shizuku შეტყობინებების გამოქვეყნება.</string>
+    <string name="notification_settings">შეტყობინებების პარამეტრები</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS-ის მომხმარებლებმა უნდა შეცვალონ შეტყობინებების სტილი "მშობლიურ სტილზე" სისტემის პარამეტრებში "შეტყობინებების და სტატუსის ზოლიდან - შეტყობინებების ჩვენების პარამეტრები".</string>
+    <string name="adb_pairing_tutorial_content_miui_2">წინააღმდეგ შემთხვევაში, თქვენ ვერ შეძლებთ შეტყობინებებიდან დაწყვილების კოდის შეყვანას.</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku-ს შეტყობინება დაგეხმარებათ დაწყვილების დასრულებაში.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">გაითვალისწინეთ, რომ "Wireless Debugging" პარამეტრის მარცხენა მხარეს შეიძლება დააწკაპუნოთ, მასზე დაჭერით გაიხსნება ახალი გვერდი. უბრალოდ მარჯვნივ ჩამრთველის ჩართვა შეცდომაა.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11-მდე, უსადენო გამართვის ჩასართავად საჭირო იყო კომპიუტერთან კავშირი.]]></string>
+    <string name="home_wireless_adb_view_guide_button">ნაბიჯ-ნაბიჯ სახელმძღვანელო</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku მოითხოვს ადგილობრივ ქსელზე წვდომას, რომელიც კონტროლდება ქსელის ნებართვებით.</string>
+    <string name="adb_pairing_button_grant_local_network">მიანიჭეთ ლოკალური ქსელის ნებართვები</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">გამორთეთ ბატარეის ოპტიმიზაცია Shizuku-სთვის ზოგიერთ სისტემაზე, რომლებიც არ აძლევენ აპებს ქსელში წვდომის უფლებას, როცა უხილავია, მაშინაც კი, თუ აპი სტანდარტულად იყენებს წინა პლანზე მომსახურებებს.</string>
+    <string name="settings_dynamic_color">დინამიური ფერის შერჩევა</string>
+    <string name="home_app_management_empty">ავტორიზებული განაცხადები ჯერ არ არის</string>
+    <string name="home_adb_is_limited_title">თქვენ უნდა გადადგათ დამატებითი ნაბიჯები</string>
+    <string name="home_adb_is_limited_description">თქვენი მოწყობილობის მწარმოებელმა შეზღუდა ADB ნებართვები და აპები Shizuku-ს გამოყენებით არ იმუშავებს გამართულად. \n\nჩვეულებრივ, ეს შეზღუდვა შეიძლება მოიხსნას „დეველოპერის ოფციების“ ზოგიერთი ვარიანტის რეგულირებით. გთხოვთ, წაიკითხოთ დახმარება, რომ გაიგოთ როგორ. \n\nშეიძლება დაგჭირდეთ Shizuku-ს გადატვირთვა, რომ ოპერაცია ამოქმედდეს.</string>
+    <string name="about_reference"><![CDATA[ეს პროექტი ეყრდნობა Shizuku-ში <b><a href="%1$s">ამ პროექტის</a></b> მიერ განხორციელებულ ცვლილებებს]]></string>
 </resources>

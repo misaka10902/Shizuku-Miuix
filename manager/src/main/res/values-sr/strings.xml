@@ -1,9 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="dialog_adb_port">Port</string> <string name="dialog_adb_discovery_message">"Molimo Vas omogućite rad režima \"Bežično otklanjanje grešaka\" u sekciji \"Opcije programera\". Režim \"Bežično otklanjanje grešaka\" se automatski onemogućava pri svakoj promeni mrežne konekcije..
+<resources>
+    <string name="permission_label">Користите Shizuku</string>
+    <string name="permission_description">Дозволите апликацији да користи Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s se izvršava</string>
+    <string name="home_status_service_version">Verzija %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Verzija %2$s, %1$s<br>Počni ispočetka zbog ažuriranja na verziju%3$s]]></string>
+    <string name="home_status_service_not_running">%1$s se ne izvršava</string>
+    <string name="home_root_button_start">покренути</string>
+    <string name="home_root_button_restart">Поново покрени</string>
+    <string name="home_root_title"><![CDATA[Покрените директно на роот-ованом уређају]]></string>
+    <string name="home_adb_title"><![CDATA[Почните да користите АДБ на свом рачунару]]></string>
+    <string name="home_adb_description"><![CDATA[За уређаје без роот-а, можете повезати телефон са рачунаром и користити АДБ за покретање Shizuku. Након што се уређај поново покрене, потребно је да га поново покренете. молим те<b><a href=\"%1$s\">Прочитајте помоћ</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[За рутоване уређаје, можете кликнути на дугме испод да бисте директно покренули Shizuku. Поред тога, Shizuku се може аутоматски покренути при покретању. Ако не ступи на снагу, проверите да ли ваш систем или алатка треће стране ограничава Shizuku. Можете се позвати на%s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Kopiraj</string>
+    <string name="home_adb_dialog_view_command_button_send">Pošalji</string>
+    <string name="home_adb_button_view_command">Pregled komande</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Постоје још неке напомене, обавезно прочитајте помоћ.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$sМодерни Shizuku није подржан</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Стари стил Shizuku је застарео у марту 2019. Поред тога, наслеђе Shizuku неће радити на новијим верзијама Андроид-а.<p>молимо затражите<b>%1$s</b>програмери за ажурирање.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$sЗахтевање наслеђа Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b>Модерно Shizuku је подржано, али захтева наслеђе Shizuku. Ово може бити зато што Shizuku не ради, проверите у апликацији Shizuku.<p>Стари стил Shizuku је застарео у марту 2019.]]></string>
+    <string name="home_app_management_title">Управљање апликацијама</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[Овлашћени%dапликације]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Апликације које су захтевале или захтевале Shizuku ће се појавити овде, додирните да бисте управљали овлашћеним апликацијама</string>
+    <string name="toast_copied_to_clipboard">%s\nје копиран у међуспремник.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Отвори Shizuku</string>
+    <string name="action_about">о</string>
+    <string name="about_view_source_code"><![CDATA[постоје%sПогледајте изворни код]]></string>
+    <string name="settings_title">поставити</string>
+    <string name="start_with_root_failed">Услуга се не може покренути јер роот дозволе нису додељене или уређај нема роот.</string>
+    <string name="notification_channel_service_status">Статус покретања услуге</string>
+    <string name="notification_service_starting">Shizuku Услуга почиње...</string>
+    <string name="notification_service_start_failed">Покретање услуге Shizuku није успело.</string>
+    <string name="notification_service_start_no_root">Захтев за роот привилегије није успео.</string>
+    <string name="notification_working">На послу…</string>
+    <string name="settings_language">језик</string>
+    <string name="settings_user_interface">Изглед интерфејса</string>
+    <string name="settings_startup">покренути</string>
+    <string name="app_management_dialog_adb_is_limited_title">АДБ дозволе су ограничене</string>
+    <string name="app_management_dialog_adb_is_limited_message">Највероватније је да је произвођач вашег уређаја ограничио АДБ-ове дозволе.&lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;овај документ&lt;/a&gt;&lt;/b&gt;Можда постоји решење за ваш систем.</string>
+    <string name="home_adb_button_view_help">Pročitajte pomoć</string>
+    <string name="dialog_cannot_open_browser_title">Није могуће покренути прегледач</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b>је копиран у међуспремник.]]></string>
+    <string name="home_learn_more_title">Разумети Shizuku</string>
+    <string name="home_learn_more_description">Научите како да се развијате са Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Треба да се изврши као роот Shizuku</string>
+    <string name="settings_translation_contributors">Сарадник превода</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Учествујте у превођењу</string>
+    <string name="settings_translation_summary">помози нам да донесемо%sПреведите на свој језик</string>
+    <string name="dialog_adb_port">Port</string>
+    <string name="adb_pairing">пар</string>
+    <string name="dialog_adb_pairing_title">Upari sa uređajem</string>
+    <string name="dialog_adb_pairing_paring_code">Kód za uparivanje</string>
+    <string name="starter">Покрените програм</string>
+    <string name="dialog_adb_invalid_port">Број порта је цео број од 1 до 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Pokreni preko Bežičnog otklanjanja grešaka]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[На Андроиду 11 или новијој, можете омогућити бежично отклањање грешака и покренути Shizuku директно са свог уређаја, без повезивања са рачунаром, прво проверите<a href=\"%1$s\">Водич корак по корак</a>.]]></string>
+    <string name="action_stop">Стоп Shizuku</string>
+    <string name="dialog_stop_message">Shizuku Услуга ће бити заустављена.</string>
+    <string name="paring_code_is_wrong">Kód za uparivanje je pogrešan.</string>
+    <string name="cannot_connect_port">Nemoguće je povezivanje sa uslugom bežičnog otklanjanje grešaka.</string>
+    <string name="adb_pairing_requires_multi_window">Molim Vas, najpre izaberite režim podeljenog ekrana, odnosno režim više prozora.</string>
+    <string name="adb_error_key_store">Није могуће генерисати кључ за бежично отклањање грешака.\nОво може бити због поквареног КеиСторе механизма на овом уређају.</string>
+    <string name="adb_pair_required">Molim Vas, najpre prođite kroz korake za uparivanje uređaja.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Систем захтева да дијалог за упаривање буде видљив у сваком тренутку, а коришћење режима подељеног екрана је једини начин да и ова апликација и системски дијалог буду видљиви у исто време.</string>
+    <string name="dialog_adb_discovery">Traženje servisa Bežično otklanjanje grešaka</string>
+    <string name="dialog_adb_discovery_message">"Molimo Vas omogućite rad režima \"Bežično otklanjanje grešaka\" u sekciji \"Opcije programera\". Režim \"Bežično otklanjanje grešaka\" se automatski onemogućava pri svakoj promeni mrežne konekcije..
 \n
-\nPrimetićete, onemogućavanjem sekcije \"Opcije programera\" ili režima \"USB otklanjanje grešaka\", proces rada aplikacije Shizuku se prekida."</string> <string name="dialog_adb_discovery">Traženje servisa Bežično otklanjanje grešaka</string> <string name="home_wireless_adb_view_guide_button">Vodič Korak-po-korak</string> <string name="home_wireless_adb_description_pre_11">"Pre Android verzije softvera 11, konekcija sa računarom bila je neophodna u cilju omogućavanja rada režima Bežično otklanjanja grešaka."</string> <string name="home_wireless_adb_description">"Za Android verziju softvera 11 i više, možete omogućavanjem rada režima Bežičnog otklanjanja grešaka pokrenuti Shizuku aplikaciju direktno sa Vašeg telefona, zaobilazeći konekciju sa računarom.&lt;p&gt; Molimo Vas, najpre pogledajte vodič Korak-po-korak."</string> <string name="home_wireless_adb_title">Pokreni preko Bežičnog otklanjanja grešaka</string> <string name="home_adb_dialog_view_command_button_send">Pošalji</string> <string name="home_adb_dialog_view_command_copy_button">Kopiraj</string> <string name="home_adb_button_view_command">Pregled komande</string> <string name="home_adb_button_view_help">Pročitajte pomoć</string> <string name="home_adb_description">Za uređaje koji nisu root-ovani, potrebno je izvršiti ADB komandu radi pokretanja Shizuku aplikacije (zahteva konekciju sa računarom). Ovaj proces je neophodno svaki put ponoviti nakon restarta uređaja. Molim Vas <b><a href="%1$s">pročitajte pomoć </a></b>.</string> <string name="home_adb_title">Pokreni uz pomoć konekcije preko računara</string> <string name="home_status_service_version_update">Verzija %2$s, %1$s&lt;br&gt;Počni ispočetka zbog ažuriranja na verziju%3$s</string> <string name="home_status_service_version">Verzija %2$s, %1$s</string> <string name="home_status_service_not_running">%1$s se ne izvršava</string> <string name="home_status_service_is_running">%1$s se izvršava</string> <string name="dialog_adb_pairing_title">Upari sa uređajem</string> <string name="dialog_adb_pairing_discovery">Traženje uređaja za uparivanje</string> <string name="dialog_adb_pairing_paring_code">Kód za uparivanje</string> <string name="paring_code_is_wrong">Kód za uparivanje je pogrešan.</string> <string name="cannot_connect_port">Nemoguće je povezivanje sa uslugom bežičnog otklanjanje grešaka.</string> <string name="dialog_wireless_adb_not_enabled">Bežično otklanjanje grešaka nije omogućeno.
-\nPrimedba: Pre Android-a 11, omogućavanje bežičnog otklanjanja grešaka bilo je uslovljeno postojanjem konekcije sa računarom.</string> <string name="dialog_adb_pairing_message">"Molim Vas, započnite proces uparivanja prateći sledeće korake: \"Razvojne opcije programera - Bežično otklanjanje grešaka - Uparivanje uređaja pomoću kóda za uparivanje\".
+\nPrimetićete, onemogućavanjem sekcije \"Opcije programera\" ili režima \"USB otklanjanje grešaka\", proces rada aplikacije Shizuku se prekida."</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ако наставите да тражите, покушајте да онемогућите и омогућите „Бежично отклањање грешака“.</string>
+    <string name="dialog_adb_pairing_discovery">Traženje uređaja za uparivanje</string>
+    <string name="dialog_wireless_adb_not_enabled">Bežično otklanjanje grešaka nije omogućeno.
+\nPrimedba: Pre Android-a 11, omogućavanje bežičnog otklanjanja grešaka bilo je uslovljeno postojanjem konekcije sa računarom.</string>
+    <string name="dialog_adb_pairing_message">Пратите доленаведене кораке да бисте започели упаривање: „Опције за програмере – Бежично отклањање грешака – Упарите уређај помоћу кода за упаривање“.
 \n
-\nNakon uspešno izvršenog početka procesa uparivanja, moći ćete da unesete kód za uparivanje."</string> <string name="adb_pairing_requires_multi_window">Molim Vas, najpre izaberite režim podeljenog ekrana, odnosno režim više prozora.</string> <string name="adb_error_key_store">Neuspešno generisanje ključa za bežično otklanjanje grešaka.
-\nOvo je možda iz razloga što je mehanizam skladišta ključeva ovog uređaja neispravan.</string> <string name="adb_pair_required">Molim Vas, najpre prođite kroz korake za uparivanje uređaja.</string> <string name="development_settings">Razvojne opcije programera</string> <string name="notification_settings">Opcije obaveštenja</string> <string name="adb_pairing_tutorial_title">Uparite Shizuku sa Vašim uređajem</string> <string name="adb_pairing_tutorial_content_notification">Notifikacija iz Shizuku aplikacije će Vam pomoći da dovršite uparivanje.</string> <string name="adb_pairing_tutorial_content_steps">Otvorite sekciju \"Razvojne opcije programera - Bežično otklanjanje grešaka\". Dodirnite \"Uparivanje uređaja pomoću kóda za uparivanje\" i pojaviće Vam se 6-cifreni kód.</string>
+\nКада процес упаривања почне, моћи ћете да унесете код за упаривање.</string>
+    <string name="development_settings">Razvojne opcije programera</string>
+    <string name="settings_start_on_boot_summary">За роот-оване уређаје, Shizuku се може покренути при покретању</string>
+    <string name="settings_start_on_boot">Покушајте да покренете</string>
+    <string name="permission_warning_template"><![CDATA[дозволити<b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">увек дозвољено</string>
+    <string name="grant_dialog_button_deny">одбацити</string>
+    <string name="home_terminal_title">Користите Shizuku у терминалским апликацијама</string>
+    <string name="home_terminal_page_title">Користи се у терминалу</string>
+    <string name="home_terminal_description">Покрените команду преко Shizuku у апликацији Терминал</string>
+    <string name="terminal_tutorial_1">Прво извезите датотеку на било коју локацију коју желите. Пронаћи ћете две датотеке,%1$sи%2$s.</string>
+    <string name="terminal_tutorial_1_description">Ако датотеке са истим именом већ постоје у изабраној фасцикли, биће избрисане.\n\nФункција извоза користи САФ (Стораге Аццесс Фрамеворк).</string>
+    <string name="terminal_export_files">Извези датотеку</string>
+    <string name="terminal_tutorial_2">Затим користите било који уређивач текста за отварање и уређивање%1$s.</string>
+    <string name="terminal_tutorial_2_description">На пример, ако желите%1$sShizuku се користи у%2$sЗамените са%3$s(%4$sда%1$sназив пакета).</string>
+    <string name="terminal_tutorial_3">На крају, преместите датотеку на локацију на којој терминалска апликација може да јој приступи и коју можете да користите%1$sда покренете команду преко Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Неки савети: Дајте дозволе за извршавање%1$sи додајте га у%2$s, моћи ћете директно да користите%1$s.</string>
+    <string name="rish_description"><![CDATA[
+проћи%1$s, можете се повезати и комуницирати са љуском коју покреће Shizuku из било које терминалске апликације.
+<p>повезане%1$sКако да га користите, кликните да бисте прочитали документ.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Uparite Shizuku sa Vašim uređajem</string>
+    <string name="adb_pairing_tutorial_content_steps">Унесите "Опције за програмере - бежично отклањање грешака". Додирните „Упари уређај са кодом“ и видећете шестоцифрени код.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Унесите код у обавештење да бисте завршили упаривање.</string>
+    <string name="adb_pairing_tutorial_content_finish">Вратите се на Shizuku и започните Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Бежично упаривање за отклањање грешака</string>
+    <string name="notification_adb_pairing_input_paring_code">Унесите код за упаривање</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Тражење услуга повезивања</string>
+    <string name="notification_adb_pairing_service_found_title">Пронађена је одговарајућа услуга</string>
+    <string name="notification_adb_pairing_stop_searching">Заустави претрагу</string>
+    <string name="notification_adb_pairing_working_title">Упаривање је у току</string>
+    <string name="notification_adb_pairing_succeed_title">Упаривање је успешно</string>
+    <string name="notification_adb_pairing_succeed_text">Сада можете покренути услугу Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">Упаривање није успело</string>
+    <string name="notification_adb_pairing_retry">Покушајте поново</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Процес упаривања захтева да комуницирате са обавештењима Shizuku, дозволите Shizuku да поставља обавештења.</string>
+    <string name="notification_settings">Opcije obaveštenja</string>
+    <string name="adb_pairing_tutorial_content_miui">Корисници Xiaomi HyperOS-а треба да пребаце стил обавештења на „матични стил“ из „Обавештења и статусна трака – подешавања приказа обавештења“ у системским поставкама.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">У супротном, можда нећете моћи да унесете код за упаривање из обавештења.</string>
+    <string name="adb_pairing_tutorial_content_notification">Notifikacija iz Shizuku aplikacije će Vam pomoći da dovršite uparivanje.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Имајте на уму да се на леву страну опције „Бежично отклањање грешака“ може кликнути, а кликом на њу отвориће се нова страница. Само укључивање прекидача на десној страни је грешка.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA["Pre Android verzije softvera 11, konekcija sa računarom bila je neophodna u cilju omogućavanja rada režima Bežično otklanjanja grešaka."]]></string>
+    <string name="home_wireless_adb_view_guide_button">Vodič Korak-po-korak</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku захтева приступ локалној мрежи, која се контролише мрежним дозволама.</string>
+    <string name="adb_pairing_button_grant_local_network">Дајте дозволе за локалну мрежу</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Онемогућите оптимизацију батерије за Shizuku на неким системима који не дозвољавају апликацији да приступи мрежи када је невидљива, чак и ако апликација стандардно користи услуге у првом плану.</string>
+    <string name="settings_dynamic_color">Динамички избор боја</string>
+    <string name="home_app_management_empty">Још нема овлашћених апликација</string>
+    <string name="home_adb_is_limited_title">Морате предузети додатне кораке</string>
+    <string name="home_adb_is_limited_description">Произвођач вашег уређаја је ограничио приступ АДБ-у и апликације које користе Shizuku неће радити исправно.\n\nОбично се ово ограничење може укинути прилагођавањем неких опција у опцијама за програмере. Молимо прочитајте помоћ да бисте сазнали како.\n\nМожда ћете морати да поново покренете Shizuku да би операција ступила на снагу.</string>
+    <string name="about_reference"><![CDATA[Овај пројекат се заснива на изменама у Shizuku које је направио <b><a href="%1$s">овај пројекат</a></b>]]></string>
 </resources>

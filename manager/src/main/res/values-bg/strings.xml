@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Използвайте Shizuku</string>
+    <string name="permission_description">Позволява на приложението да използва Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s работи</string>
+    <string name="home_status_service_version">Версия %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Версия %2$s, %1$s<br>Започнете отново, за да надстроите до версия %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s не работи</string>
+    <string name="home_root_button_start">стартирайте</string>
+    <string name="home_root_button_restart">Рестартирайте</string>
+    <string name="home_root_title"><![CDATA[Стартирайте директно на руутнато устройство]]></string>
+    <string name="home_adb_title"><![CDATA[Започнете да използвате ADB на вашия компютър]]></string>
+    <string name="home_adb_description"><![CDATA[За устройства без root можете да свържете телефона към компютъра и да използвате ADB, за да стартирате Shizuku. Ако трябва да го направите отново след рестартиране на устройството, моля, <b><a href=\"%1$s\">прочетете помощта</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[За руутнати устройства можете да щракнете върху бутона по-долу, за да стартирате Shizuku директно. В допълнение, Shizuku може да стартира автоматично при зареждане. Ако не влезе в сила, моля, проверете дали вашата система или инструменти на трети страни ограничават Shizuku. Можете да се обърнете към %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">копие</string>
+    <string name="home_adb_dialog_view_command_button_send">изпрати</string>
+    <string name="home_adb_button_view_command">Вижте инструкциите</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Има някои други бележки, моля, не забравяйте да прочетете помощта.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s не поддържа модерен Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Старият Shizuku беше отхвърлен през март 2019 г. Освен това старият Shizuku няма да работи на по-нови версии на Android. <p>Моля, помолете програмиста на <b>%1$s</b> за актуализация.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s иска Old Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> поддържа модерен Shizuku, но изисква стар Shizuku. Това може да се дължи на факта, че Shizuku не работи, моля, проверете в приложението Shizuku. <p>Старият Shizuku беше отхвърлен през март 2019 г.]]></string>
+    <string name="home_app_management_title">Управление на приложения</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d приложения са разрешени]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Приложенията, които са поискали или поискали Shizuku, ще се показват тук, докоснете, за да управлявате оторизираните приложения</string>
+    <string name="toast_copied_to_clipboard">%s\nбеше копиран в клипборда.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Отворете Shizuku</string>
+    <string name="action_about">около</string>
+    <string name="about_view_source_code"><![CDATA[Вижте изходния код на %s]]></string>
+    <string name="settings_title">настроен</string>
+    <string name="start_with_root_failed">Услугата не може да бъде стартирана, защото не са дадени права за root или устройството няма root.</string>
+    <string name="notification_channel_service_status">Статус на стартиране на услугата</string>
+    <string name="notification_service_starting">Услугата Shizuku започва...</string>
+    <string name="notification_service_start_failed">Неуспешно стартиране на услугата Shizuku.</string>
+    <string name="notification_service_start_no_root">Неуспешна заявка за root привилегии.</string>
+    <string name="notification_working">На работа…</string>
+    <string name="settings_language">език</string>
+    <string name="settings_user_interface">Външен вид на интерфейса</string>
+    <string name="settings_startup">стартирайте</string>
+    <string name="app_management_dialog_adb_is_limited_title">Разрешенията на ADB са ограничени</string>
+    <string name="app_management_dialog_adb_is_limited_message">Най-вероятно производителят на вашето устройство е ограничил разрешенията на ADB. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Този документ&lt;/a&gt;&lt;/b&gt; може да има решение за вашата система.</string>
+    <string name="home_adb_button_view_help">Прочетете помощ</string>
+    <string name="dialog_cannot_open_browser_title">Браузърът не може да се стартира</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> е копиран в клипборда.]]></string>
+    <string name="home_learn_more_title">Разберете Shizuku</string>
+    <string name="home_learn_more_description">Научете как да се развивате с Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku трябва да се изпълни като root</string>
+    <string name="settings_translation_contributors">Сътрудник на превода</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Участвайте в превода</string>
+    <string name="settings_translation_summary">Помогнете ни да преведем %s на вашия език</string>
+    <string name="dialog_adb_port">номер на порт</string>
+    <string name="adb_pairing">двойка</string>
+    <string name="dialog_adb_pairing_title">Сдвояване с устройство</string>
+    <string name="dialog_adb_pairing_paring_code">код за сдвояване</string>
+    <string name="starter">Стартирайте програмата</string>
+    <string name="dialog_adb_invalid_port">Номерът на порта е цяло число от 1 до 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Стартирайте чрез безжично отстраняване на грешки]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[На Android 11 или по-нова версия можете да активирате безжично отстраняване на грешки и да стартирате Shizuku директно от вашето устройство, без да се свързвате с компютър, първо разгледайте <a href=\"%1$s\">ръководството стъпка по стъпка</a>.]]></string>
+    <string name="action_stop">Спри Shizuku</string>
+    <string name="dialog_stop_message">Услугата Shizuku ще бъде спряна.</string>
+    <string name="paring_code_is_wrong">Грешен код за сдвояване.</string>
+    <string name="cannot_connect_port">Не може да се свърже с безжична услуга за отстраняване на грешки.</string>
+    <string name="adb_pairing_requires_multi_window">Моля, първо влезте в режим на разделен екран (много прозорци).</string>
+    <string name="adb_error_key_store">Не може да се генерира ключ за безжично отстраняване на грешки. \nТова може да е защото механизмът KeyStore на това устройство е повреден.</string>
+    <string name="adb_pair_required">Моля, първо преминете през стъпките за сдвояване.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Системата изисква диалоговият прозорец за сдвояване да е видим по всяко време и използването на режим на разделен екран е единственият начин да направите това приложение и диалоговия прозорец на системата видими едновременно.</string>
+    <string name="dialog_adb_discovery">Търсене на услуги за безжично отстраняване на грешки</string>
+    <string name="dialog_adb_discovery_message">Моля, активирайте функцията „Безжично отстраняване на грешки“ в „Опции за разработчици“. „Безжично отстраняване на грешки“ се деактивира автоматично, когато мрежата се промени.
+\n
+\nЗабележка: Моля, не деактивирайте "Опции за разработчици" или "USB отстраняване на грешки", в противен случай Shizuku ще бъде спрян.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ако продължите да търсите, опитайте да деактивирате и активирате „Безжично отстраняване на грешки“.</string>
+    <string name="dialog_adb_pairing_discovery">Търсене на услуги за сватовство</string>
+    <string name="dialog_wireless_adb_not_enabled">Безжичното отстраняване на грешки не е активирано.
+\nМоля, имайте предвид, че преди Android 11 компютърът трябва да бъде свързан, за да се активира безжично отстраняване на грешки.</string>
+    <string name="dialog_adb_pairing_message">Моля, следвайте стъпките по-долу, за да започнете сдвояването: „Опции за разработчици – Безжично отстраняване на грешки – Сдвояване на устройство чрез код за сдвояване“.
+\n
+\nСлед като процесът на сдвояване започне, ще можете да въведете кода за сдвояване.</string>
+    <string name="development_settings">Опции за разработчици</string>
+    <string name="settings_start_on_boot_summary">За руутнати устройства Shizuku може да се стартира при зареждане</string>
+    <string name="settings_start_on_boot">Опитайте да стартирате</string>
+    <string name="permission_warning_template"><![CDATA[Разрешаване на <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">винаги е позволено</string>
+    <string name="grant_dialog_button_deny">отхвърлям</string>
+    <string name="home_terminal_title">Използване на Shizuku в терминално приложение</string>
+    <string name="home_terminal_page_title">Използвайте в терминала</string>
+    <string name="home_terminal_description">Изпълнявайте команди чрез Shizuku в приложението Terminal</string>
+    <string name="terminal_tutorial_1">Първо експортирайте файла на всяко място, което искате. Ще намерите два файла, %1$s и %2$s.</string>
+    <string name="terminal_tutorial_1_description">Ако файлове със същото име вече съществуват в избраната папка, те ще бъдат изтрити. \n\nФункцията за експортиране използва SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Експортиране на файл</string>
+    <string name="terminal_tutorial_2">След това използвайте произволен текстов редактор, за да отворите и редактирате %1$s.</string>
+    <string name="terminal_tutorial_2_description">Например, ако искате да използвате Shizuku в %1$s, трябва да замените %2$s с %3$s (%4$s е името на пакета на %1$s).</string>
+    <string name="terminal_tutorial_3">И накрая, като преместите файла на място, където терминалното приложение има достъп до него, можете да използвате %1$s за изпълнение на команди през Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Някои съвети: Дайте разрешение за изпълнение на %1$s и го добавете към %2$s и ще можете да използвате %1$s директно.</string>
+    <string name="rish_description"><![CDATA[
+пас%1$s, можете да се свържете и да взаимодействате с черупката, управлявана от Shizuku, от всяко терминално приложение.
+<p>свързани%1$sКак да го използвате, щракнете, за да прочетете документа.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Сдвоете Shizuku с вашето устройство</string>
+    <string name="adb_pairing_tutorial_content_steps">Въведете „Опции за разработчици – Безжично отстраняване на грешки“. Докоснете „Сдвояване на устройство с код“ и ще видите шестцифрен код.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Въведете кода в известието, за да завършите сдвояването.</string>
+    <string name="adb_pairing_tutorial_content_finish">Върнете се в Shizuku и активирайте Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Сдвояване за безжично отстраняване на грешки</string>
+    <string name="notification_adb_pairing_input_paring_code">Въведете кода за сдвояване</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Търсене на услуги за сватовство</string>
+    <string name="notification_adb_pairing_service_found_title">Намерена съответстваща услуга</string>
+    <string name="notification_adb_pairing_stop_searching">Спрете търсенето</string>
+    <string name="notification_adb_pairing_working_title">Сдвояването е в ход</string>
+    <string name="notification_adb_pairing_succeed_title">Сдвояването е успешно</string>
+    <string name="notification_adb_pairing_succeed_text">Вече можете да стартирате услугата Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">Неуспешно сдвояване</string>
+    <string name="notification_adb_pairing_retry">Опитайте отново</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Процесът на сдвояване изисква да взаимодействате с известията на Shizuku, моля, позволете на Shizuku да публикува известия.</string>
+    <string name="notification_settings">Настройки за уведомяване</string>
+    <string name="adb_pairing_tutorial_content_miui">Потребителите на Xiaomi HyperOS трябва да превключат стила на известяване към „роден стил“ от „Известия и лента на състоянието – Настройки за показване на известия“ в системните настройки.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">В противен случай може да не успеете да въведете кода за сдвояване от известието.</string>
+    <string name="adb_pairing_tutorial_content_notification">Известие от Shizuku ще ви помогне да завършите сдвояването.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Имайте предвид, че лявата страна на опцията „Безжично отстраняване на грешки“ може да се кликне, щракването върху нея ще отвори нова страница. Просто включването на превключвателя отдясно е грешка.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Преди Android 11 беше необходима връзка с компютър, за да се активира безжично отстраняване на грешки.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Ръководство стъпка по стъпка</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku изисква достъп до локалната мрежа, която се контролира от мрежови разрешения.</string>
+    <string name="adb_pairing_button_grant_local_network">Дайте разрешения за локална мрежа</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Деактивирайте оптимизацията на батерията за Shizuku на някои системи, които не позволяват на приложенията да имат достъп до мрежата, когато са невидими, дори ако приложението използва услуги на преден план като стандарт.</string>
+    <string name="settings_dynamic_color">Динамичен избор на цвят</string>
+    <string name="home_app_management_empty">Все още няма разрешени приложения</string>
+    <string name="home_adb_is_limited_title">Трябва да предприемете допълнителни стъпки</string>
+    <string name="home_adb_is_limited_description">Производителят на вашето устройство е ограничил ADB разрешенията и приложенията, използващи Shizuku, няма да работят правилно. \n\nОбикновено това ограничение може да бъде премахнато чрез коригиране на някои опции в „Опции за разработчици“. Моля, прочетете помощта, за да научите как. \n\nМоже да се наложи да рестартирате Shizuku, за да влезе в сила операцията.</string>
+    <string name="about_reference"><![CDATA[Този проект се позовава на промените в Shizuku, направени от <b><a href="%1$s">този проект</a></b>]]></string>
+</resources>

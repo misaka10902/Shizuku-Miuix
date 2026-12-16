@@ -1,4 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="dialog_adb_discovery_message">“ارجوك شغل ”المعالجة اللاسلكية</string> <string name="dialog_adb_discovery">\"عم نشيّك خاصية \"المعالجة اللاسلكية</string> <string name="home_wireless_adb_description">على إصدارات الأندرويد ١١ او اعلى، فيك تشغل \"المعالجة اللاسلكية\" وتشغل معها شيزوكو مباشرا من جهازك، من دون ما تتصل بالكمبيوتر
-\nبحيات ربك، ارجوك شوف التعليمات</string> <string name="home_wireless_adb_title">بلش بـالمعالجة اللاسلكية</string> <string name="home_adb_dialog_view_command_copy_button">نسخ</string> <string name="home_adb_button_view_command">شوف الأمر</string>
+<resources>
+    <string name="permission_label">استخدم Shizuku</string>
+    <string name="permission_description">السماح للتطبيق باستخدام Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s قيد التشغيل</string>
+    <string name="home_status_service_version">الإصدار %2$s، %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[الإصدار %2$s، %1$s<br>ابدأ مرة أخرى للترقية إلى الإصدار %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s لا يعمل</string>
+    <string name="home_root_button_start">.بدء</string>
+    <string name="home_root_button_restart">إعادة تشغيل</string>
+    <string name="home_root_title"><![CDATA[قم بالتشغيل مباشرة على جهاز ذي جذر]]></string>
+    <string name="home_adb_title"><![CDATA[ابدأ باستخدام ADB على جهاز الكمبيوتر الخاص بك]]></string>
+    <string name="home_adb_description"><![CDATA[بالنسبة للأجهزة التي لا تحتوي على جذر، يمكنك توصيل الهاتف بالكمبيوتر واستخدام ADB لبدء تشغيل Shizuku. إذا كنت بحاجة إلى القيام بذلك مرة أخرى بعد إعادة تشغيل الجهاز، فيرجى <b><a href=\"%1$s\">قراءة المساعدة</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[بالنسبة للأجهزة ذات الجذور، يمكنك النقر فوق الزر أدناه لبدء Shizuku مباشرة. بالإضافة إلى ذلك، يمكن أن يبدأ تشغيل Shizuku تلقائيًا عند التشغيل. إذا لم يسري مفعوله، يرجى التحقق مما إذا كان نظامك أو أدوات الطرف الثالث تقيد Shizuku. يمكنك الرجوع إلى %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">نسخ</string>
+    <string name="home_adb_dialog_view_command_button_send">يرسل</string>
+    <string name="home_adb_button_view_command">شوف الأمر</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* هناك بعض الملاحظات الأخرى، يرجى التأكد من قراءة التعليمات.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s لا يدعم Shizuku الحديث</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[تم إيقاف Shizuku القديم في مارس 2019. بالإضافة إلى ذلك، لن يعمل Shizuku القديم على الإصدارات الأحدث من Android. <p>الرجاء مطالبة مطور <b>%1$s</b> بالتحديث.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s يطلب Old Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> يدعم Shizuku الحديث، لكنه يطلب Shizuku القديم. قد يكون هذا بسبب عدم تشغيل Shizuku، يرجى التحقق من تطبيق Shizuku. <p>تم إيقاف Old Shizuku في آذار (مارس) 2019.]]></string>
+    <string name="home_app_management_title">إدارة التطبيقات</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[تمت الموافقة على %d من التطبيقات]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">ستظهر هنا التطبيقات التي طلبت Shizuku أو طالبت بملكيتها، انقر لإدارة التطبيقات المعتمدة</string>
+    <string name="toast_copied_to_clipboard">تم نسخ %s\nإلى الحافظة.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">مفتوح Shizuku</string>
+    <string name="action_about">عن</string>
+    <string name="about_view_source_code"><![CDATA[عرض التعليمات البرمجية المصدر في %s]]></string>
+    <string name="settings_title">يثبت</string>
+    <string name="start_with_root_failed">لا يمكن بدء الخدمة لأنه لم يتم منح أذونات الجذر أو أن الجهاز ليس لديه جذر.</string>
+    <string name="notification_channel_service_status">حالة بدء الخدمة</string>
+    <string name="notification_service_starting">Shizuku بدأت الخدمة...</string>
+    <string name="notification_service_start_failed">فشل في بدء خدمة Shizuku.</string>
+    <string name="notification_service_start_no_root">فشل طلب امتيازات الجذر.</string>
+    <string name="notification_working">في العمل…</string>
+    <string name="settings_language">لغة</string>
+    <string name="settings_user_interface">مظهر الواجهة</string>
+    <string name="settings_startup">.بدء</string>
+    <string name="app_management_dialog_adb_is_limited_title">أذونات بنك التنمية الآسيوي مقيدة</string>
+    <string name="app_management_dialog_adb_is_limited_message">من المرجح أن الشركة المصنعة لجهازك قد قامت بتقييد أذونات ADB. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;قد يحتوي هذا المستند&lt;/a&gt;&lt;/b&gt; على حل لنظامك.</string>
+    <string name="home_adb_button_view_help">اقرأ المساعدة</string>
+    <string name="dialog_cannot_open_browser_title">غير قادر على بدء المتصفح</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[تم نسخ <b>%s</b> إلى الحافظة.]]></string>
+    <string name="home_learn_more_title">فهم Shizuku</string>
+    <string name="home_learn_more_description">تعلم كيفية التطوير مع Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* يجب تنفيذ Shizuku كجذر</string>
+    <string name="settings_translation_contributors">مساهم في الترجمة</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">المشاركة في الترجمة</string>
+    <string name="settings_translation_summary">ساعدنا في ترجمة %s إلى لغتك</string>
+    <string name="dialog_adb_port">رقم المنفذ</string>
+    <string name="adb_pairing">زوج</string>
+    <string name="dialog_adb_pairing_title">إقران مع الجهاز</string>
+    <string name="dialog_adb_pairing_paring_code">رمز الاقتران</string>
+    <string name="starter">ابدأ البرنامج</string>
+    <string name="dialog_adb_invalid_port">رقم المنفذ هو عدد صحيح من 1 إلى 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[بلش بـالمعالجة اللاسلكية]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[في نظام Android 11 أو الإصدارات الأحدث، يمكنك تمكين تصحيح الأخطاء اللاسلكية وتشغيل Shizuku مباشرة من جهازك دون الاتصال بجهاز كمبيوتر، راجع أولاً <a href=\"%1$s\">دليل خطوة بخطوة</a>.]]></string>
+    <string name="action_stop">توقف Shizuku</string>
+    <string name="dialog_stop_message">Shizuku سيتم إيقاف الخدمة.</string>
+    <string name="paring_code_is_wrong">رمز الاقتران خاطئ.</string>
+    <string name="cannot_connect_port">غير قادر على الاتصال بخدمة تصحيح الأخطاء اللاسلكية.</string>
+    <string name="adb_pairing_requires_multi_window">الرجاء الدخول إلى وضع تقسيم الشاشة (النوافذ المتعددة) أولاً.</string>
+    <string name="adb_error_key_store">غير قادر على إنشاء مفتاح لتصحيح الأخطاء اللاسلكية. \nقد يكون السبب في ذلك هو تعطل آلية KeyStore الموجودة على هذا الجهاز.</string>
+    <string name="adb_pair_required">يرجى اتباع خطوات الاقتران أولاً.</string>
+    <string name="adb_pairing_requires_multi_window_reason">يتطلب النظام أن يكون مربع حوار الاقتران مرئيًا في جميع الأوقات، واستخدام وضع تقسيم الشاشة هو الطريقة الوحيدة لجعل هذا التطبيق ومربع حوار النظام مرئيين في نفس الوقت.</string>
+    <string name="dialog_adb_discovery">\"عم نشيّك خاصية \"المعالجة اللاسلكية</string>
+    <string name="dialog_adb_discovery_message">الرجاء تمكين ميزة "تصحيح الأخطاء اللاسلكية" في "خيارات المطور". يتم تعطيل "تصحيح الأخطاء اللاسلكية" تلقائيًا عند تغيير الشبكة.
+\n
+\nملاحظة: يرجى عدم تعطيل "خيارات المطور" أو "تصحيح أخطاء USB"، وإلا فسيتم إيقاف Shizuku.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">إذا واصلت البحث، فحاول تعطيل وتمكين "تصحيح الأخطاء اللاسلكية".</string>
+    <string name="dialog_adb_pairing_discovery">البحث عن خدمات التوفيق</string>
+    <string name="dialog_wireless_adb_not_enabled">لم يتم تمكين التصحيح اللاسلكي.
+\nيُرجى ملاحظة أنه قبل إصدار Android 11، يجب توصيل جهاز كمبيوتر لتمكين تصحيح الأخطاء اللاسلكي.</string>
+    <string name="dialog_adb_pairing_message">يرجى اتباع الخطوات أدناه لبدء الاقتران: "خيارات المطور - تصحيح الأخطاء اللاسلكية - إقران الجهاز باستخدام رمز الاقتران".
+\n
+\nبمجرد بدء عملية الاقتران، ستتمكن من إدخال رمز الاقتران.</string>
+    <string name="development_settings">خيارات المطور</string>
+    <string name="settings_start_on_boot_summary">بالنسبة للأجهزة ذات الجذور، يمكن بدء تشغيل Shizuku عند التمهيد</string>
+    <string name="settings_start_on_boot">حاول التمهيد</string>
+    <string name="permission_warning_template"><![CDATA[هل تريد السماح بـ <b>%1$s</b>%2$s؟]]></string>
+    <string name="grant_dialog_button_allow_always">مسموح به دائمًا</string>
+    <string name="grant_dialog_button_deny">يرفض</string>
+    <string name="home_terminal_title">استخدام Shizuku في تطبيق طرفي</string>
+    <string name="home_terminal_page_title">استخدم في المحطة</string>
+    <string name="home_terminal_description">قم بتشغيل الأوامر عبر Shizuku في تطبيق Terminal</string>
+    <string name="terminal_tutorial_1">أولاً، قم بتصدير الملف إلى أي مكان تريده. ستجد ملفين، %1$s و %2$s.</string>
+    <string name="terminal_tutorial_1_description">إذا كانت الملفات التي تحمل نفس الاسم موجودة بالفعل في المجلد المحدد، فسيتم حذفها. \n\nتستخدم وظيفة التصدير SAF (إطار الوصول إلى التخزين).</string>
+    <string name="terminal_export_files">تصدير الملف</string>
+    <string name="terminal_tutorial_2">ثم استخدم أي محرر نصوص لفتح وتحرير %1$s.</string>
+    <string name="terminal_tutorial_2_description">على سبيل المثال، إذا كنت تريد استخدام Shizuku في %1$s، فيجب عليك استبدال %2$s بـ %3$s (%4$s هو اسم الحزمة %1$s).</string>
+    <string name="terminal_tutorial_3">أخيرًا، من خلال نقل الملف إلى موقع يمكن للتطبيق الطرفي الوصول إليه، يمكنك استخدام %1$s لتشغيل الأوامر من خلال Shizuku.</string>
+    <string name="terminal_tutorial_3_description">بعض النصائح: امنح إذن التنفيذ لـ %1$s وأضفه إلى %2$s وستتمكن من استخدام %1$s مباشرة.</string>
+    <string name="rish_description"><![CDATA[
+يمر%1$s، يمكنك الاتصال والتفاعل مع الصدفة التي يديرها Shizuku من أي تطبيق طرفي.
+<p>متعلق ب%1$sكيفية استخدامه، انقر لقراءة الوثيقة.
+]]></string>
+    <string name="adb_pairing_tutorial_title">قم بإقران Shizuku بجهازك</string>
+    <string name="adb_pairing_tutorial_content_steps">أدخل "خيارات المطور - تصحيح الأخطاء اللاسلكية". اضغط على "إقران الجهاز بالرمز" وسترى رمزًا مكونًا من ستة أرقام.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">أدخل الرمز في الإشعار لإكمال الاقتران.</string>
+    <string name="adb_pairing_tutorial_content_finish">ارجع إلى Shizuku وابدأ Shizuku.</string>
+    <string name="notification_channel_adb_pairing">اقتران التصحيح اللاسلكي</string>
+    <string name="notification_adb_pairing_input_paring_code">أدخل رمز الاقتران</string>
+    <string name="notification_adb_pairing_searching_for_service_title">البحث عن خدمات التوفيق</string>
+    <string name="notification_adb_pairing_service_found_title">تم العثور على خدمة مطابقة</string>
+    <string name="notification_adb_pairing_stop_searching">توقف عن البحث</string>
+    <string name="notification_adb_pairing_working_title">الاقتران قيد التقدم</string>
+    <string name="notification_adb_pairing_succeed_title">الاقتران ناجح</string>
+    <string name="notification_adb_pairing_succeed_text">يمكنك الآن بدء خدمة Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">فشل الاقتران</string>
+    <string name="notification_adb_pairing_retry">حاول ثانية</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">تتطلب عملية الاقتران منك التفاعل مع إشعارات Shizuku، يرجى السماح لـ Shizuku بنشر الإشعارات.</string>
+    <string name="notification_settings">إعدادات الإخطار</string>
+    <string name="adb_pairing_tutorial_content_miui">يحتاج مستخدمو Xiaomi HyperOS إلى تبديل نمط الإشعارات إلى "النمط الأصلي" من "الإشعارات وشريط الحالة - إعدادات عرض الإشعارات" في إعدادات النظام.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">وإلا، فقد لا تتمكن من إدخال رمز الاقتران من الإشعار.</string>
+    <string name="adb_pairing_tutorial_content_notification">سيساعدك إشعار من Shizuku على إكمال الاقتران.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">لاحظ أن الجانب الأيسر من خيار "تصحيح الأخطاء اللاسلكية" قابل للنقر عليه، وسيؤدي النقر عليه إلى فتح صفحة جديدة. مجرد تشغيل المفتاح الموجود على اليمين يعد خطأً.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[قبل إصدار Android 11، كان الاتصال بالكمبيوتر مطلوبًا لتمكين تصحيح الأخطاء اللاسلكية.]]></string>
+    <string name="home_wireless_adb_view_guide_button">دليل خطوة بخطوة</string>
+    <string name="adb_pairing_tutorial_content_network">يتطلب Shizuku الوصول إلى الشبكة المحلية، والتي يتم التحكم فيها من خلال أذونات الشبكة.</string>
+    <string name="adb_pairing_button_grant_local_network">منح أذونات الشبكة المحلية</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">قم بتعطيل تحسين البطارية لـ Shizuku على بعض الأنظمة التي لا تسمح للتطبيقات بالوصول إلى الشبكة عندما تكون غير مرئية، حتى إذا كان التطبيق يستخدم الخدمات الأمامية بشكل قياسي.</string>
+    <string name="settings_dynamic_color">اختيار اللون الديناميكي</string>
+    <string name="home_app_management_empty">لا توجد تطبيقات معتمدة حتى الآن</string>
+    <string name="home_adb_is_limited_title">تحتاج إلى اتخاذ خطوات إضافية</string>
+    <string name="home_adb_is_limited_description">قامت الشركة المصنعة لجهازك بتقييد أذونات ADB والتطبيقات التي تستخدم Shizuku لن تعمل بشكل صحيح. \n\nعادة، يمكن رفع هذا القيد عن طريق تعديل بعض الخيارات في "خيارات المطور". يرجى قراءة المساعدة لمعرفة كيف. \n\nقد تحتاج إلى إعادة تشغيل Shizuku حتى تدخل العملية حيز التنفيذ.</string>
+    <string name="about_reference"><![CDATA[يشير هذا المشروع إلى التغييرات التي أجراها <b><a href="%1$s">هذا المشروع</a></b> على Shizuku]]></string>
 </resources>

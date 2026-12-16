@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">بەکارهێنان Shizuku</string>
+    <string name="permission_description">ڕێگە بدە ئەپەکە Shizuku بەکاربهێنێت.</string>
+    <string name="home_status_service_is_running">%1$s کاردەکات</string>
+    <string name="home_status_service_version">وەشانی %2$s، %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[وەشانی %2$s, %1$s<br>سەرلەنوێ دەست پێبکە بۆ بەرزکردنەوە بۆ وەشانی %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s کارناکات</string>
+    <string name="home_root_button_start">دەستپێکردن</string>
+    <string name="home_root_button_restart">دووبارە دەستپێکردنەوە</string>
+    <string name="home_root_title"><![CDATA[ڕاستەوخۆ لەسەر ئامێرێکی ڕوتکراو دەستپێبکە]]></string>
+    <string name="home_adb_title"><![CDATA[دەست بکە بە بەکارهێنانی ADB لە کۆمپیوتەرەکەتدا]]></string>
+    <string name="home_adb_description"><![CDATA[بۆ ئەو ئامێرانەی کە ڕۆتیان نییە، دەتوانیت مۆبایلەکەت بە کۆمپیوتەرەوە ببەستیتەوە و ADB بەکاربهێنیت بۆ دەستپێکردنی Shizuku. ئەگەر پێویستت بە دووبارە دەستپێکردنەوەی ئامێرەکە بوو، تکایە <b><a href=\"%1$s\">یارمەتییەکە بخوێنەرەوە</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[بۆ ئامێرە ڕوتکراوەکان دەتوانن کلیک لەسەر دوگمەی خوارەوە بکەن بۆ دەستپێکردنی Shizuku ڕاستەوخۆ. جگە لەوەش دەتوانرێت Shizuku لە کاتی بووتدا بە شێوەیەکی ئۆتۆماتیکی دەستپێبکرێت. ئەگەر کاریگەری نەبوو، تکایە بزانە کە ئایا سیستەمەکەت یان ئامرازی لایەنی سێیەم Shizuku سنووردار دەکات یان نا. دەتوانیت ئاماژە بە %s بکەیت.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">کۆپی بکە</string>
+    <string name="home_adb_dialog_view_command_button_send">ناردن</string>
+    <string name="home_adb_button_view_command">بینینی ڕێنماییەکان</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* هەندێک تێبینی تر هەیە، تکایە دڵنیابە کە یارمەتییەکە دەخوێنیتەوە.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s پشتگیری مۆدێرن ناکات Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Shizuku کۆن لە مانگی ئازاری 2019 بەکارنەهێنرا. سەرەڕای ئەوەش Shizuku کۆن لەسەر وەشانی نوێتری ئەندرۆید کارناکات. <p>تکایە داوای نوێکردنەوە لە گەشەپێدەری <b>%1$s</b> بکە.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s داوای میرات دەکات Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> پشتگیری لە Shizuku مۆدێرن دەکات، بەڵام داوای میراتی Shizuku دەکات. لەوانەیە ئەمەش لەبەر ئەوە بێت کە Shizuku کارناکات، تکایە لەناو ئەپی Shizukuدا پشکنین بکە. <p>ستایلی کۆن Shizuku لە مانگی ئازاری ٢٠١٩دا بەکارنەهێنرا.]]></string>
+    <string name="home_app_management_title">بەڕێوەبردنی بەرنامە</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d ئەپەکان ڕێگەپێدراون]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">ئەو ئەپانەی کە داوای Shizuku یان کردووە یان ئیدیعایان کردووە لێرەدا دەردەکەون، بۆ بەڕێوەبردنی ئەپەکانی ڕێگەپێدراو پەنجە بنێ</string>
+    <string name="toast_copied_to_clipboard">%s\nکۆپی کراوە بۆ کلیپبۆرد.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">کراوە Shizuku .</string>
+    <string name="action_about">دەربارەی</string>
+    <string name="about_view_source_code"><![CDATA[کۆدی سەرچاوە لە %s ببینە]]></string>
+    <string name="settings_title">ئامادە کردن</string>
+    <string name="start_with_root_failed">ناتوانرێت خزمەتگوزارییەکە دەستپێبکرێت چونکە مۆڵەتی root نەدراوە یان ئامێرەکە root ی نییە.</string>
+    <string name="notification_channel_service_status">دۆخی دەستپێکردنی خزمەتگوزاری</string>
+    <string name="notification_service_starting">Shizuku خزمەتگوزاری دەست پێدەکات...</string>
+    <string name="notification_service_start_failed">شکستی هێنا لە دەستپێکردنی خزمەتگوزاری Shizuku.</string>
+    <string name="notification_service_start_no_root">داواکاری بۆ ئیمتیازاتی ڕەگ شکستی هێنا.</string>
+    <string name="notification_working">لە شوێنی کار...</string>
+    <string name="settings_language">زمان</string>
+    <string name="settings_user_interface">دەرکەوتنی ڕووکار</string>
+    <string name="settings_startup">دەستپێکردن</string>
+    <string name="app_management_dialog_adb_is_limited_title">مۆڵەتەکانی ADB سنووردارە</string>
+    <string name="app_management_dialog_adb_is_limited_message">بە ئەگەرێکی زۆرەوە کە بەرهەمهێنەری ئامێرەکەت مۆڵەتەکانی ADB ی سنووردار کردووە. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;ئەم بەڵگەنامەیە&lt;/a&gt;&lt;/b&gt; لەوانەیە چارەسەرێکی بۆ سیستەمەکەت هەبێت.</string>
+    <string name="home_adb_button_view_help">یارمەتی بخوێنەرەوە</string>
+    <string name="dialog_cannot_open_browser_title">ناتوانرێت وێبگەڕ دەستپێبکات</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> کۆپی کراوە بۆ کلیپبۆرد.]]></string>
+    <string name="home_learn_more_title">تێبگە Shizuku .</string>
+    <string name="home_learn_more_description">فێربە چۆن گەشە بکەیت لەگەڵ Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* پێویستە وەک root جێبەجێ بکرێت Shizuku .</string>
+    <string name="settings_translation_contributors">بەشداربووی وەرگێڕان</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">بەشداری وەرگێڕان بکە</string>
+    <string name="settings_translation_summary">هاوکارمان بن لە وەرگێڕانی %s بۆ زمانی خۆت</string>
+    <string name="dialog_adb_port">ژمارەی دەروازە</string>
+    <string name="adb_pairing">جووت</string>
+    <string name="dialog_adb_pairing_title">لەگەڵ ئامێرەکەدا جووت بکە</string>
+    <string name="dialog_adb_pairing_paring_code">کۆدی جووتکردن</string>
+    <string name="starter">بەرنامەکە دەست پێ بکە</string>
+    <string name="dialog_adb_invalid_port">ژمارەی دەروازەکە ژمارەیەکی تەواوە لە 1 تا 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[لە ڕێگەی چاککردنەوەی بێ وایەرەوە دەستپێبکە]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[لە ئەندرۆیدی ١١ یان بەرزتردا دەتوانیت هەڵەکردنی بێ وایەر چالاک بکەیت و ڕاستەوخۆ لە ئامێرەکەتەوە Shizuku دەستپێبکەیت بەبێ ئەوەی پەیوەندی بە کۆمپیوتەرەوە بکەیت، سەرەتا <a href=\"%1$s\">ڕێنمایی هەنگاو بە هەنگاو</a> ببینە.]]></string>
+    <string name="action_stop">وەستان Shizuku</string>
+    <string name="dialog_stop_message">Shizuku خزمەتگوزاری وەستاندنی.</string>
+    <string name="paring_code_is_wrong">کۆدی جووتکردنی هەڵە.</string>
+    <string name="cannot_connect_port">ناتوانرێت پەیوەندی بە خزمەتگوزاری هەڵەکردنی بێ وایەرەوە بکرێت.</string>
+    <string name="adb_pairing_requires_multi_window">تکایە سەرەتا بچۆرە ناو دۆخی شاشەی دابەشکراو (فرە پەنجەرە).</string>
+    <string name="adb_error_key_store">ناتوانرێت کلیل بۆ چاککردنی بێ وایەر دروست بکرێت. \nئەمەش لەوانەیە لەبەر ئەوە بێت کە میکانیزمی KeyStore لەسەر ئەم ئامێرە تێکچووە.</string>
+    <string name="adb_pair_required">تکایە سەرەتا بە هەنگاوەکانی جووتکردندا تێپەڕن.</string>
+    <string name="adb_pairing_requires_multi_window_reason">سیستەمەکە پێویستی بەوەیە کە دیالۆگی جووتکردن لە هەموو کاتێکدا دیار بێت و بەکارهێنانی دۆخی شاشەی دابەشکراو تاکە ڕێگایە بۆ ئەوەی هەردوو ئەم ئەپە و دیالۆگی سیستەم لە یەک کاتدا دیار بن.</string>
+    <string name="dialog_adb_discovery">گەڕان بەدوای خزمەتگوزارییەکانی چاککردنەوەی بێ وایەر</string>
+    <string name="dialog_adb_discovery_message">تکایە تایبەتمەندی "Wireless Debugging" لە "هەڵبژاردەکانی گەشەپێدەر" چالاک بکە. "Wireless Debugging" بە شێوەیەکی ئۆتۆماتیکی لەکاردەخرێت کاتێک تۆڕەکە دەگۆڕێت.
+\n
+\nتێبینی: تکایە "هەڵبژاردەکانی گەشەپێدەر" یان "هەڵەکێشانی USB" لەکار مەخە، ئەگەرنا Shizuku دەوەستێت.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">ئەگەر بەردەوام بوویت لە گەڕان، هەوڵبدە "Wireless Debugging" لەکاربخەیت و چالاک بکەیت.</string>
+    <string name="dialog_adb_pairing_discovery">گەڕان بەدوای خزمەتگوزارییەکانی هاوسەرگیری</string>
+    <string name="dialog_wireless_adb_not_enabled">چاککردنی بێ وایەر چالاک نەکراوە.
+\nتکایە ئاگاداربە کە پێش ئەندرۆیدی ١١ پێویستە کۆمپیوتەرێک بەیەکەوە ببەسترێت بۆ ئەوەی چاکسازی بێ وایەر چالاک بکات.</string>
+    <string name="dialog_adb_pairing_message">تکایە هەنگاوەکانی خوارەوە پەیڕەو بکە بۆ دەستپێکردنی جووتکردن: "هەڵبژاردەکانی گەشەپێدەر - چاککردنەوەی بێ وایەر - جووتکردنی ئامێر بە بەکارهێنانی کۆدی جووتکردن".
+\n
+\nکاتێک پرۆسەی جووتکردن دەستی پێکرد، دەتوانیت کۆدی جووتکردنەکە دابنێیت.</string>
+    <string name="development_settings">هەڵبژاردەکانی گەشەپێدەر</string>
+    <string name="settings_start_on_boot_summary">بۆ ئامێرە ڕوتکراوەکان، دەتوانرێت Shizuku لە کاتی بووتکردندا دەستپێبکرێت</string>
+    <string name="settings_start_on_boot">هەوڵبدە بووت بکەیت</string>
+    <string name="permission_warning_template"><![CDATA[ڕێگە بدە <b>%1$s</b>%2$s؟]]></string>
+    <string name="grant_dialog_button_allow_always">هەمیشە ڕێگەپێدراوە</string>
+    <string name="grant_dialog_button_deny">ڕەتکردنەوە</string>
+    <string name="home_terminal_title">بەکارهێنانی Shizuku لە ئەپی تێرمیناڵدا</string>
+    <string name="home_terminal_page_title">لە تێرمیناڵ بەکاری بهێنە</string>
+    <string name="home_terminal_description">فەرمانەکان لە ڕێگەی Shizuku لە ئەپی Terminal جێبەجێ بکە</string>
+    <string name="terminal_tutorial_1">سەرەتا فایلەکە هەناردە بکە بۆ هەر شوێنێک کە دەتەوێت. دوو فایل دەدۆزیتەوە، %1$s و %2$s.</string>
+    <string name="terminal_tutorial_1_description">ئەگەر فایلەکان بە هەمان ناو پێشتر لە فۆڵدەری هەڵبژێردراودا هەبن، ئەوا دەسڕدرێنەوە. \n\nکارکردی هەناردەکردن SAF (چوارچێوەی دەستڕاگەیشتن بە هەڵگرتن) بەکاردەهێنێت.</string>
+    <string name="terminal_export_files">هەناردەکردنی فایل</string>
+    <string name="terminal_tutorial_2">پاشان، هەر دەستکاریکەرێکی دەق بەکاربهێنە بۆ کردنەوەی و دەستکاریکردنی %1$s.</string>
+    <string name="terminal_tutorial_2_description">بۆ نموونە ئەگەر بتەوێت Shizuku لە %1$s بەکاربهێنیت، پێویستە %2$s بە %3$s بگۆڕیت (%4$s ناوی پاکێجی %1$s ە).</string>
+    <string name="terminal_tutorial_3">لە کۆتاییدا بە گواستنەوەی پەڕگەکە بۆ شوێنێک کە بەرنامەی تێرمیناڵ بتوانێت دەستی پێ بگات، دەتوانیت %1$s بەکاربهێنیت بۆ جێبەجێکردنی فەرمانەکان لە ڕێگەی Shizuku.</string>
+    <string name="terminal_tutorial_3_description">چەند ئامۆژگاریەک: مۆڵەتی جێبەجێکردن بدە بە %1$s و زیاد بکە بۆ %2$s و دەتوانیت %1$s ڕاستەوخۆ بەکاربهێنیت.</string>
+    <string name="rish_description"><![CDATA[
+تێپەڕین%1$s، دەتوانیت لە هەر بەرنامەیەکی تێرمیناڵەوە پەیوەندی بە توێکڵەکەوە بکەیت و کارلێک لەگەڵیدا بکەیت کە لەلایەن Shizukuەوە بەڕێوەدەبرێت.
+<p>پەیوەست%1$sچۆنیەتی بەکارهێنانی، کلیک بکە بۆ خوێندنەوەی بەڵگەنامەکە.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Shizuku لەگەڵ ئامێرەکەت جووت بکە</string>
+    <string name="adb_pairing_tutorial_content_steps">"هەڵبژاردنەکانی گەشەپێدەر - چاککردنەوەی بێ وایەر" دابنێ. پەنجە بنێ بە "Pair device with code" و کۆدێکی شەش ژمارەیی دەبینیت.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">کۆدەکە لە ئاگادارکردنەوەکەدا دابنێ بۆ تەواوکردنی جووتکردن.</string>
+    <string name="adb_pairing_tutorial_content_finish">گەڕانەوە بۆ Shizuku و دەست بە Shizuku بکە.</string>
+    <string name="notification_channel_adb_pairing">جووتکردنی چاککردنی بێ وایەر</string>
+    <string name="notification_adb_pairing_input_paring_code">کۆدی جووتکردن داخڵ بکە</string>
+    <string name="notification_adb_pairing_searching_for_service_title">گەڕان بەدوای خزمەتگوزارییەکانی هاوسەرگیری</string>
+    <string name="notification_adb_pairing_service_found_title">خزمەتگوزاری هاوتاکردن دۆزرایەوە</string>
+    <string name="notification_adb_pairing_stop_searching">گەڕان بوەستێنە</string>
+    <string name="notification_adb_pairing_working_title">جووتکردن لە پێشکەوتندایە</string>
+    <string name="notification_adb_pairing_succeed_title">جووتکردن سەرکەوتوو بوو</string>
+    <string name="notification_adb_pairing_succeed_text">ئێستا دەتوانن خزمەتگوزاری Shizuku دەست پێ بکەن.</string>
+    <string name="notification_adb_pairing_failed_title">جووتکردن شکستی هێنا</string>
+    <string name="notification_adb_pairing_retry">دووبارە هەوڵبدەرەوە</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">پرۆسەی جووتکردن پێویستی بەوەیە کە کارلێک لەگەڵ ئاگادارکردنەوەکانی Shizuku بکەیت، تکایە ڕێگە بە Shizuku بدە ئاگادارکردنەوەکان بڵاو بکاتەوە.</string>
+    <string name="notification_settings">ڕێکخستنەکانی ئاگادارکردنەوە</string>
+    <string name="adb_pairing_tutorial_content_miui">بەکارهێنەرانی Xiaomi HyperOS پێویستە شێوازی ئاگادارکردنەوە بگۆڕن بۆ "ستایلی سروشتی" لە "ئاگادارکردنەوە و ستاتوس بار - ڕێکخستنەکانی پیشاندانی ئاگادارکردنەوە" لە ڕێکخستنەکانی سیستەمدا.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">ئەگەرنا لەوانەیە نەتوانیت کۆدی جووتکردنەکە لە ئاگادارکردنەوەکە داخڵ بکەیت.</string>
+    <string name="adb_pairing_tutorial_content_notification">ئاگادارکردنەوەیەک لە Shizuku یارمەتیت دەدات بۆ تەواوکردنی جووتکردنەکە.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">تێبینی بکە کە لای چەپی هەڵبژاردەی "Wireless Debugging" کلیک دەکرێت، کرتەکردن لەسەری لاپەڕەیەکی نوێ دەکرێتەوە. تەنها داگیرساندنی سویچی لای ڕاست هەڵەیە.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[پێش ئەندرۆیدی ١١ پێویست بوو پەیوەندی بە کۆمپیوتەرەوە هەبێت بۆ ئەوەی چاکسازی بێ وایەر چالاک بکات.]]></string>
+    <string name="home_wireless_adb_view_guide_button">ڕێنمایی هەنگاو بە هەنگاو</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku پێویستی بە دەستگەیشتن بە تۆڕی ناوخۆیی هەیە، کە بە مۆڵەتی تۆڕەکە کۆنترۆڵ دەکرێت.</string>
+    <string name="adb_pairing_button_grant_local_network">مۆڵەتی تۆڕی ناوخۆیی بدە</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Disable Battery Optimization for Shizuku لە هەندێک سیستەمدا کە ڕێگە بە ئەپەکان نادەن بچنە ناو تۆڕەکەوە کاتێک نەبینراون، تەنانەت ئەگەر ئەپەکە خزمەتگوزارییەکانی پێشەوە وەک ستاندارد بەکاربهێنێت.</string>
+    <string name="settings_dynamic_color">هەڵبژاردنی ڕەنگی داینامیکی</string>
+    <string name="home_app_management_empty">تا ئێستا هیچ داواکارییەکی ڕێگەپێدراو نییە</string>
+    <string name="home_adb_is_limited_title">پێویستە هەنگاوی زیاتر بنێیت</string>
+    <string name="home_adb_is_limited_description">بەرهەمهێنەری ئامێرەکەت دەستڕاگەیشتن بە ADB سنووردار کردووە و ئەو ئەپانەی کە Shizuku بەکاردەهێنن بە باشی کار ناکەن. \n\nبەزۆری، دەتوانرێت ئەم سنووردارکردنە هەڵبگیرێت بە ڕێکخستنی هەندێک هەڵبژاردن لە "هەڵبژاردەکانی گەشەپێدەر". تکایە یارمەتییەکان بخوێنەرەوە بۆ ئەوەی بزانیت چۆن... \n\nڕەنگە پێویستت بە دووبارە دەستپێکردنەوەی Shizuku بێت بۆ ئەوەی کارەکە کاریگەر بێت.</string>
+    <string name="about_reference"><![CDATA[ئەم پڕۆژەیە ئاماژە بە گۆڕانکارییەکانی <b><a href="%1$s">ئەم پڕۆژەیە</a></b> لە Shizuku دەکات]]></string>
+</resources>

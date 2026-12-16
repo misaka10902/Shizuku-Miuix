@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -27,17 +28,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import moe.shizuku.manager.Helps
+import kotlinx.coroutines.withContext
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ktx.isComponentEnabled
 import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.receiver.BootCompleteReceiver
+import moe.shizuku.manager.ui.HapticGlassDialogButton
 import moe.shizuku.manager.ui.AnimatedGlassDialog
 import moe.shizuku.manager.ui.CardSpacing
 import moe.shizuku.manager.ui.MiuixPage
-import moe.shizuku.manager.ui.PageListPadding
-import moe.shizuku.manager.ui.SettingsCard
 import moe.shizuku.manager.ui.SettingsGroup
 import moe.shizuku.manager.ui.TopBarGlassAction
 import moe.shizuku.manager.ui.htmlText
@@ -47,11 +47,8 @@ import moe.shizuku.manager.utils.CustomTabsHelper
 import rikka.material.app.LocaleDelegate
 import rikka.shizuku.manager.ShizukuLocales
 import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
@@ -79,7 +76,7 @@ fun SettingsScreen(activity: SettingsActivity, onBack: () -> Unit) {
                 onClick = onBack,
             )
         },
-    ) { scene, topPadding, scrollBehavior, backdrop ->
+    ) { pagePadding, scrollBehavior, backdrop ->
         val haptic = LocalHapticFeedback.current
         LazyColumn(
             modifier = Modifier
@@ -89,11 +86,10 @@ fun SettingsScreen(activity: SettingsActivity, onBack: () -> Unit) {
                 })
                 .nestedScroll(scrollBehavior.nestedScrollConnection)
                 .scrollEndHaptic(hapticFeedbackType = HapticFeedbackType.TextHandleMove),
-            contentPadding = PageListPadding(topPadding),
+            contentPadding = pagePadding,
             verticalArrangement = Arrangement.spacedBy(CardSpacing),
         ) {
             item(key = "ui_theme_canvas") {
-                val isFollowSystem = nightMode == AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
                 val systemDark = isSystemInDarkTheme()
                 val effectiveDark = when {
                     nightMode == AppCompatDelegate.MODE_NIGHT_YES -> true
@@ -285,15 +281,20 @@ private fun LanguagePreference(activity: SettingsActivity, backdrop: Backdrop) {
 @Composable
 private fun AboutDialog(show: Boolean, backdrop: Backdrop, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val icon = remember {
-        runCatching {
-            AppIconCache.getOrLoadBitmap(
-                context,
-                context.applicationInfo,
-                Process.myUid() / 100000,
-                context.resources.getDimensionPixelOffset(R.dimen.default_app_icon_size),
-            )?.asImageBitmap()
-        }.getOrNull()
+    var icon by remember { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+    LaunchedEffect(show) {
+        if (show && icon == null) {
+            icon = withContext(AppIconCache.dispatcher()) {
+                runCatching {
+                    AppIconCache.getOrLoadBitmap(
+                        context,
+                        context.applicationInfo,
+                        Process.myUid() / 100000,
+                        context.resources.getDimensionPixelOffset(R.dimen.default_app_icon_size),
+                    )?.asImageBitmap()
+                }.getOrNull()
+            }
+        }
     }
     val versionName = remember {
         runCatching {
@@ -312,9 +313,10 @@ private fun AboutDialog(show: Boolean, backdrop: Backdrop, onDismiss: () -> Unit
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (icon != null) {
+            val loadedIcon = icon
+            if (loadedIcon != null) {
                 Image(
-                    bitmap = icon,
+                    bitmap = loadedIcon,
                     contentDescription = null,
                     modifier = Modifier.size(56.dp),
                 )
@@ -328,13 +330,23 @@ private fun AboutDialog(show: Boolean, backdrop: Backdrop, onDismiss: () -> Unit
                 text = htmlText(
                     context.getString(
                         R.string.about_view_source_code,
-                        "<b><a href=\"https://github.com/RikkaApps/Shizuku\">GitHub</a></b>",
+                        "<b><a href=\"https://github.com/misaka10902/Shizuku-Miuix\">GitHub</a></b>",
                     ),
                 ),
                 style = MiuixTheme.textStyles.body2,
                 color = MiuixTheme.colorScheme.onSurfaceContainerVariant,
             )
-            GlassDialogButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                text = htmlText(
+                    context.getString(
+                        R.string.about_reference,
+                        "https://github.com/HSSkyBoy/Shizuku",
+                    ),
+                ),
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceContainerVariant,
+            )
+            HapticGlassDialogButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = stringResource(android.R.string.ok),
                     style = MiuixTheme.textStyles.button,

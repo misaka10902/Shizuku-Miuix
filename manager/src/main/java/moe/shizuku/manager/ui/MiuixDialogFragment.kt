@@ -16,6 +16,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -29,11 +30,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import top.yukonga.miuix.kmp.blur.Backdrop
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.glass.GlassDialogDefaults
 import top.yukonga.miuix.kmp.glass.glassDialogSurface
 import top.yukonga.miuix.kmp.glass.glassPanel
@@ -214,6 +219,37 @@ fun Window.enableBlurBehind(radiusDp: Float = BlurBehindRadiusDp) {
 }
 
 private const val BlurBehindRadiusDp = 20f
+
+@Composable
+fun HapticGlassDialogButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    role: GlassDialogButtonRole? = null,
+    content: @Composable RowScope.() -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    val click = {
+        haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+        onClick()
+    }
+    if (role == null) {
+        GlassDialogButton(
+            onClick = click,
+            modifier = modifier,
+            enabled = enabled,
+            content = content,
+        )
+    } else {
+        GlassDialogButton(
+            onClick = click,
+            modifier = modifier,
+            enabled = enabled,
+            role = role,
+            content = content,
+        )
+    }
+}
 
 @Composable
 fun DialogPanel(

@@ -1,3 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <plurals name="home_app_management_authorized_apps_count"> <item quantity="one">Webmaster araçlan</item> <item quantity="other"></item> </plurals> <string name="notification_service_start_failed">Webmaster araçlan</string>
+<resources>
+    <string name="permission_label">Shizuku का प्रयोग करें</string>
+    <string name="permission_description">ऐप को Shizuku का उपयोग करने की अनुमति दें।</string>
+    <string name="home_status_service_is_running">%1$s चल रहा है</string>
+    <string name="home_status_service_version">संस्करण %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[संस्करण %2$s, %1$s<br>संस्करण %3$s में अपग्रेड करने के लिए फिर से प्रारंभ करें]]></string>
+    <string name="home_status_service_not_running">%1$s नहीं चल रहा है</string>
+    <string name="home_root_button_start">चालू होना</string>
+    <string name="home_root_button_restart">पुनः आरंभ करें</string>
+    <string name="home_root_title"><![CDATA[रूट किए गए डिवाइस पर सीधे लॉन्च करें]]></string>
+    <string name="home_adb_title"><![CDATA[अपने कंप्यूटर पर ADB का उपयोग प्रारंभ करें]]></string>
+    <string name="home_adb_description"><![CDATA[बिना रूट वाले उपकरणों के लिए, आप अपने फोन को कंप्यूटर से कनेक्ट कर सकते हैं और Shizuku शुरू करने के लिए ADB का उपयोग कर सकते हैं। यदि आपको डिवाइस को पुनरारंभ करने की आवश्यकता है, तो कृपया <b><a href=\"%1$s\">सहायता पढ़ें</a></b>।]]></string>
+    <string name="home_root_description"><![CDATA[रूट किए गए डिवाइस के लिए, आप सीधे Shizuku शुरू करने के लिए नीचे दिए गए बटन पर क्लिक कर सकते हैं। इसके अलावा, Shizuku को बूट पर स्वचालित रूप से प्रारंभ किया जा सकता है। यदि यह प्रभावी नहीं होता है, तो कृपया जांचें कि क्या आपका सिस्टम या तृतीय-पक्ष टूल Shizuku को सीमित करता है। आप %s का संदर्भ ले सकते हैं.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">कॉपी</string>
+    <string name="home_adb_dialog_view_command_button_send">भेजना</string>
+    <string name="home_adb_button_view_command">निर्देश देखें</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* कुछ अन्य नोट्स भी हैं, कृपया सुनिश्चित करें कि आपने सहायता पढ़ ली है।]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s आधुनिक Shizuku का समर्थन नहीं करता</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[पुरानी शैली Shizuku को मार्च 2019 में हटा दिया गया था। इसके अतिरिक्त, विरासत Shizuku Android के नए संस्करणों पर काम नहीं करेगी। <p>कृपया अपडेट के लिए <b>%1$s</b> के डेवलपर से पूछें।]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s विरासत का अनुरोध कर रहा है Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> आधुनिक Shizuku का समर्थन करता है, लेकिन यह विरासत Shizuku का अनुरोध कर रहा है। ऐसा इसलिए हो सकता है क्योंकि Shizuku नहीं चल रहा है, कृपया Shizuku ऐप में जांचें। <p>पुरानी शैली Shizuku को मार्च 2019 में बंद कर दिया गया था।]]></string>
+    <string name="home_app_management_title">अनुप्रयोग प्रबंधन</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d ऐप्स अधिकृत]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">जिन ऐप्स ने Shizuku का अनुरोध किया है या दावा किया है वे यहां दिखाई देंगे, अधिकृत ऐप्स को प्रबंधित करने के लिए टैप करें</string>
+    <string name="toast_copied_to_clipboard">%s\nक्लिपबोर्ड पर कॉपी कर दिया गया है.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku खोलें</string>
+    <string name="action_about">के बारे में</string>
+    <string name="about_view_source_code"><![CDATA[%s पर स्रोत कोड देखें]]></string>
+    <string name="settings_title">स्थापित करना</string>
+    <string name="start_with_root_failed">सेवा प्रारंभ नहीं की जा सकती क्योंकि रूट अनुमतियाँ नहीं दी गई हैं या डिवाइस में रूट नहीं है।</string>
+    <string name="notification_channel_service_status">सेवा स्टार्टअप स्थिति</string>
+    <string name="notification_service_starting">Shizuku सेवा शुरू हो रही है...</string>
+    <string name="notification_service_start_failed">Shizuku सेवा प्रारंभ करने में विफल.</string>
+    <string name="notification_service_start_no_root">रूट विशेषाधिकारों के लिए अनुरोध विफल रहा.</string>
+    <string name="notification_working">काम पर…</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_user_interface">इंटरफ़ेस उपस्थिति</string>
+    <string name="settings_startup">चालू होना</string>
+    <string name="app_management_dialog_adb_is_limited_title">एडीबी अनुमतियाँ प्रतिबंधित</string>
+    <string name="app_management_dialog_adb_is_limited_message">इसकी सबसे अधिक संभावना है कि आपके डिवाइस निर्माता ने ADB की अनुमतियाँ प्रतिबंधित कर दी हैं। &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;इस दस्तावेज़&lt;/a&gt;&lt;/b&gt; में आपके सिस्टम के लिए समाधान हो सकता है।</string>
+    <string name="home_adb_button_view_help">मदद पढ़ें</string>
+    <string name="dialog_cannot_open_browser_title">ब्राउज़र प्रारंभ करने में असमर्थ</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> को क्लिपबोर्ड पर कॉपी कर दिया गया है।]]></string>
+    <string name="home_learn_more_title">समझें Shizuku</string>
+    <string name="home_learn_more_description">जानें कि Shizuku के साथ कैसे विकास करें</string>
+    <string name="app_management_item_summary_requires_root">* रूट Shizuku के रूप में निष्पादित करने की आवश्यकता है</string>
+    <string name="settings_translation_contributors">अनुवाद योगदानकर्ता</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">अनुवाद में भाग लें</string>
+    <string name="settings_translation_summary">%s का आपकी भाषा में अनुवाद करने में हमारी सहायता करें</string>
+    <string name="dialog_adb_port">पोर्ट नंबर</string>
+    <string name="adb_pairing">जोड़ा</string>
+    <string name="dialog_adb_pairing_title">डिवाइस के साथ युग्मित करें</string>
+    <string name="dialog_adb_pairing_paring_code">युग्मन कोड</string>
+    <string name="starter">प्रोग्राम प्रारंभ करें</string>
+    <string name="dialog_adb_invalid_port">पोर्ट संख्या 1 से 65535 तक एक पूर्णांक है।</string>
+    <string name="home_wireless_adb_title"><![CDATA[वायरलेस डिबगिंग के माध्यम से लॉन्च करें]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[एंड्रॉइड 11 या उच्चतर पर, आप वायरलेस डिबगिंग सक्षम कर सकते हैं और कंप्यूटर से कनेक्ट किए बिना सीधे अपने डिवाइस से Shizuku लॉन्च कर सकते हैं, पहले <a href=\"%1$s\">चरण-दर-चरण मार्गदर्शिका</a> देखें।]]></string>
+    <string name="action_stop">रुकें Shizuku</string>
+    <string name="dialog_stop_message">Shizuku सेवा बंद कर दी जाएगी.</string>
+    <string name="paring_code_is_wrong">ग़लत युग्मन कोड.</string>
+    <string name="cannot_connect_port">वायरलेस डिबगिंग सेवा से कनेक्ट करने में असमर्थ.</string>
+    <string name="adb_pairing_requires_multi_window">कृपया पहले स्प्लिट-स्क्रीन (मल्टी-विंडो) मोड दर्ज करें।</string>
+    <string name="adb_error_key_store">वायरलेस डिबगिंग के लिए कुंजी उत्पन्न करने में असमर्थ. \nऐसा इसलिए हो सकता है क्योंकि इस डिवाइस पर KeyStore तंत्र टूटा हुआ है।</string>
+    <string name="adb_pair_required">कृपया पहले युग्मन चरण पूरा करें।</string>
+    <string name="adb_pairing_requires_multi_window_reason">सिस्टम के लिए आवश्यक है कि युग्मन संवाद हर समय दृश्यमान रहे, और स्प्लिट-स्क्रीन मोड का उपयोग करना इस ऐप और सिस्टम संवाद दोनों को एक ही समय में दृश्यमान बनाने का एकमात्र तरीका है।</string>
+    <string name="dialog_adb_discovery">वायरलेस डिबगिंग सेवाओं की खोज की जा रही है</string>
+    <string name="dialog_adb_discovery_message">कृपया "डेवलपर विकल्प" में "वायरलेस डिबगिंग" सुविधा सक्षम करें। नेटवर्क बदलने पर "वायरलेस डिबगिंग" स्वचालित रूप से अक्षम हो जाती है।
+\n
+\nध्यान दें: कृपया "डेवलपर विकल्प" या "यूएसबी डिबगिंग" को अक्षम न करें, अन्यथा Shizuku बंद कर दिया जाएगा।</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">यदि आप खोजते रहते हैं, तो "वायरलेस डिबगिंग" को अक्षम और सक्षम करने का प्रयास करें।</string>
+    <string name="dialog_adb_pairing_discovery">मैचमेकिंग सेवाओं की खोज की जा रही है</string>
+    <string name="dialog_wireless_adb_not_enabled">वायरलेस डिबगिंग सक्षम नहीं है.
+\nकृपया ध्यान दें कि एंड्रॉइड 11 से पहले, वायरलेस डिबगिंग सक्षम करने के लिए एक कंप्यूटर कनेक्ट होना चाहिए।</string>
+    <string name="dialog_adb_pairing_message">कृपया पेयरिंग शुरू करने के लिए नीचे दिए गए चरणों का पालन करें: "डेवलपर विकल्प - वायरलेस डिबगिंग - पेयरिंग कोड का उपयोग करके डिवाइस को पेयर करें"।
+\n
+\nएक बार पेयरिंग प्रक्रिया शुरू हो जाने पर, आप पेयरिंग कोड दर्ज कर सकेंगे।</string>
+    <string name="development_settings">डेवलपर विकल्प</string>
+    <string name="settings_start_on_boot_summary">रूट किए गए डिवाइस के लिए, Shizuku को बूट पर प्रारंभ किया जा सकता है</string>
+    <string name="settings_start_on_boot">बूट करने का प्रयास करें</string>
+    <string name="permission_warning_template"><![CDATA[<b>%1$s</b>%2$s की अनुमति दें?]]></string>
+    <string name="grant_dialog_button_allow_always">हमेशा अनुमति दी गई</string>
+    <string name="grant_dialog_button_deny">अस्वीकार करना</string>
+    <string name="home_terminal_title">टर्मिनल अनुप्रयोगों में Shizuku का उपयोग करें</string>
+    <string name="home_terminal_page_title">टर्मिनल में उपयोग करें</string>
+    <string name="home_terminal_description">टर्मिनल ऐप में Shizuku के माध्यम से कमांड चलाएँ</string>
+    <string name="terminal_tutorial_1">सबसे पहले, फ़ाइल को अपने इच्छित स्थान पर निर्यात करें। आपको दो फ़ाइलें मिलेंगी, %1$s और %2$s।</string>
+    <string name="terminal_tutorial_1_description">यदि चयनित फ़ोल्डर में समान नाम वाली फ़ाइलें पहले से मौजूद हैं, तो उन्हें हटा दिया जाएगा। \n\nएक्सपोर्ट फ़ंक्शन SAF (स्टोरेज एक्सेस फ्रेमवर्क) का उपयोग करता है।</string>
+    <string name="terminal_export_files">फ़ाइल निर्यात करें</string>
+    <string name="terminal_tutorial_2">फिर, %1$s को खोलने और संपादित करने के लिए किसी भी टेक्स्ट एडिटर का उपयोग करें।</string>
+    <string name="terminal_tutorial_2_description">उदाहरण के लिए, यदि आप %1$s में Shizuku का उपयोग करना चाहते हैं, तो आपको %2$s को %3$s से बदलना चाहिए (%4$s, %1$s का पैकेज नाम है)।</string>
+    <string name="terminal_tutorial_3">अंत में, फ़ाइल को उस स्थान पर ले जाकर जहां टर्मिनल एप्लिकेशन इसे एक्सेस कर सकता है, आप Shizuku के माध्यम से कमांड चलाने के लिए %1$s का उपयोग कर सकते हैं।</string>
+    <string name="terminal_tutorial_3_description">कुछ सुझाव: %1$s को निष्पादन की अनुमति दें और इसे %2$s में जोड़ें और आप सीधे %1$s का उपयोग कर पाएंगे।</string>
+    <string name="rish_description"><![CDATA[
+उत्तीर्ण%1$s, आप किसी भी टर्मिनल एप्लिकेशन से Shizuku द्वारा संचालित शेल से कनेक्ट और इंटरैक्ट कर सकते हैं।
+<p>संबंधित%1$sइसका उपयोग कैसे करें, दस्तावेज़ पढ़ने के लिए क्लिक करें।
+]]></string>
+    <string name="adb_pairing_tutorial_title">Shizuku को अपने डिवाइस के साथ जोड़ें</string>
+    <string name="adb_pairing_tutorial_content_steps">"डेवलपर विकल्प - वायरलेस डिबगिंग" दर्ज करें। "डिवाइस को कोड के साथ जोड़ें" पर टैप करें और आपको छह अंकों का कोड दिखाई देगा।</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">युग्मन पूर्ण करने के लिए अधिसूचना में कोड दर्ज करें।</string>
+    <string name="adb_pairing_tutorial_content_finish">Shizuku पर लौटें और Shizuku प्रारंभ करें।</string>
+    <string name="notification_channel_adb_pairing">वायरलेस डिबगिंग पेयरिंग</string>
+    <string name="notification_adb_pairing_input_paring_code">युग्मन कोड दर्ज करें</string>
+    <string name="notification_adb_pairing_searching_for_service_title">मैचमेकिंग सेवाओं की खोज की जा रही है</string>
+    <string name="notification_adb_pairing_service_found_title">मिलान सेवा मिली</string>
+    <string name="notification_adb_pairing_stop_searching">खोज बंद करो</string>
+    <string name="notification_adb_pairing_working_title">जोड़ी बनाने का काम चल रहा है</string>
+    <string name="notification_adb_pairing_succeed_title">जोड़ी सफल</string>
+    <string name="notification_adb_pairing_succeed_text">अब आप Shizuku सेवा शुरू कर सकते हैं।</string>
+    <string name="notification_adb_pairing_failed_title">युग्मन विफल</string>
+    <string name="notification_adb_pairing_retry">पुनः प्रयास करें</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">युग्मन प्रक्रिया के लिए आपको Shizuku की सूचनाओं के साथ इंटरैक्ट करना होगा, कृपया Shizuku को सूचनाएं पोस्ट करने की अनुमति दें।</string>
+    <string name="notification_settings">अधिसूचना सेटिंग्स</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS उपयोगकर्ताओं को सिस्टम सेटिंग्स में अधिसूचना शैली को "सूचनाएं और स्टेटस बार - अधिसूचना डिस्प्ले सेटिंग्स" से "मूल शैली" में स्विच करना होगा।</string>
+    <string name="adb_pairing_tutorial_content_miui_2">अन्यथा, आप अधिसूचना से युग्मन कोड दर्ज नहीं कर पाएंगे।</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku की एक अधिसूचना आपको जोड़ी को पूरा करने में मदद करेगी।</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">ध्यान दें कि "वायरलेस डिबगिंग" विकल्प के बाईं ओर क्लिक करने योग्य है, इस पर क्लिक करने से एक नया पेज खुलेगा। बस दाहिनी ओर का स्विच चालू करना एक गलती है।</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[एंड्रॉइड 11 से पहले, वायरलेस डिबगिंग को सक्षम करने के लिए कंप्यूटर से कनेक्शन की आवश्यकता होती थी।]]></string>
+    <string name="home_wireless_adb_view_guide_button">चरण-दर-चरण मार्गदर्शिका</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku को स्थानीय नेटवर्क तक पहुंच की आवश्यकता होती है, जिसे नेटवर्क अनुमतियों द्वारा नियंत्रित किया जाता है।</string>
+    <string name="adb_pairing_button_grant_local_network">स्थानीय नेटवर्क अनुमतियाँ प्रदान करें</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">कुछ सिस्टम पर Shizuku के लिए बैटरी ऑप्टिमाइज़ेशन अक्षम करें जो ऐप को अदृश्य होने पर नेटवर्क तक पहुंचने की अनुमति नहीं देता है, भले ही ऐप मानक के रूप में अग्रभूमि सेवाओं का उपयोग कर रहा हो।</string>
+    <string name="settings_dynamic_color">गतिशील रंग चयन</string>
+    <string name="home_app_management_empty">अभी तक कोई अधिकृत आवेदन नहीं</string>
+    <string name="home_adb_is_limited_title">आपको अतिरिक्त कदम उठाने की जरूरत है</string>
+    <string name="home_adb_is_limited_description">आपके डिवाइस निर्माता ने ADB तक पहुंच प्रतिबंधित कर दी है और Shizuku का उपयोग करने वाले ऐप्स ठीक से काम नहीं करेंगे। \n\nआम तौर पर, "डेवलपर विकल्प" में कुछ विकल्पों को समायोजित करके इस प्रतिबंध को हटाया जा सकता है। कैसे जानने के लिए कृपया सहायता पढ़ें। \n\nऑपरेशन को प्रभावी बनाने के लिए आपको Shizuku को पुनरारंभ करने की आवश्यकता हो सकती है।</string>
+    <string name="about_reference"><![CDATA[This project references the changes to Shizuku made by <b><a href="%1$s">this project</a></b>]]></string>
 </resources>

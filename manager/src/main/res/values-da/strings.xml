@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Brug Shizuku</string>
+    <string name="permission_description">Tillader, at appen bruger Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s kører</string>
+    <string name="home_status_service_version">Version %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Version %2$s, %1$s<br>Start igen for at opgradere til version %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s kører ikke</string>
+    <string name="home_root_button_start">starte op</string>
+    <string name="home_root_button_restart">Genstart</string>
+    <string name="home_root_title"><![CDATA[Start direkte på en rootet enhed]]></string>
+    <string name="home_adb_title"><![CDATA[Begynd at bruge ADB på din computer]]></string>
+    <string name="home_adb_description"><![CDATA[For enheder uden root kan du tilslutte telefonen til computeren og bruge ADB til at starte Shizuku. Hvis du har brug for at gøre det igen efter genstart af enheden, skal du <b><a href=\"%1$s\">læse hjælpen</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[For rodfæstede enheder kan du klikke på knappen nedenfor for at starte Shizuku direkte. Derudover kan Shizuku starte automatisk ved opstart. Hvis det ikke træder i kraft, skal du kontrollere, om dit system eller tredjepartsværktøjer begrænser Shizuku. Du kan henvise til %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">kopi</string>
+    <string name="home_adb_dialog_view_command_button_send">sende</string>
+    <string name="home_adb_button_view_command">Se instruktioner</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Der er nogle andre bemærkninger. Sørg for at læse hjælpen.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s understøtter ikke moderne Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Den gamle Shizuku blev udfaset i marts 2019. Derudover vil den gamle Shizuku ikke fungere på nyere versioner af Android. <p>Spørg udvikleren af ​​<b>%1$s</b> om en opdatering.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s anmoder om Old Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> understøtter moderne Shizuku, men den anmoder om gammel Shizuku. Dette kan skyldes, at Shizuku ikke kører. Tjek venligst i Shizuku-appen. <p>Gamle Shizuku blev udfaset i marts 2019.]]></string>
+    <string name="home_app_management_title">Applikationsstyring</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d apps godkendt]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Apps, der har anmodet om eller gjort krav på Shizuku, vises her, tryk for at administrere autoriserede apps</string>
+    <string name="toast_copied_to_clipboard">%s\ner blevet kopieret til udklipsholderen.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Åbn Shizuku</string>
+    <string name="action_about">om</string>
+    <string name="about_view_source_code"><![CDATA[Se kildekoden på %s]]></string>
+    <string name="settings_title">sætte op</string>
+    <string name="start_with_root_failed">Tjenesten kan ikke startes, fordi root-tilladelser ikke er givet, eller enheden ikke har root.</string>
+    <string name="notification_channel_service_status">Tjenestestartstatus</string>
+    <string name="notification_service_starting">Shizuku service starter...</string>
+    <string name="notification_service_start_failed">Kunne ikke starte Shizuku-tjenesten.</string>
+    <string name="notification_service_start_no_root">Anmodning om root-privilegier mislykkedes.</string>
+    <string name="notification_working">På arbejde…</string>
+    <string name="settings_language">sprog</string>
+    <string name="settings_user_interface">Interface udseende</string>
+    <string name="settings_startup">starte op</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB-tilladelser begrænsede</string>
+    <string name="app_management_dialog_adb_is_limited_message">Det er højst sandsynligt, at din enhedsproducent har begrænset ADB\'s tilladelser. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Dette dokument&lt;/a&gt;&lt;/b&gt; kan have en løsning til dit system.</string>
+    <string name="home_adb_button_view_help">Læs hjælp</string>
+    <string name="dialog_cannot_open_browser_title">Kan ikke starte browseren</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> er blevet kopieret til udklipsholderen.]]></string>
+    <string name="home_learn_more_title">Lær Shizuku at kende</string>
+    <string name="home_learn_more_description">Lær hvordan du udvikler dig med Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku skal udføres som root</string>
+    <string name="settings_translation_contributors">Oversættelsesbidragyder</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Deltage i oversættelse</string>
+    <string name="settings_translation_summary">Hjælp os med at oversætte %s til dit sprog</string>
+    <string name="dialog_adb_port">portnummer</string>
+    <string name="adb_pairing">par</string>
+    <string name="dialog_adb_pairing_title">Par med enhed</string>
+    <string name="dialog_adb_pairing_paring_code">parringskode</string>
+    <string name="starter">Start programmet</string>
+    <string name="dialog_adb_invalid_port">Portnummeret er et heltal fra 1 til 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Start via trådløs debugging]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[På Android 11 eller nyere kan du aktivere trådløs debugging og starte Shizuku direkte fra din enhed uden at oprette forbindelse til en computer. Tjek først <a href=\"%1$s\">trin-for-trin-vejledningen</a>.]]></string>
+    <string name="action_stop">Stop Shizuku</string>
+    <string name="dialog_stop_message">Shizuku service vil blive stoppet.</string>
+    <string name="paring_code_is_wrong">Forkert parringskode.</string>
+    <string name="cannot_connect_port">Kan ikke oprette forbindelse til trådløs debugging-tjeneste.</string>
+    <string name="adb_pairing_requires_multi_window">Indtast venligst delt skærm (multi-vindue) tilstand først.</string>
+    <string name="adb_error_key_store">Kan ikke generere nøgle til trådløs debugging. \nDette kan skyldes, at KeyStore-mekanismen på denne enhed er ødelagt.</string>
+    <string name="adb_pair_required">Gennemgå venligst parringstrinene først.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Systemet kræver, at parringsdialogen er synlig til enhver tid, og brug af delt skærm er den eneste måde at gøre både denne app og systemdialogen synlig på samme tid.</string>
+    <string name="dialog_adb_discovery">Søger efter trådløse debugging-tjenester</string>
+    <string name="dialog_adb_discovery_message">Aktiver venligst funktionen "Trådløs fejlfinding" i "Udviklerindstillinger". "Trådløs debugging" deaktiveres automatisk, når netværket ændres.
+\n
+\nBemærk: Undlad venligst at deaktivere "Udviklerindstillinger" eller "USB-fejlretning", ellers vil Shizuku blive stoppet.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Hvis du fortsætter med at søge, så prøv at deaktivere og aktivere "Trådløs fejlfinding".</string>
+    <string name="dialog_adb_pairing_discovery">Søger efter matchmaking-tjenester</string>
+    <string name="dialog_wireless_adb_not_enabled">Trådløs fejlfinding er ikke aktiveret.
+\nBemærk venligst, at før Android 11 skal en computer være tilsluttet for at aktivere trådløs debugging.</string>
+    <string name="dialog_adb_pairing_message">Følg trinene nedenfor for at starte parringen: "Udviklerindstillinger - Trådløs fejlfinding - Par enhed ved hjælp af parringskode".
+\n
+\nNår parringsprocessen begynder, vil du være i stand til at indtaste parringskoden.</string>
+    <string name="development_settings">Udvikler muligheder</string>
+    <string name="settings_start_on_boot_summary">For rodfæstede enheder kan Shizuku startes ved opstart</string>
+    <string name="settings_start_on_boot">Prøv at starte</string>
+    <string name="permission_warning_template"><![CDATA[Tillad <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">altid tilladt</string>
+    <string name="grant_dialog_button_deny">afvise</string>
+    <string name="home_terminal_title">Brug af Shizuku i en terminalapp</string>
+    <string name="home_terminal_page_title">Brug i terminal</string>
+    <string name="home_terminal_description">Kør kommandoer via Shizuku i Terminal-appen</string>
+    <string name="terminal_tutorial_1">Først eksporterer du filen til et hvilket som helst sted, du ønsker. Du vil finde to filer, %1$s og %2$s.</string>
+    <string name="terminal_tutorial_1_description">Hvis filer med samme navn allerede findes i den valgte mappe, slettes de. \n\nEksportfunktionen bruger SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Eksporter fil</string>
+    <string name="terminal_tutorial_2">Brug derefter en hvilken som helst teksteditor til at åbne og redigere %1$s.</string>
+    <string name="terminal_tutorial_2_description">For eksempel, hvis du vil bruge Shizuku i %1$s, skal du erstatte %2$s med %3$s (%4$s er pakkenavnet på %1$s).</string>
+    <string name="terminal_tutorial_3">Endelig, ved at flytte filen til et sted, hvor Terminal-applikationen kan få adgang til den, kan du bruge %1$s til at køre kommandoer gennem Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Nogle tips: Giv udførelsestilladelse til %1$s og føj den til %2$s, så vil du være i stand til at bruge %1$s direkte.</string>
+    <string name="rish_description"><![CDATA[
+passere%1$s, kan du oprette forbindelse til og interagere med den shell, der drives af Shizuku fra enhver terminalapplikation.
+<p>relateret%1$sSådan bruger du det, klik for at læse dokumentet.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Par Shizuku med din enhed</string>
+    <string name="adb_pairing_tutorial_content_steps">Indtast "Udviklerindstillinger - Trådløs fejlfinding". Tryk på "Par enhed med kode", og du vil se en sekscifret kode.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Indtast koden i meddelelsen for at fuldføre parringen.</string>
+    <string name="adb_pairing_tutorial_content_finish">Vend tilbage til Shizuku og aktiver Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Trådløs debugging-parring</string>
+    <string name="notification_adb_pairing_input_paring_code">Indtast parringskode</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Søger efter matchmaking-tjenester</string>
+    <string name="notification_adb_pairing_service_found_title">Matchende tjeneste fundet</string>
+    <string name="notification_adb_pairing_stop_searching">Stop søgning</string>
+    <string name="notification_adb_pairing_working_title">Parring i gang</string>
+    <string name="notification_adb_pairing_succeed_title">Parringen lykkedes</string>
+    <string name="notification_adb_pairing_succeed_text">Du kan nu starte Shizuku-tjenesten.</string>
+    <string name="notification_adb_pairing_failed_title">Parring mislykkedes</string>
+    <string name="notification_adb_pairing_retry">Prøv igen</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Parringsprocessen kræver, at du interagerer med Shizukus meddelelser. Tillad venligst Shizuku at sende meddelelser.</string>
+    <string name="notification_settings">Notifikationsindstillinger</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS-brugere skal skifte meddelelsesstilen til "native style" fra "Meddelelser og statuslinje - meddelelsesvisningsindstillinger" i systemindstillingerne.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Ellers kan du muligvis ikke indtaste parringskoden fra meddelelsen.</string>
+    <string name="adb_pairing_tutorial_content_notification">En notifikation fra Shizuku vil hjælpe dig med at fuldføre parringen.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Bemærk, at venstre side af indstillingen "Trådløs fejlfinding" er klikbar. Hvis du klikker på den, åbnes en ny side. Bare det at tænde for kontakten til højre er en fejl.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Før Android 11 krævedes en forbindelse til en computer for at aktivere trådløs debugging.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Trin-for-trin guide</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku kræver adgang til det lokale netværk, som styres af netværkstilladelser.</string>
+    <string name="adb_pairing_button_grant_local_network">Giv lokale netværkstilladelser</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Deaktiver batterioptimering for Shizuku på nogle systemer, der ikke tillader apps at få adgang til netværket, når de er usynlige, selvom appen bruger forgrundstjenester som standard.</string>
+    <string name="settings_dynamic_color">Dynamisk farvevalg</string>
+    <string name="home_app_management_empty">Ingen godkendte ansøgninger endnu</string>
+    <string name="home_adb_is_limited_title">Du skal tage yderligere skridt</string>
+    <string name="home_adb_is_limited_description">Din enhedsproducent har begrænsede ADB-tilladelser, og apps, der bruger Shizuku, vil ikke fungere korrekt. \n\nNormalt kan denne begrænsning ophæves ved at justere nogle indstillinger i "Udviklerindstillinger". Læs venligst hjælpen for at lære hvordan. \n\nDu skal muligvis genstarte Shizuku for at handlingen træder i kraft.</string>
+    <string name="about_reference"><![CDATA[Dette projekt henviser til de ændringer, som <b><a href="%1$s">dette projekt</a></b> har foretaget i Shizuku]]></string>
+</resources>

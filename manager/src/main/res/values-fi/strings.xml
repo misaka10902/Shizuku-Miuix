@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Käytä Shizukua</string>
+    <string name="permission_description">Antaa sovelluksen käyttää Shizukua.</string>
+    <string name="home_status_service_is_running">%1$s on käynnissä</string>
+    <string name="home_status_service_version">Versio %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Versio %2$s, %1$s<br>Aloita uudelleen päivittääksesi versioon %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s ei ole käynnissä</string>
+    <string name="home_root_button_start">käynnistää</string>
+    <string name="home_root_button_restart">Käynnistä uudelleen</string>
+    <string name="home_root_title"><![CDATA[Käynnistä suoraan juurrutetussa laitteessa]]></string>
+    <string name="home_adb_title"><![CDATA[Aloita ADB:n käyttö tietokoneellasi]]></string>
+    <string name="home_adb_description"><![CDATA[Laitteissa, joissa ei ole pääkäyttäjää, voit yhdistää puhelimen tietokoneeseen ja käynnistää Shizukun ADB:n avulla. Jos sinun on tehtävä se uudelleen laitteen uudelleenkäynnistyksen jälkeen, <b><a href=\"%1$s\">lue ohje</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Pääkäyttäjän laitteiden kohdalla voit käynnistää Shizukun suoraan napsauttamalla alla olevaa painiketta. Lisäksi Shizuku voi käynnistyä automaattisesti käynnistyksen yhteydessä. Jos se ei tule voimaan, tarkista, rajoittavatko järjestelmäsi tai kolmannen osapuolen työkalut Shizukua. Voit viitata osoitteeseen %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">kopioida</string>
+    <string name="home_adb_dialog_view_command_button_send">lähetä</string>
+    <string name="home_adb_button_view_command">Katso ohjeet</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Joitakin muita huomautuksia, muista lukea ohje.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s ei tue modernia Shizukua</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Vanha Shizuku poistettiin käytöstä maaliskuussa 2019. Lisäksi vanha Shizuku ei toimi Androidin uudemmissa versioissa. <p>Pyydä päivitystä kohteen <b>%1$s</b> kehittäjältä.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s pyytää vanhaa Shizukua</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> tukee nykyaikaista Shizukua, mutta se pyytää vanhaa Shizukua. Tämä voi johtua siitä, että Shizuku ei ole käynnissä. Tarkista tämä Shizuku-sovelluksesta. <p>Vanha Shizuku poistettiin käytöstä maaliskuussa 2019.]]></string>
+    <string name="home_app_management_title">Sovellusten hallinta</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d sovellusta valtuutettu]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Sovellukset, jotka ovat pyytäneet tai vaatineet Shizukua, näkyvät täällä. Napauta hallitaksesi valtuutettuja sovelluksia</string>
+    <string name="toast_copied_to_clipboard">%s\non kopioitu leikepöydälle.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Avaa Shizuku</string>
+    <string name="action_about">noin</string>
+    <string name="about_view_source_code"><![CDATA[Näytä lähdekoodi osoitteessa %s]]></string>
+    <string name="settings_title">perustaa</string>
+    <string name="start_with_root_failed">Palvelua ei voida käynnistää, koska pääkäyttäjän oikeuksia ei ole myönnetty tai laitteella ei ole pääkäyttäjää.</string>
+    <string name="notification_channel_service_status">Palvelun käynnistystila</string>
+    <string name="notification_service_starting">Shizuku-huolto alkaa...</string>
+    <string name="notification_service_start_failed">Shizuku-palvelun käynnistäminen epäonnistui.</string>
+    <string name="notification_service_start_no_root">Pääkäyttäjän oikeuksien pyyntö epäonnistui.</string>
+    <string name="notification_working">Työssä…</string>
+    <string name="settings_language">kieli</string>
+    <string name="settings_user_interface">Käyttöliittymän ulkonäkö</string>
+    <string name="settings_startup">käynnistää</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB-käyttöoikeuksia rajoitettu</string>
+    <string name="app_management_dialog_adb_is_limited_message">Todennäköisimmin laitteesi valmistaja on rajoittanut ADB:n oikeuksia. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Tässä asiakirjassa&lt;/a&gt;&lt;/b&gt; voi olla ratkaisu järjestelmääsi.</string>
+    <string name="home_adb_button_view_help">Lue ohje</string>
+    <string name="dialog_cannot_open_browser_title">Selainta ei voi käynnistää</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> on kopioitu leikepöydälle.]]></string>
+    <string name="home_learn_more_title">Tutustu Shizukuun</string>
+    <string name="home_learn_more_description">Opi kehittymään Shizukun kanssa</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku on suoritettava pääkäyttäjänä</string>
+    <string name="settings_translation_contributors">Käännösavustaja</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Osallistu käännökseen</string>
+    <string name="settings_translation_summary">Auta meitä kääntämään %s kielellesi</string>
+    <string name="dialog_adb_port">portin numero</string>
+    <string name="adb_pairing">pari</string>
+    <string name="dialog_adb_pairing_title">Yhdistä laitteen kanssa</string>
+    <string name="dialog_adb_pairing_paring_code">pariliitoskoodi</string>
+    <string name="starter">Käynnistä ohjelma</string>
+    <string name="dialog_adb_invalid_port">Portin numero on kokonaisluku väliltä 1 - 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Käynnistä langattoman virheenkorjauksen kautta]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Android 11:ssä tai uudemmassa voit ottaa langattoman virheenkorjauksen käyttöön ja käynnistää Shizukun suoraan laitteeltasi ilman yhteyttä tietokoneeseen. Tutustu ensin <a href=\"%1$s\">vaiheittaiseen oppaaseen</a>.]]></string>
+    <string name="action_stop">Pysäytä Shizuku</string>
+    <string name="dialog_stop_message">Shizuku-palvelu lopetetaan.</string>
+    <string name="paring_code_is_wrong">Väärä pariliitoskoodi.</string>
+    <string name="cannot_connect_port">Ei voida muodostaa yhteyttä langattomaan virheenkorjauspalveluun.</string>
+    <string name="adb_pairing_requires_multi_window">Siirry ensin jaetun näytön (moni-ikkunan) tilaan.</string>
+    <string name="adb_error_key_store">Avainta langattomaan virheenkorjaukseen ei voida luoda. \nTämä saattaa johtua siitä, että tämän laitteen KeyStore-mekanismi on rikki.</string>
+    <string name="adb_pair_required">Käy ensin läpi pariliitoksen vaiheet.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Järjestelmä edellyttää, että pariliitosikkuna on aina näkyvissä, ja jaetun näytön tilan käyttö on ainoa tapa saada sekä tämä sovellus että järjestelmän valintaikkuna näkyväksi samanaikaisesti.</string>
+    <string name="dialog_adb_discovery">Etsitään langattomia virheenkorjauspalveluita</string>
+    <string name="dialog_adb_discovery_message">Ota "Langaton virheenkorjaus" käyttöön "Kehittäjäasetuksissa". "Langaton virheenkorjaus" poistetaan automaattisesti käytöstä, kun verkko vaihtuu.
+\n
+\nHuomaa: Älä poista "Kehittäjäasetukset" tai "USB-virheenkorjaus" käytöstä, muuten Shizuku pysäytetään.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jos jatkat etsimistä, yritä poistaa käytöstä ja ottaa käyttöön "Langaton virheenkorjaus".</string>
+    <string name="dialog_adb_pairing_discovery">Etsitään matchmaking-palveluita</string>
+    <string name="dialog_wireless_adb_not_enabled">Langaton virheenkorjaus ei ole käytössä.
+\nHuomaa, että ennen Android 11:tä tietokoneen on oltava yhdistetty langattoman virheenkorjauksen mahdollistamiseksi.</string>
+    <string name="dialog_adb_pairing_message">Aloita pariliitoksen muodostaminen noudattamalla alla olevia ohjeita: "Kehittäjäasetukset - Langaton virheenkorjaus - Pariliitos laiteparikoodilla".
+\n
+\nKun pariliitosprosessi alkaa, voit syöttää pariliitoskoodin.</string>
+    <string name="development_settings">Kehittäjävaihtoehdot</string>
+    <string name="settings_start_on_boot_summary">Juurtuneille laitteille Shizuku voidaan käynnistää käynnistyksen yhteydessä</string>
+    <string name="settings_start_on_boot">Yritä käynnistää</string>
+    <string name="permission_warning_template"><![CDATA[Sallitaanko <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">aina sallittua</string>
+    <string name="grant_dialog_button_deny">hylätä</string>
+    <string name="home_terminal_title">Shizukun käyttäminen päätesovelluksessa</string>
+    <string name="home_terminal_page_title">Käytä terminaalissa</string>
+    <string name="home_terminal_description">Suorita komennot Shizukun kautta Terminal-sovelluksessa</string>
+    <string name="terminal_tutorial_1">Vie ensin tiedosto haluamaasi paikkaan. Löydät kaksi tiedostoa, %1$s ja %2$s.</string>
+    <string name="terminal_tutorial_1_description">Jos valitussa kansiossa on jo samanniisiä tiedostoja, ne poistetaan. \n\nVientitoiminto käyttää SAF:ää (Storage Access Framework).</string>
+    <string name="terminal_export_files">Vie tiedosto</string>
+    <string name="terminal_tutorial_2">Avaa ja muokkaa %1$s millä tahansa tekstieditorilla.</string>
+    <string name="terminal_tutorial_2_description">Jos esimerkiksi haluat käyttää Shizukua kohteessa %1$s, sinun tulee korvata %2$s:lla %3$s (%4$s on paketin %1$s nimi).</string>
+    <string name="terminal_tutorial_3">Lopuksi siirtämällä tiedoston paikkaan, jossa päätesovellus voi käyttää sitä, voit käyttää %1$s-toimintoa komentojen suorittamiseen Shizukun kautta.</string>
+    <string name="terminal_tutorial_3_description">Vinkkejä: Myönnä suorituslupa kohteelle %1$s ja lisää se kohteeseen %2$s, niin voit käyttää kohdetta %1$s suoraan.</string>
+    <string name="rish_description"><![CDATA[
+syöttö%1$s, voit muodostaa yhteyden Shizukun suorittamaan kuoreen ja olla vuorovaikutuksessa sen kanssa mistä tahansa päätesovelluksesta.
+<p>liittyvät%1$sKuinka käyttää sitä, napsauta lukeaksesi asiakirjan.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Yhdistä Shizuku laitteeseesi</string>
+    <string name="adb_pairing_tutorial_content_steps">Kirjoita "Kehittäjäasetukset - Langaton virheenkorjaus". Napauta "Yhdistä laite koodilla" ja näet kuusinumeroisen koodin.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Viimeistele pariliitos kirjoittamalla koodi ilmoitukseen.</string>
+    <string name="adb_pairing_tutorial_content_finish">Palaa Shizukuun ja aktivoi Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Langaton virheenkorjauspariliitos</string>
+    <string name="notification_adb_pairing_input_paring_code">Anna pariliitoskoodi</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Etsitään matchmaking-palveluita</string>
+    <string name="notification_adb_pairing_service_found_title">Vastaava palvelu löytyi</string>
+    <string name="notification_adb_pairing_stop_searching">Lopeta haku</string>
+    <string name="notification_adb_pairing_working_title">Parinmuodostus käynnissä</string>
+    <string name="notification_adb_pairing_succeed_title">Pariliitos onnistui</string>
+    <string name="notification_adb_pairing_succeed_text">Voit nyt käynnistää Shizuku-palvelun.</string>
+    <string name="notification_adb_pairing_failed_title">Pariliitos epäonnistui</string>
+    <string name="notification_adb_pairing_retry">Yritä uudelleen</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Pariliitosprosessi edellyttää, että olet vuorovaikutuksessa Shizukun ilmoitusten kanssa. Anna Shizukun lähettää ilmoituksia.</string>
+    <string name="notification_settings">Ilmoitusasetukset</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS -käyttöjärjestelmän käyttäjien on vaihdettava ilmoitustyyli "natiivityyliin" järjestelmäasetusten "Ilmoitukset ja tilapalkki - Ilmoitusnäytön asetukset" -kohdasta.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Muuten et ehkä pysty syöttämään pariliitoskoodia ilmoituksesta.</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizukun ilmoitus auttaa sinua pariliitoksen muodostamisessa.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Huomaa, että "Langaton virheenkorjaus" -vaihtoehdon vasen puoli on napsautettava, ja sen napsauttaminen avaa uuden sivun. Vain oikeanpuoleisen kytkimen kytkeminen päälle on virhe.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Ennen Android 11:tä vaadittiin yhteys tietokoneeseen langattoman virheenkorjauksen mahdollistamiseksi.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Vaiheittainen opas</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku vaatii pääsyn paikalliseen verkkoon, jota ohjataan verkon käyttöoikeuksilla.</string>
+    <string name="adb_pairing_button_grant_local_network">Myönnä paikallisen verkon käyttöoikeudet</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Poista Shizukun akun optimointi käytöstä joissakin järjestelmissä, jotka eivät salli sovellusten pääsyä verkkoon näkymättömänä, vaikka sovellus käyttäisikin etualalla olevia palveluita vakiona.</string>
+    <string name="settings_dynamic_color">Dynaaminen värin valinta</string>
+    <string name="home_app_management_empty">Ei vielä valtuutettuja sovelluksia</string>
+    <string name="home_adb_is_limited_title">Sinun on suoritettava lisätoimenpiteitä</string>
+    <string name="home_adb_is_limited_description">Laitteesi valmistaja on rajoittanut ADB-käyttöoikeuksia, ja Shizukua käyttävät sovellukset eivät toimi kunnolla. \n\nYleensä tämä rajoitus voidaan poistaa muuttamalla joitain Kehittäjäasetukset-kohdan asetuksia. Lue ohje saadaksesi lisätietoja. \n\nSinun on ehkä käynnistettävä Shizuku uudelleen, jotta toiminto tulee voimaan.</string>
+    <string name="about_reference"><![CDATA[Tämä projekti perustuu <b><a href="%1$s">tämän projektin</a></b> Shizukuun tekemiin muutoksiin]]></string>
+</resources>

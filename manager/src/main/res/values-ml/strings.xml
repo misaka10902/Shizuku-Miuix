@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Shizuku ഉപയോഗിക്കുക</string>
+    <string name="permission_description">Shizuku ഉപയോഗിക്കാൻ ആപ്പിനെ അനുവദിക്കുന്നു.</string>
+    <string name="home_status_service_is_running">%1$s പ്രവർത്തിക്കുന്നു</string>
+    <string name="home_status_service_version">പതിപ്പ് %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[പതിപ്പ് %2$s, %1$s<br>%3$s പതിപ്പിലേക്ക് അപ്‌ഗ്രേഡ് ചെയ്യാൻ വീണ്ടും ആരംഭിക്കുക]]></string>
+    <string name="home_status_service_not_running">%1$s പ്രവർത്തിക്കുന്നില്ല</string>
+    <string name="home_root_button_start">സ്റ്റാർട്ടപ്പ്</string>
+    <string name="home_root_button_restart">പുനരാരംഭിക്കുക</string>
+    <string name="home_root_title"><![CDATA[റൂട്ട് ചെയ്‌ത ഉപകരണത്തിൽ നേരിട്ട് സമാരംഭിക്കുക]]></string>
+    <string name="home_adb_title"><![CDATA[നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ ADB ഉപയോഗിക്കാൻ തുടങ്ങുക]]></string>
+    <string name="home_adb_description"><![CDATA[റൂട്ട് ഇല്ലാത്ത ഉപകരണങ്ങൾക്കായി, നിങ്ങളുടെ ഫോൺ കമ്പ്യൂട്ടറുമായി കണക്‌റ്റ് ചെയ്‌ത് Shizuku ആരംഭിക്കാൻ ADB ഉപയോഗിക്കാം. നിങ്ങൾക്ക് ഉപകരണം പുനരാരംഭിക്കണമെങ്കിൽ, ദയവായി <b><a href=\"%1$s\">സഹായം വായിക്കുക</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[റൂട്ട് ചെയ്‌ത ഉപകരണങ്ങൾക്കായി, Shizuku നേരിട്ട് ആരംഭിക്കാൻ നിങ്ങൾക്ക് ചുവടെയുള്ള ബട്ടൺ ക്ലിക്ക് ചെയ്യാം. കൂടാതെ, ബൂട്ടിൽ Shizuku സ്വയമേവ ആരംഭിക്കാൻ കഴിയും. ഇത് പ്രാബല്യത്തിൽ വരുന്നില്ലെങ്കിൽ, നിങ്ങളുടെ സിസ്റ്റമോ മൂന്നാം കക്ഷി ഉപകരണമോ Shizuku പരിമിതപ്പെടുത്തുന്നുണ്ടോയെന്ന് പരിശോധിക്കുക. നിങ്ങൾക്ക് %s റഫർ ചെയ്യാം.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">പകർത്തുക</string>
+    <string name="home_adb_dialog_view_command_button_send">അയയ്ക്കുക</string>
+    <string name="home_adb_button_view_command">നിർദ്ദേശങ്ങൾ കാണുക</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* മറ്റ് ചില കുറിപ്പുകളുണ്ട്, നിങ്ങൾ സഹായം വായിച്ചിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s ആധുനിക Shizuku പിന്തുണയ്ക്കുന്നില്ല</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[പഴയ Shizuku 2019 മാർച്ചിൽ ഒഴിവാക്കപ്പെട്ടു. കൂടാതെ, Android-ൻ്റെ പുതിയ പതിപ്പുകളിൽ പഴയ Shizuku പ്രവർത്തിക്കില്ല. <p>ഒരു അപ്‌ഡേറ്റിനായി <b>%1$s</b>-ൻ്റെ ഡെവലപ്പറോട് ആവശ്യപ്പെടുക.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s ലെഗസി അഭ്യർത്ഥിക്കുന്നു Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> ആധുനിക Shizuku പിന്തുണയ്ക്കുന്നു, എന്നാൽ ഇത് ലെഗസി Shizuku അഭ്യർത്ഥിക്കുന്നു. ഇത് Shizuku പ്രവർത്തിക്കാത്തതിനാലാകാം, ദയവായി Shizuku ആപ്പിൽ പരിശോധിക്കുക. <p>പഴയ ശൈലി Shizuku 2019 മാർച്ചിൽ ഒഴിവാക്കി.]]></string>
+    <string name="home_app_management_title">ആപ്ലിക്കേഷൻ മാനേജ്മെൻ്റ്</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d ആപ്പുകൾ അംഗീകരിച്ചു]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Shizuku അഭ്യർത്ഥിച്ചതോ ക്ലെയിം ചെയ്തതോ ആയ ആപ്പുകൾ ഇവിടെ ദൃശ്യമാകും, അംഗീകൃത ആപ്പുകൾ മാനേജ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="toast_copied_to_clipboard">%s\nക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">തുറക്കുക Shizuku</string>
+    <string name="action_about">കുറിച്ച്</string>
+    <string name="about_view_source_code"><![CDATA[%s-ൽ സോഴ്സ് കോഡ് കാണുക]]></string>
+    <string name="settings_title">സജ്ജമാക്കുക</string>
+    <string name="start_with_root_failed">റൂട്ട് അനുമതികൾ നൽകാത്തതിനാലോ ഉപകരണത്തിന് റൂട്ട് ഇല്ലാത്തതിനാലോ സേവനം ആരംഭിക്കാൻ കഴിയില്ല.</string>
+    <string name="notification_channel_service_status">സർവീസ് സ്റ്റാർട്ടപ്പ് സ്റ്റാറ്റസ്</string>
+    <string name="notification_service_starting">Shizuku സേവനം ആരംഭിക്കുന്നു...</string>
+    <string name="notification_service_start_failed">Shizuku സേവനം ആരംഭിക്കുന്നതിൽ പരാജയപ്പെട്ടു.</string>
+    <string name="notification_service_start_no_root">റൂട്ട് പ്രത്യേകാവകാശങ്ങൾക്കായുള്ള അഭ്യർത്ഥന പരാജയപ്പെട്ടു.</string>
+    <string name="notification_working">ജോലി…</string>
+    <string name="settings_language">ഭാഷ</string>
+    <string name="settings_user_interface">ഇൻ്റർഫേസ് രൂപം</string>
+    <string name="settings_startup">സ്റ്റാർട്ടപ്പ്</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB അനുമതികൾ നിയന്ത്രിച്ചിരിക്കുന്നു</string>
+    <string name="app_management_dialog_adb_is_limited_message">നിങ്ങളുടെ ഉപകരണ നിർമ്മാതാവ് എഡിബിയുടെ അനുമതികൾ നിയന്ത്രിച്ചിരിക്കാനാണ് സാധ്യത. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;ഈ പ്രമാണം&lt;/a&gt;&lt;/b&gt; നിങ്ങളുടെ സിസ്റ്റത്തിന് ഒരു പരിഹാരം ഉണ്ടായേക്കാം.</string>
+    <string name="home_adb_button_view_help">സഹായം വായിക്കുക</string>
+    <string name="dialog_cannot_open_browser_title">ബ്രൗസർ ആരംഭിക്കാൻ കഴിയുന്നില്ല</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി.]]></string>
+    <string name="home_learn_more_title">മനസ്സിലാക്കുക Shizuku</string>
+    <string name="home_learn_more_description">Shizuku ഉപയോഗിച്ച് എങ്ങനെ വികസിപ്പിക്കാമെന്ന് മനസിലാക്കുക</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku റൂട്ട് ആയി എക്സിക്യൂട്ട് ചെയ്യേണ്ടതുണ്ട്</string>
+    <string name="settings_translation_contributors">വിവർത്തന സംഭാവകൻ</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">വിവർത്തനത്തിൽ പങ്കെടുക്കുക</string>
+    <string name="settings_translation_summary">നിങ്ങളുടെ ഭാഷയിലേക്ക് %s വിവർത്തനം ചെയ്യാൻ ഞങ്ങളെ സഹായിക്കൂ</string>
+    <string name="dialog_adb_port">പോർട്ട് നമ്പർ</string>
+    <string name="adb_pairing">ജോഡി</string>
+    <string name="dialog_adb_pairing_title">ഉപകരണവുമായി ജോടിയാക്കുക</string>
+    <string name="dialog_adb_pairing_paring_code">ജോടിയാക്കൽ കോഡ്</string>
+    <string name="starter">പ്രോഗ്രാം ആരംഭിക്കുക</string>
+    <string name="dialog_adb_invalid_port">പോർട്ട് നമ്പർ 1 മുതൽ 65535 വരെയുള്ള ഒരു പൂർണ്ണസംഖ്യയാണ്.</string>
+    <string name="home_wireless_adb_title"><![CDATA[വയർലെസ് ഡീബഗ്ഗിംഗ് വഴി സമാരംഭിക്കുക]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Android 11-ലോ അതിന് ശേഷമോ ഉള്ളതിൽ, നിങ്ങൾക്ക് വയർലെസ് ഡീബഗ്ഗിംഗ് പ്രവർത്തനക്ഷമമാക്കാനും കമ്പ്യൂട്ടറിലേക്ക് കണക്റ്റ് ചെയ്യാതെ തന്നെ നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് നേരിട്ട് Shizuku സമാരംഭിക്കാനും കഴിയും, ആദ്യം <a href=\"%1$s\">ഘട്ടം ഘട്ടമായുള്ള ഗൈഡ്</a> പരിശോധിക്കുക.]]></string>
+    <string name="action_stop">നിർത്തുക Shizuku</string>
+    <string name="dialog_stop_message">Shizuku സേവനം നിർത്തും.</string>
+    <string name="paring_code_is_wrong">തെറ്റായ ജോടിയാക്കൽ കോഡ്.</string>
+    <string name="cannot_connect_port">വയർലെസ് ഡീബഗ്ഗിംഗ് സേവനത്തിലേക്ക് കണക്റ്റുചെയ്യാനായില്ല.</string>
+    <string name="adb_pairing_requires_multi_window">ദയവായി ആദ്യം സ്പ്ലിറ്റ്-സ്ക്രീൻ (മൾട്ടി-വിൻഡോ) മോഡ് നൽകുക.</string>
+    <string name="adb_error_key_store">വയർലെസ് ഡീബഗ്ഗിംഗിനായി കീ സൃഷ്ടിക്കാൻ കഴിയുന്നില്ല. \nഈ ഉപകരണത്തിലെ കീസ്റ്റോർ സംവിധാനം തകരാറിലായതിനാലാകാം ഇത്.</string>
+    <string name="adb_pair_required">ആദ്യം ജോടിയാക്കൽ ഘട്ടങ്ങളിലൂടെ പോകുക.</string>
+    <string name="adb_pairing_requires_multi_window_reason">ജോടിയാക്കൽ ഡയലോഗ് എല്ലായ്‌പ്പോഴും ദൃശ്യമാകണമെന്ന് സിസ്റ്റം ആവശ്യപ്പെടുന്നു, ഈ ആപ്പും സിസ്റ്റം ഡയലോഗും ഒരേ സമയം ദൃശ്യമാക്കാനുള്ള ഏക മാർഗ്ഗം സ്പ്ലിറ്റ് സ്‌ക്രീൻ മോഡ് ഉപയോഗിച്ചാണ്.</string>
+    <string name="dialog_adb_discovery">വയർലെസ് ഡീബഗ്ഗിംഗ് സേവനങ്ങൾക്കായി തിരയുന്നു</string>
+    <string name="dialog_adb_discovery_message">"ഡെവലപ്പർ ഓപ്‌ഷനുകളിൽ" "വയർലെസ് ഡീബഗ്ഗിംഗ്" ഫീച്ചർ പ്രവർത്തനക്ഷമമാക്കുക. നെറ്റ്‌വർക്ക് മാറുമ്പോൾ "വയർലെസ് ഡീബഗ്ഗിംഗ്" യാന്ത്രികമായി പ്രവർത്തനരഹിതമാകും.
+\n
+\nശ്രദ്ധിക്കുക: ദയവായി "ഡെവലപ്പർ ഓപ്ഷനുകൾ" അല്ലെങ്കിൽ "USB ഡീബഗ്ഗിംഗ്" അപ്രാപ്തമാക്കരുത്, അല്ലാത്തപക്ഷം Shizuku നിർത്തലാക്കും.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">നിങ്ങൾ തിരയുന്നത് തുടരുകയാണെങ്കിൽ, "വയർലെസ് ഡീബഗ്ഗിംഗ്" പ്രവർത്തനരഹിതമാക്കി പ്രവർത്തനക്ഷമമാക്കാൻ ശ്രമിക്കുക.</string>
+    <string name="dialog_adb_pairing_discovery">മാച്ച് മേക്കിംഗ് സേവനങ്ങൾക്കായി തിരയുന്നു</string>
+    <string name="dialog_wireless_adb_not_enabled">വയർലെസ് ഡീബഗ്ഗിംഗ് പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല.
+\nAndroid 11-ന് മുമ്പ്, വയർലെസ് ഡീബഗ്ഗിംഗ് പ്രവർത്തനക്ഷമമാക്കാൻ ഒരു കമ്പ്യൂട്ടർ ബന്ധിപ്പിച്ചിരിക്കണം.</string>
+    <string name="dialog_adb_pairing_message">ജോടിയാക്കൽ ആരംഭിക്കുന്നതിന് ചുവടെയുള്ള ഘട്ടങ്ങൾ പാലിക്കുക: "ഡെവലപ്പർ ഓപ്ഷനുകൾ - വയർലെസ് ഡീബഗ്ഗിംഗ് - ജോടിയാക്കൽ കോഡ് ഉപയോഗിച്ച് ഉപകരണം ജോടിയാക്കുക".
+\n
+\n ജോടിയാക്കൽ പ്രക്രിയ ആരംഭിച്ചുകഴിഞ്ഞാൽ, നിങ്ങൾക്ക് ജോടിയാക്കൽ കോഡ് നൽകാനാകും.</string>
+    <string name="development_settings">ഡെവലപ്പർ ഓപ്ഷനുകൾ</string>
+    <string name="settings_start_on_boot_summary">റൂട്ട് ചെയ്ത ഉപകരണങ്ങൾക്കായി, ബൂട്ടിൽ Shizuku ആരംഭിക്കാവുന്നതാണ്</string>
+    <string name="settings_start_on_boot">ബൂട്ട് ചെയ്യാൻ ശ്രമിക്കുക</string>
+    <string name="permission_warning_template"><![CDATA[<b>%1$s</b>%2$s അനുവദിക്കണോ?]]></string>
+    <string name="grant_dialog_button_allow_always">എപ്പോഴും അനുവദിച്ചിരിക്കുന്നു</string>
+    <string name="grant_dialog_button_deny">നിരസിക്കുക</string>
+    <string name="home_terminal_title">ടെർമിനൽ ആപ്ലിക്കേഷനുകളിൽ Shizuku ഉപയോഗിക്കുക</string>
+    <string name="home_terminal_page_title">ടെർമിനലിൽ ഉപയോഗിക്കുക</string>
+    <string name="home_terminal_description">ടെർമിനൽ ആപ്പിൽ Shizuku വഴി കമാൻഡ് പ്രവർത്തിപ്പിക്കുക</string>
+    <string name="terminal_tutorial_1">ആദ്യം, നിങ്ങൾക്ക് ആവശ്യമുള്ള സ്ഥലത്തേക്ക് ഫയൽ കയറ്റുമതി ചെയ്യുക. നിങ്ങൾ രണ്ട് ഫയലുകൾ കണ്ടെത്തും, %1$s, %2$s.</string>
+    <string name="terminal_tutorial_1_description">തിരഞ്ഞെടുത്ത ഫോൾഡറിൽ അതേ പേരിലുള്ള ഫയലുകൾ നിലവിലുണ്ടെങ്കിൽ, അവ ഇല്ലാതാക്കപ്പെടും. \n\nകയറ്റുമതി പ്രവർത്തനം SAF (സ്റ്റോറേജ് ആക്സസ് ഫ്രെയിംവർക്ക്) ഉപയോഗിക്കുന്നു.</string>
+    <string name="terminal_export_files">കയറ്റുമതി ഫയൽ</string>
+    <string name="terminal_tutorial_2">തുടർന്ന്, %1$s തുറക്കാനും എഡിറ്റുചെയ്യാനും ഏതെങ്കിലും ടെക്സ്റ്റ് എഡിറ്റർ ഉപയോഗിക്കുക.</string>
+    <string name="terminal_tutorial_2_description">ഉദാഹരണത്തിന്, നിങ്ങൾക്ക് %1$s-ൽ Shizuku ഉപയോഗിക്കണമെങ്കിൽ, നിങ്ങൾ %2$s-ന് പകരം %3$s (%4$s എന്നത് %1$s-ൻ്റെ പാക്കേജ് നാമമാണ്).</string>
+    <string name="terminal_tutorial_3">അവസാനമായി, ടെർമിനൽ ആപ്ലിക്കേഷന് ആക്സസ് ചെയ്യാൻ കഴിയുന്ന ഒരു സ്ഥലത്തേക്ക് ഫയൽ നീക്കുന്നതിലൂടെ, Shizuku വഴി കമാൻഡുകൾ പ്രവർത്തിപ്പിക്കാൻ നിങ്ങൾക്ക് %1$s ഉപയോഗിക്കാം.</string>
+    <string name="terminal_tutorial_3_description">ചില നുറുങ്ങുകൾ: %1$s-ന് എക്സിക്യൂട്ട് ചെയ്യാനുള്ള അനുമതി നൽകുക, അത് %2$s-ലേക്ക് ചേർക്കുക, നിങ്ങൾക്ക് %1$s നേരിട്ട് ഉപയോഗിക്കാനാകും.</string>
+    <string name="rish_description"><![CDATA[
+കടന്നുപോകുക%1$s, നിങ്ങൾക്ക് ഏത് ടെർമിനൽ ആപ്ലിക്കേഷനിൽ നിന്നും Shizuku പ്രവർത്തിപ്പിക്കുന്ന ഷെല്ലിലേക്ക് കണക്റ്റുചെയ്യാനും സംവദിക്കാനും കഴിയും.
+<p>ബന്ധപ്പെട്ട%1$sഇത് എങ്ങനെ ഉപയോഗിക്കാം, പ്രമാണം വായിക്കാൻ ക്ലിക്ക് ചെയ്യുക.
+]]></string>
+    <string name="adb_pairing_tutorial_title">നിങ്ങളുടെ ഉപകരണവുമായി Shizuku ജോടിയാക്കുക</string>
+    <string name="adb_pairing_tutorial_content_steps">"ഡെവലപ്പർ ഓപ്ഷനുകൾ - വയർലെസ് ഡീബഗ്ഗിംഗ്" നൽകുക. "കോഡ് ഉപയോഗിച്ച് ഉപകരണം ജോടിയാക്കുക" ടാപ്പുചെയ്യുക, നിങ്ങൾ ഒരു ആറക്ക കോഡ് കാണും.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">ജോടിയാക്കൽ പൂർത്തിയാക്കാൻ അറിയിപ്പിൽ കോഡ് നൽകുക.</string>
+    <string name="adb_pairing_tutorial_content_finish">Shizuku ലേക്ക് മടങ്ങി Shizuku ആരംഭിക്കുക.</string>
+    <string name="notification_channel_adb_pairing">വയർലെസ് ഡീബഗ്ഗിംഗ് ജോടിയാക്കൽ</string>
+    <string name="notification_adb_pairing_input_paring_code">ജോടിയാക്കൽ കോഡ് നൽകുക</string>
+    <string name="notification_adb_pairing_searching_for_service_title">മാച്ച് മേക്കിംഗ് സേവനങ്ങൾക്കായി തിരയുന്നു</string>
+    <string name="notification_adb_pairing_service_found_title">പൊരുത്തപ്പെടുന്ന സേവനം കണ്ടെത്തി</string>
+    <string name="notification_adb_pairing_stop_searching">തിരയൽ നിർത്തുക</string>
+    <string name="notification_adb_pairing_working_title">ജോടിയാക്കൽ പുരോഗമിക്കുന്നു</string>
+    <string name="notification_adb_pairing_succeed_title">ജോടിയാക്കൽ വിജയിച്ചു</string>
+    <string name="notification_adb_pairing_succeed_text">നിങ്ങൾക്ക് ഇപ്പോൾ Shizuku സേവനം ആരംഭിക്കാം.</string>
+    <string name="notification_adb_pairing_failed_title">ജോടിയാക്കൽ പരാജയപ്പെട്ടു</string>
+    <string name="notification_adb_pairing_retry">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">ജോടിയാക്കൽ പ്രക്രിയയ്ക്ക് നിങ്ങൾ Shizuku-ൻ്റെ അറിയിപ്പുകളുമായി സംവദിക്കേണ്ടതുണ്ട്, അറിയിപ്പുകൾ പോസ്റ്റുചെയ്യാൻ Shizuku-നെ അനുവദിക്കുക.</string>
+    <string name="notification_settings">അറിയിപ്പ് ക്രമീകരണങ്ങൾ</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS ഉപയോക്താക്കൾ സിസ്റ്റം ക്രമീകരണങ്ങളിലെ "അറിയിപ്പുകളും സ്റ്റാറ്റസ് ബാർ - അറിയിപ്പ് ഡിസ്പ്ലേ ക്രമീകരണങ്ങളും" എന്നതിൽ നിന്ന് അറിയിപ്പ് ശൈലി "നേറ്റീവ് ശൈലി" ലേക്ക് മാറ്റേണ്ടതുണ്ട്.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">അല്ലെങ്കിൽ, അറിയിപ്പിൽ നിന്ന് ജോടിയാക്കൽ കോഡ് നൽകാൻ നിങ്ങൾക്ക് കഴിഞ്ഞേക്കില്ല.</string>
+    <string name="adb_pairing_tutorial_content_notification">ജോടിയാക്കൽ പൂർത്തിയാക്കാൻ Shizuku-ൽ നിന്നുള്ള അറിയിപ്പ് നിങ്ങളെ സഹായിക്കും.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">"വയർലെസ് ഡീബഗ്ഗിംഗ്" ഓപ്ഷൻ്റെ ഇടതുവശം ക്ലിക്ക് ചെയ്യാവുന്നതാണെന്ന കാര്യം ശ്രദ്ധിക്കുക, അതിൽ ക്ലിക്ക് ചെയ്താൽ ഒരു പുതിയ പേജ് തുറക്കും. വലത് വശത്തുള്ള സ്വിച്ച് ഓൺ ചെയ്യുന്നത് ഒരു തെറ്റാണ്.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[ആൻഡ്രോയിഡ് 11-ന് മുമ്പ്, വയർലെസ് ഡീബഗ്ഗിംഗ് പ്രവർത്തനക്ഷമമാക്കാൻ കമ്പ്യൂട്ടറിലേക്കുള്ള ഒരു കണക്ഷൻ ആവശ്യമായിരുന്നു.]]></string>
+    <string name="home_wireless_adb_view_guide_button">ഘട്ടം ഘട്ടമായുള്ള ഗൈഡ്</string>
+    <string name="adb_pairing_tutorial_content_network">നെറ്റ്‌വർക്ക് അനുമതികളാൽ നിയന്ത്രിക്കപ്പെടുന്ന ലോക്കൽ നെറ്റ്‌വർക്കിലേക്ക് Shizuku-ന് ആക്‌സസ് ആവശ്യമാണ്.</string>
+    <string name="adb_pairing_button_grant_local_network">പ്രാദേശിക നെറ്റ്‌വർക്ക് അനുമതികൾ നൽകുക</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">ആപ്പ് ഫോർഗ്രൗണ്ട് സേവനങ്ങൾ സ്റ്റാൻഡേർഡായി ഉപയോഗിക്കുന്നുണ്ടെങ്കിൽ പോലും, അദൃശ്യമായപ്പോൾ നെറ്റ്‌വർക്ക് ആക്‌സസ് ചെയ്യാൻ ആപ്പുകളെ അനുവദിക്കാത്ത ചില സിസ്റ്റങ്ങളിൽ Shizuku-നുള്ള ബാറ്ററി ഒപ്റ്റിമൈസേഷൻ പ്രവർത്തനരഹിതമാക്കുക.</string>
+    <string name="settings_dynamic_color">ഡൈനാമിക് വർണ്ണ തിരഞ്ഞെടുപ്പ്</string>
+    <string name="home_app_management_empty">ഇതുവരെ അംഗീകൃത ആപ്ലിക്കേഷനുകളൊന്നുമില്ല</string>
+    <string name="home_adb_is_limited_title">നിങ്ങൾ കൂടുതൽ നടപടികൾ കൈക്കൊള്ളേണ്ടതുണ്ട്</string>
+    <string name="home_adb_is_limited_description">നിങ്ങളുടെ ഉപകരണ നിർമ്മാതാവ് ADB അനുമതികൾ നിയന്ത്രിച്ചിരിക്കുന്നു, Shizuku ഉപയോഗിക്കുന്ന ആപ്പുകൾ ശരിയായി പ്രവർത്തിക്കില്ല. \n\nസാധാരണയായി, "ഡെവലപ്പർ ഓപ്‌ഷനുകളിൽ" ചില ഓപ്‌ഷനുകൾ ക്രമീകരിച്ചുകൊണ്ട് ഈ നിയന്ത്രണം നീക്കാവുന്നതാണ്. എങ്ങനെയെന്നറിയാൻ സഹായം വായിക്കുക. \n\nഓപ്പറേഷൻ പ്രാബല്യത്തിൽ വരുന്നതിന് നിങ്ങൾ Shizuku പുനരാരംഭിക്കേണ്ടതുണ്ട്.</string>
+    <string name="about_reference"><![CDATA[ഈ പ്രോജക്റ്റ് <b><a href="%1$s">ഈ പ്രോജക്റ്റ്</a></b> Shizuku-വിൽ വരുത്തിയ മാറ്റങ്ങളെ അടിസ്ഥാനമാക്കിയുള്ളതാണ്]]></string>
+</resources>

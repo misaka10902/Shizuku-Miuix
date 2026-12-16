@@ -20,14 +20,12 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsIgnoringVisibility
-import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +36,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.ButtonColors
@@ -61,8 +60,6 @@ val PageHorizontalPadding: Dp = 12.dp
 
 val CardSpacing: Dp = 12.dp
 
-val LocalSceneBackdrop = androidx.compose.runtime.staticCompositionLocalOf<Backdrop?> { null }
-
 @Composable
 fun bottomBarInset(): Dp =
     WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -83,27 +80,34 @@ fun MiuixPage(
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     content: @Composable (
-        scene: Backdrop,
-        topPadding: Dp,
+        pagePadding: PaddingValues,
         scrollBehavior: ScrollBehavior,
         backdrop: Backdrop,
     ) -> Unit,
 ) {
     val scheme = MiuixTheme.colorScheme
-    val sceneBackdrop = rememberLayerBackdrop(backgroundColor = scheme.surface)
     val backdrop = rememberLayerBackdrop(backgroundColor = scheme.surface)
     val scrollBehavior = MiuixScrollBehavior()
     var barHeightPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
+    val bottomInset = bottomBarInset()
 
-    // 有效 top padding 跟着 scrollBehavior.state.heightOffset 实时变化
-    // heightOffset 从 0（完全展开）变到 -barHeightPx（完全折叠）
-    // → 列表 padding 和标题折叠天然同频
-    val effectiveTopPadding by remember {
+    val effectiveTopPadding = remember(scrollBehavior, density) {
         derivedStateOf {
             val rawHeight = barHeightPx.toFloat() + scrollBehavior.state.heightOffset
             val clamped = rawHeight.coerceAtLeast(0f)
             with(density) { clamped.toDp() }
+        }
+    }
+    val pagePadding = remember(effectiveTopPadding, bottomInset) {
+        object : PaddingValues {
+            override fun calculateLeftPadding(layoutDirection: LayoutDirection): Dp = PageHorizontalPadding
+
+            override fun calculateTopPadding(): Dp = effectiveTopPadding.value + CardSpacing
+
+            override fun calculateRightPadding(layoutDirection: LayoutDirection): Dp = PageHorizontalPadding
+
+            override fun calculateBottomPadding(): Dp = bottomInset + CardSpacing
         }
     }
 
@@ -145,34 +149,17 @@ fun MiuixPage(
             }
         },
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .layerBackdrop(backdrop)
-                    .background(scheme.surface),
-            ) {
-                androidx.compose.runtime.CompositionLocalProvider(
-                    LocalSceneBackdrop provides sceneBackdrop,
-                ) {
-                    content(sceneBackdrop, effectiveTopPadding, scrollBehavior, backdrop)
-                }
-            }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .layerBackdrop(backdrop)
+                .background(scheme.surface),
+        ) {
+            content(pagePadding, scrollBehavior, backdrop)
         }
     }
 }
 
-@Composable
-fun PageListPadding(topPadding: Dp): PaddingValues = PaddingValues(
-    start = PageHorizontalPadding,
-    end = PageHorizontalPadding,
-    top = topPadding + CardSpacing,
-    bottom = bottomBarInset() + CardSpacing,
-)
-
-/**
- * Icon slot of a list row, matching `BasicComponent`: a 24.dp glyph painted with `onBackground`.
- */
 @Composable
 fun CardIcon(
     symbol: VariableSymbol,
@@ -198,21 +185,6 @@ fun CardTitle(text: String, modifier: Modifier = Modifier) {
         color = MiuixTheme.colorScheme.onSurfaceContainer,
         modifier = modifier,
     )
-}
-
-@Composable
-fun CardHeader(
-    symbol: VariableSymbol,
-    title: String,
-    tint: Color = MiuixTheme.colorScheme.onBackground,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        CardIcon(symbol = symbol, tint = tint, modifier = Modifier.padding(end = IconTextGap))
-        CardTitle(text = title, modifier = Modifier.weight(1f))
-    }
 }
 
 @Composable

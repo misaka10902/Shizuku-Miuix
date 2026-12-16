@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Shizuku пайдаланыңыз</string>
+    <string name="permission_description">Қолданбаға Shizuku пайдалану мүмкіндігін береді.</string>
+    <string name="home_status_service_is_running">%1$s іске қосулы</string>
+    <string name="home_status_service_version">%2$s, %1$s нұсқасы</string>
+    <string name="home_status_service_version_update"><![CDATA[%2$s нұсқасы, %1$s<br>%3$s нұсқасына жаңарту үшін қайта бастаңыз]]></string>
+    <string name="home_status_service_not_running">%1$s іске қосылмайды</string>
+    <string name="home_root_button_start">жіберу</string>
+    <string name="home_root_button_restart">Қайтадан қосу</string>
+    <string name="home_root_title"><![CDATA[Түбірленген құрылғыда тікелей іске қосыңыз]]></string>
+    <string name="home_adb_title"><![CDATA[Компьютерде ADB пайдалануды бастаңыз]]></string>
+    <string name="home_adb_description"><![CDATA[Түбірі жоқ құрылғылар үшін телефонды компьютерге қосып, Shizuku іске қосу үшін ADB пайдалануға болады. Құрылғыны қайта іске қосқаннан кейін мұны қайталау қажет болса, <b><a href=\"%1$s\">анықтаманы оқыңыз</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Түбірленген құрылғылар үшін Shizuku қосу үшін төмендегі түймені басуға болады. Бұған қоса, Shizuku жүктеу кезінде автоматты түрде іске қосылуы мүмкін. Егер ол күшіне енбесе, жүйеңіз немесе үшінші тарап құралы Shizuku шектейтінін тексеріңіз. Сіз %s сілтеме жасай аласыз.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">көшіру</string>
+    <string name="home_adb_dialog_view_command_button_send">жіберу</string>
+    <string name="home_adb_button_view_command">Нұсқауларды қарау</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Басқа ескертпелер бар, анықтаманы оқығаныңызға көз жеткізіңіз.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s заманауи Shizuku қолданбасын қолдамайды</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Ескі стиль Shizuku 2019 жылдың наурыз айында ескірген. Оған қоса, бұрынғы Shizuku Android жүйесінің жаңа нұсқаларында жұмыс істемейді. <p>Жаңартуды <b>%1$s</b> әзірлеушісінен сұраңыз.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s бұрынғы Shizuku сұрауда</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> заманауи Shizuku тілін қолдайды, бірақ ол бұрынғы Shizuku сұранысын сұрауда. Бұл Shizuku жұмыс істемейтіндіктен болуы мүмкін, Shizuku қолданбасында тексеріңіз. <p>Ескі стиль Shizuku 2019 жылдың наурыз айында ескірген.]]></string>
+    <string name="home_app_management_title">Қолданбаны басқару</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d қолданба рұқсат етілген]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Shizuku сұраған немесе талап еткен қолданбалар осы жерде пайда болады, рұқсат етілген қолданбаларды басқару үшін түртіңіз</string>
+    <string name="toast_copied_to_clipboard">%s\nбуферге көшірілді.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku ашу</string>
+    <string name="action_about">туралы</string>
+    <string name="about_view_source_code"><![CDATA[Бастапқы кодты %s мекенжайынан қараңыз]]></string>
+    <string name="settings_title">орнату</string>
+    <string name="start_with_root_failed">Қызметті бастау мүмкін емес, себебі түбірлік рұқсаттар берілмеген немесе құрылғыда root жоқ.</string>
+    <string name="notification_channel_service_status">Қызметті іске қосу күйі</string>
+    <string name="notification_service_starting">Shizuku қызметі басталады...</string>
+    <string name="notification_service_start_failed">Shizuku қызметін іске қосу сәтсіз аяқталды.</string>
+    <string name="notification_service_start_no_root">Түбірлік артықшылықтарды сұрау сәтсіз аяқталды.</string>
+    <string name="notification_working">Жұмыста…</string>
+    <string name="settings_language">тіл</string>
+    <string name="settings_user_interface">Интерфейстің сыртқы түрі</string>
+    <string name="settings_startup">жіберу</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB рұқсаттары шектелген</string>
+    <string name="app_management_dialog_adb_is_limited_message">Құрылғы өндірушісі АДБ рұқсаттарын шектеген болуы мүмкін. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Бұл құжатта&lt;/a&gt;&lt;/b&gt; жүйеңізге арналған шешім болуы мүмкін.</string>
+    <string name="home_adb_button_view_help">Анықтаманы оқыңыз</string>
+    <string name="dialog_cannot_open_browser_title">Браузерді іске қосу мүмкін емес</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> алмасу буферіне көшірілді.]]></string>
+    <string name="home_learn_more_title">Түсіну Shizuku</string>
+    <string name="home_learn_more_description">Shizuku көмегімен дамуды үйреніңіз</string>
+    <string name="app_management_item_summary_requires_root">* Түбір Shizuku ретінде орындалуы керек</string>
+    <string name="settings_translation_contributors">Аударма қатысушысы</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Аудармаға қатысу</string>
+    <string name="settings_translation_summary">%s тілін өз тіліңізге аударуға көмектесіңіз</string>
+    <string name="dialog_adb_port">порт нөмірі</string>
+    <string name="adb_pairing">жұп</string>
+    <string name="dialog_adb_pairing_title">Құрылғымен жұптаңыз</string>
+    <string name="dialog_adb_pairing_paring_code">жұптау коды</string>
+    <string name="starter">Бағдарламаны іске қосыңыз</string>
+    <string name="dialog_adb_invalid_port">Порт нөмірі 1-ден 65535-ке дейінгі бүтін сан.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Сымсыз жөндеу арқылы іске қосыңыз]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Android 11 немесе одан жоғары нұсқаларында сымсыз жөндеуді қосуға және Shizuku қолданбасын компьютерге қосылмай-ақ тікелей құрылғыдан іске қосуға болады, алдымен <a href=\"%1$s\">қадамдық нұсқаулықты</a> қараңыз.]]></string>
+    <string name="action_stop">Тоқтау Shizuku</string>
+    <string name="dialog_stop_message">Shizuku Қызмет тоқтатылады.</string>
+    <string name="paring_code_is_wrong">Қате жұптау коды.</string>
+    <string name="cannot_connect_port">Сымсыз жөндеу қызметіне қосылу мүмкін емес.</string>
+    <string name="adb_pairing_requires_multi_window">Алдымен бөлінген экран (көп терезе) режимін енгізіңіз.</string>
+    <string name="adb_error_key_store">Сымсыз жөндеу үшін кілтті жасау мүмкін емес. \nБұл құрылғыдағы KeyStore механизмі бұзылғандықтан болуы мүмкін.</string>
+    <string name="adb_pair_required">Алдымен жұптастыру қадамдарын орындаңыз.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Жүйе жұптастыру диалогының барлық уақытта көрінуін талап етеді және бөлінген экран режимін пайдалану - бұл қолданбаны да, жүйе диалогын бір уақытта көрінетін етудің жалғыз жолы.</string>
+    <string name="dialog_adb_discovery">Сымсыз жөндеу қызметтерін іздеу</string>
+    <string name="dialog_adb_discovery_message">«Әзірлеуші ​​параметрлерінде» «Сымсыз жөндеу» мүмкіндігін қосыңыз. Желі өзгерген кезде "Сымсыз жөндеу" автоматты түрде өшіріледі.
+\n
+\nЕскертпе: "Әзірлеуші параметрлері" немесе "USB жөндеуді" өшірмеңіз, әйтпесе Shizuku тоқтатылады.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Іздеуді жалғастырсаңыз, «Сымсыз жөндеуді» өшіріп, қосып көріңіз.</string>
+    <string name="dialog_adb_pairing_discovery">Сәйкестік қызметтерін іздеу</string>
+    <string name="dialog_wireless_adb_not_enabled">Сымсыз жөндеу қосылмаған.
+\nСымсыз жөндеуді қосу үшін Android 11 жүйесіне дейін компьютер қосылған болуы керек екенін ескеріңіз.</string>
+    <string name="dialog_adb_pairing_message">Жұптастыруды бастау үшін төмендегі қадамдарды орындаңыз: "Әзірлеуші ​​опциялары - Сымсыз жөндеу - Жұптастыру кодын пайдаланып құрылғыны жұптау".
+\n
+\nЖұптастыру процесі басталғаннан кейін сіз жұптау кодын енгізе аласыз.</string>
+    <string name="development_settings">Әзірлеуші ​​опциялары</string>
+    <string name="settings_start_on_boot_summary">Түбірленген құрылғылар үшін Shizuku жүктеу кезінде іске қосылуы мүмкін</string>
+    <string name="settings_start_on_boot">Жүктеп көріңіз</string>
+    <string name="permission_warning_template"><![CDATA[<b>%1$s</b>%2$s рұқсат беру керек пе?]]></string>
+    <string name="grant_dialog_button_allow_always">әрқашан рұқсат етіледі</string>
+    <string name="grant_dialog_button_deny">бас тарту</string>
+    <string name="home_terminal_title">Терминал қолданбасында Shizuku пайдалану</string>
+    <string name="home_terminal_page_title">Терминалда қолданыңыз</string>
+    <string name="home_terminal_description">Терминал қолданбасында Shizuku арқылы пәрмендерді іске қосыңыз</string>
+    <string name="terminal_tutorial_1">Алдымен файлды қалаған кез келген орынға экспорттаңыз. Сіз екі файлды табасыз, %1$s және %2$s.</string>
+    <string name="terminal_tutorial_1_description">Таңдалған қалтада аты бірдей файлдар бұрыннан бар болса, олар жойылады. \n\nЭкспорттау функциясы SAF (Storage Access Framework) пайдаланады.</string>
+    <string name="terminal_export_files">Файлды экспорттау</string>
+    <string name="terminal_tutorial_2">Содан кейін %1$s файлын ашу және өңдеу үшін кез келген мәтін өңдегішін пайдаланыңыз.</string>
+    <string name="terminal_tutorial_2_description">Мысалы, %1$s ішінде Shizuku пайдаланғыңыз келсе, %2$s-ді %3$s-мен ауыстыруыңыз керек (%4$s — %1$s бумасының атауы).</string>
+    <string name="terminal_tutorial_3">Соңында, файлды Терминал қолданбасы оған қол жеткізе алатын орынға жылжыту арқылы Shizuku арқылы пәрмендерді орындау үшін %1$s пайдалана аласыз.</string>
+    <string name="terminal_tutorial_3_description">Кейбір кеңестер: %1$s үшін орындауға рұқсат беріңіз және оны %2$s ішіне қосыңыз, сонда %1$s тікелей пайдалана аласыз.</string>
+    <string name="rish_description"><![CDATA[
+өту%1$s, кез келген терминал қолданбасынан Shizuku басқаратын қабықшаға қосылып, онымен әрекеттесе аласыз.
+<p>байланысты%1$sОны қалай пайдалану керек, құжатты оқу үшін басыңыз.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Құрылғыңызбен Shizuku жұптаңыз</string>
+    <string name="adb_pairing_tutorial_content_steps">«Әзірлеуші ​​опциялары - сымсыз жөндеу» тармағын енгізіңіз. «Құрылғыны кодпен жұптау» түймесін түртіңіз, сонда сіз алты таңбалы кодты көресіз.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Жұптастыруды аяқтау үшін хабарландырудағы кодты енгізіңіз.</string>
+    <string name="adb_pairing_tutorial_content_finish">Shizuku күйіне оралып, Shizuku бастаңыз.</string>
+    <string name="notification_channel_adb_pairing">Сымсыз жөндеу жұптауы</string>
+    <string name="notification_adb_pairing_input_paring_code">Жұптау кодын енгізіңіз</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Сәйкестік қызметтерін іздеу</string>
+    <string name="notification_adb_pairing_service_found_title">Сәйкес қызмет табылды</string>
+    <string name="notification_adb_pairing_stop_searching">Іздеуді тоқтату</string>
+    <string name="notification_adb_pairing_working_title">Жұптау жүріп жатыр</string>
+    <string name="notification_adb_pairing_succeed_title">Жұптау сәтті</string>
+    <string name="notification_adb_pairing_succeed_text">Енді Shizuku қызметін бастауға болады.</string>
+    <string name="notification_adb_pairing_failed_title">Жұптау сәтсіз аяқталды</string>
+    <string name="notification_adb_pairing_retry">Қайтадан байқап көріңіз</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Жұптастыру процесі Shizuku хабарландыруларымен әрекеттесуді талап етеді, Shizuku хабарландыруларды жариялауға рұқсат беріңіз.</string>
+    <string name="notification_settings">Хабарландыру параметрлері</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS пайдаланушылары жүйе параметрлеріндегі «Хабарландырулар және күй жолағы - Хабарландыруларды көрсету параметрлері» ішінен хабарландыру мәнерін «туған стильге» ауыстыруы керек.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Әйтпесе, хабарландырудан жұптастыру кодын енгізе алмауыңыз мүмкін.</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku хабарландыруы жұптастыруды аяқтауға көмектеседі.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">«Сымсыз жөндеу» опциясының сол жағын басуға болатынын ескеріңіз, оны басу жаңа бетті ашады. Оң жақтағы қосқышты қосу - қате.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 нұсқасына дейін сымсыз жөндеуді қосу үшін компьютерге қосылу қажет болды.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Қадамдық нұсқаулық</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku желі рұқсаттарымен басқарылатын жергілікті желіге кіруді талап етеді.</string>
+    <string name="adb_pairing_button_grant_local_network">Жергілікті желі рұқсаттарын беріңіз</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Кейбір жүйелерде Shizuku үшін батареяны оңтайландыруды өшіріңіз, тіпті қолданба стандартты түрде алдыңғы қызметтерді пайдаланса да, қолданбаларға көрінбейтін кезде желіге кіруге рұқсат бермейді.</string>
+    <string name="settings_dynamic_color">Динамикалық түсті таңдау</string>
+    <string name="home_app_management_empty">Әзірге рұқсат етілген қолданбалар жоқ</string>
+    <string name="home_adb_is_limited_title">Сізге қосымша қадамдар жасау керек</string>
+    <string name="home_adb_is_limited_description">Құрылғы өндірушісі ADB рұқсаттарын шектеді және Shizuku пайдаланатын қолданбалар дұрыс жұмыс істемейді. \n\nӘдетте бұл шектеуді "Әзірлеуші ​​параметрлеріндегі" кейбір опцияларды реттеу арқылы алып тастауға болады. Қалай білу үшін анықтаманы оқыңыз. \n\nОперация күшіне енуі үшін Shizuku бағдарламасын қайта іске қосу қажет болуы мүмкін.</string>
+    <string name="about_reference"><![CDATA[Бұл жоба Shizuku жүйесіндегі <b><a href="%1$s">осы жоба</a></b> жасаған өзгерістерге негізделген]]></string>
+</resources>

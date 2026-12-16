@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Use Shizuku</string>
+    <string name="permission_description">Allows the app to use Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s is running</string>
+    <string name="home_status_service_version">Version %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Version %2$s, %1$s<br>Start again to upgrade to version %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s is not running</string>
+    <string name="home_root_button_start">start up</string>
+    <string name="home_root_button_restart">Restart</string>
+    <string name="home_root_title"><![CDATA[Launch directly on a rooted device]]></string>
+    <string name="home_adb_title"><![CDATA[Start using ADB on your computer]]></string>
+    <string name="home_adb_description"><![CDATA[For devices without root, you can connect the phone to the computer and use ADB to start Shizuku. If you need to do it again after restarting the device, please <b><a href=\"%1$s\">read the help</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[For rooted devices, you can click the button below to start Shizuku directly. In addition, Shizuku can start automatically when booting. If it does not take effect, please check whether your system or third-party tools restrict Shizuku. You can refer to %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">copy</string>
+    <string name="home_adb_dialog_view_command_button_send">send</string>
+    <string name="home_adb_button_view_command">View instructions</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* There are some other notes, please make sure you read the help.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s does not support modern Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[The old Shizuku was deprecated in March 2019. Additionally, the old Shizuku won’t work on newer versions of Android. <p>Please ask the developer of <b>%1$s</b> for an update.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s is requesting Old Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> supports modern Shizuku, but it is requesting old Shizuku. This may be because Shizuku is not running, please check within the Shizuku app. <p>Old Shizuku was deprecated in March 2019.]]></string>
+    <string name="home_app_management_title">Application management</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d apps authorized]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Apps that have requested or claimed Shizuku will appear here, tap to manage authorized apps</string>
+    <string name="toast_copied_to_clipboard">%s\nhas been copied to the clipboard.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Open Shizuku</string>
+    <string name="action_about">about</string>
+    <string name="about_view_source_code"><![CDATA[View source code at %s]]></string>
+    <string name="settings_title">set up</string>
+    <string name="start_with_root_failed">The service cannot be started because root permissions have not been granted or the device does not have root.</string>
+    <string name="notification_channel_service_status">Service startup status</string>
+    <string name="notification_service_starting">Shizuku service is starting...</string>
+    <string name="notification_service_start_failed">Failed to start Shizuku service.</string>
+    <string name="notification_service_start_no_root">Request for root privileges failed.</string>
+    <string name="notification_working">At work…</string>
+    <string name="settings_language">language</string>
+    <string name="settings_user_interface">Interface appearance</string>
+    <string name="settings_startup">start up</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB permissions restricted</string>
+    <string name="app_management_dialog_adb_is_limited_message">It\'s most likely that your device manufacturer has restricted ADB\'s permissions. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;This document&lt;/a&gt;&lt;/b&gt; may have a solution for your system.</string>
+    <string name="home_adb_button_view_help">Read help</string>
+    <string name="dialog_cannot_open_browser_title">Unable to start browser</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> has been copied to the clipboard.]]></string>
+    <string name="home_learn_more_title">Get to know Shizuku</string>
+    <string name="home_learn_more_description">Learn how to develop with Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku needs to be executed as root</string>
+    <string name="settings_translation_contributors">Translation Contributor</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Participate in translation</string>
+    <string name="settings_translation_summary">Help us translate %s into your language</string>
+    <string name="dialog_adb_port">port number</string>
+    <string name="adb_pairing">pair</string>
+    <string name="dialog_adb_pairing_title">Pair with device</string>
+    <string name="dialog_adb_pairing_paring_code">pairing code</string>
+    <string name="starter">Start the program</string>
+    <string name="dialog_adb_invalid_port">The port number is an integer from 1 to 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Launch via wireless debugging]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[On Android 11 or higher, you can enable wireless debugging and launch Shizuku directly from your device without connecting to a computer, first check out the <a href=\"%1$s\">step-by-step guide</a>.]]></string>
+    <string name="action_stop">Stop Shizuku</string>
+    <string name="dialog_stop_message">Shizuku service will be stopped.</string>
+    <string name="paring_code_is_wrong">Wrong pairing code.</string>
+    <string name="cannot_connect_port">Unable to connect to wireless debugging service.</string>
+    <string name="adb_pairing_requires_multi_window">Please enter split-screen (multi-window) mode first.</string>
+    <string name="adb_error_key_store">Unable to generate key for wireless debugging. \nThis may be because the KeyStore mechanism on this device is broken.</string>
+    <string name="adb_pair_required">Please go through the pairing steps first.</string>
+    <string name="adb_pairing_requires_multi_window_reason">The system requires that the pairing dialog be visible at all times, and using split-screen mode is the only way to make both this app and the system dialog visible at the same time.</string>
+    <string name="dialog_adb_discovery">Searching for wireless debugging services</string>
+    <string name="dialog_adb_discovery_message">Please enable the "Wireless Debugging" feature in "Developer Options". "Wireless Debugging" is automatically disabled when the network changes.
+\n
+\nNote: Please do not disable "Developer Options" or "USB Debugging", otherwise Shizuku will be stopped.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">If you keep searching, try disabling and enabling "Wireless Debugging".</string>
+    <string name="dialog_adb_pairing_discovery">Searching for matchmaking services</string>
+    <string name="dialog_wireless_adb_not_enabled">Wireless debugging is not enabled.
+\nPlease note that before Android 11, a computer must be connected to enable wireless debugging.</string>
+    <string name="dialog_adb_pairing_message">Please follow the steps below to start pairing: "Developer Options - Wireless Debugging - Pair Device Using Pairing Code".
+\n
+\nOnce the pairing process begins, you will be able to enter the pairing code.</string>
+    <string name="development_settings">Developer options</string>
+    <string name="settings_start_on_boot_summary">For rooted devices, Shizuku can be started at boot</string>
+    <string name="settings_start_on_boot">Try to boot</string>
+    <string name="permission_warning_template"><![CDATA[Allow <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">always allowed</string>
+    <string name="grant_dialog_button_deny">reject</string>
+    <string name="home_terminal_title">Using Shizuku in a terminal app</string>
+    <string name="home_terminal_page_title">Use in terminal</string>
+    <string name="home_terminal_description">Run commands via Shizuku in the Terminal app</string>
+    <string name="terminal_tutorial_1">First, export the file to any location you want. You will find two files, %1$s and %2$s.</string>
+    <string name="terminal_tutorial_1_description">If files with the same name already exist in the selected folder, they will be deleted. \n\nThe export function uses SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Export file</string>
+    <string name="terminal_tutorial_2">Then, use any text editor to open and edit %1$s.</string>
+    <string name="terminal_tutorial_2_description">For example, if you want to use Shizuku in %1$s, you should replace %2$s with %3$s (%4$s is the package name of %1$s).</string>
+    <string name="terminal_tutorial_3">Finally, by moving the file to a location where the Terminal application can access it, you can use %1$s to run commands through Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Some tips: Grant execute permission to %1$s and add it to %2$s and you will be able to use %1$s directly.</string>
+    <string name="rish_description"><![CDATA[
+pass%1$s, you can connect to and interact with the shell run by Shizuku from any terminal application.
+<p>related%1$sHow to use it, click to read the document.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Pair Shizuku with your device</string>
+    <string name="adb_pairing_tutorial_content_steps">Enter "Developer Options - Wireless Debugging". Tap "Pair device with code" and you\'ll see a six-digit code.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Enter the code in the notification to complete pairing.</string>
+    <string name="adb_pairing_tutorial_content_finish">Return to Shizuku and activate Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Wireless debugging pairing</string>
+    <string name="notification_adb_pairing_input_paring_code">Enter pairing code</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Searching for matchmaking services</string>
+    <string name="notification_adb_pairing_service_found_title">Matching service found</string>
+    <string name="notification_adb_pairing_stop_searching">Stop search</string>
+    <string name="notification_adb_pairing_working_title">Pairing in progress</string>
+    <string name="notification_adb_pairing_succeed_title">Pairing successful</string>
+    <string name="notification_adb_pairing_succeed_text">You can now start the Shizuku service.</string>
+    <string name="notification_adb_pairing_failed_title">Pairing failed</string>
+    <string name="notification_adb_pairing_retry">Try again</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">The pairing process requires you to interact with Shizuku\'s notifications, please allow Shizuku to post notifications.</string>
+    <string name="notification_settings">Notification settings</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS users need to switch the notification style to "native style" from "Notifications and Status Bar - Notification Display Settings" in the system settings.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Otherwise, you may not be able to enter the pairing code from the notification.</string>
+    <string name="adb_pairing_tutorial_content_notification">A notification from Shizuku will help you complete the pairing.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Note that the left side of the "Wireless Debugging" option is clickable, clicking on it will open a new page. Just turning on the switch on the right is a mistake.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Prior to Android 11, a connection to a computer was required to enable wireless debugging.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Step-by-step guide</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku requires access to the local network, which is controlled by network permissions.</string>
+    <string name="adb_pairing_button_grant_local_network">Grant local network permissions</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Disable Battery Optimization for Shizuku on some systems that do not allow apps to access the network when invisible, even if the app is using foreground services as standard.</string>
+    <string name="settings_dynamic_color">Dynamic color selection</string>
+    <string name="home_app_management_empty">No authorized applications yet</string>
+    <string name="home_adb_is_limited_title">You need to take additional steps</string>
+    <string name="home_adb_is_limited_description">Your device manufacturer has restricted ADB permissions and apps using Shizuku will not work properly. \n\nUsually, this restriction can be lifted by adjusting some options in "Developer Options". Please read the help to learn how. \n\nYou may need to restart Shizuku for the operation to take effect.</string>
+    <string name="about_reference"><![CDATA[This project references the changes to Shizuku made by <b><a href="%1$s">this project</a></b>]]></string>
+</resources>

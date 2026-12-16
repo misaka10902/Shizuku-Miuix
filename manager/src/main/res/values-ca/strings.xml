@@ -1,5 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="dialog_adb_discovery_message">Activeu \"Depuració sense fil\" a \"Opcions de desenvolupador\". La \"depuració sense fil\" es desactiva automàticament quan canvia la xarxa.
+<resources>
+    <string name="permission_label">Utilitza Shizuku</string>
+    <string name="permission_description">Permet que l\'aplicació utilitzi Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s s\'està executant</string>
+    <string name="home_status_service_version">Versió %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Versió %2$s, %1$s<br>Comenceu de nou per actualitzar a la versió %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s no s\'està executant</string>
+    <string name="home_root_button_start">posar en marxa</string>
+    <string name="home_root_button_restart">Reinicieu</string>
+    <string name="home_root_title"><![CDATA[Inicieu directament en un dispositiu arrelat]]></string>
+    <string name="home_adb_title"><![CDATA[Comenceu a utilitzar ADB al vostre ordinador]]></string>
+    <string name="home_adb_description"><![CDATA[Per als dispositius sense root, podeu connectar el telèfon a l\'ordinador i utilitzar ADB per iniciar Shizuku. Si heu de tornar a fer-ho després de reiniciar el dispositiu, <b><a href=\"%1$s\">llegiu l\'ajuda</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Per als dispositius arrelats, podeu fer clic al botó següent per iniciar Shizuku directament. A més, Shizuku es pot iniciar automàticament en arrencar. Si no surt efectiu, comproveu si el vostre sistema o les eines de tercers restringeixen Shizuku. Podeu fer referència a %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Còpia</string>
+    <string name="home_adb_dialog_view_command_button_send">Enviar</string>
+    <string name="home_adb_button_view_command">Veure comanda</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Hi ha altres notes, si us plau, assegureu-vos de llegir l\'ajuda.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s no és compatible amb Shizuku modern</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[L\'antic Shizuku va quedar obsolet el març de 2019. A més, l\'antic Shizuku no funcionarà a les versions més noves d\'Android. <p>Demaneu una actualització al desenvolupador de <b>%1$s</b>.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s està sol·licitant Old Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> admet Shizuku modern, però sol·licita Shizuku antic. Això pot ser perquè Shizuku no s\'està executant, comproveu-ho a l\'aplicació Shizuku. <p>L\'antic Shizuku va quedar obsolet el març de 2019.]]></string>
+    <string name="home_app_management_title">Gestió d\'aplicacions</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d aplicacions autoritzades]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Les aplicacions que hagin sol·licitat o reclamat Shizuku apareixeran aquí, toqueu per gestionar les aplicacions autoritzades</string>
+    <string name="toast_copied_to_clipboard">%s\ns\'ha copiat al porta-retalls.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Obre Shizuku</string>
+    <string name="action_about">sobre</string>
+    <string name="about_view_source_code"><![CDATA[Veure el codi font a %s]]></string>
+    <string name="settings_title">configurar</string>
+    <string name="start_with_root_failed">El servei no es pot iniciar perquè no s\'han concedit permisos d\'arrel o el dispositiu no té root.</string>
+    <string name="notification_channel_service_status">Estat d\'inici del servei</string>
+    <string name="notification_service_starting">El servei Shizuku comença...</string>
+    <string name="notification_service_start_failed">No s\'ha pogut iniciar el servei Shizuku.</string>
+    <string name="notification_service_start_no_root">La sol·licitud de privilegis d\'arrel ha fallat.</string>
+    <string name="notification_working">A la feina…</string>
+    <string name="settings_language">llengua</string>
+    <string name="settings_user_interface">Aspecte de la interfície</string>
+    <string name="settings_startup">posar en marxa</string>
+    <string name="app_management_dialog_adb_is_limited_title">Permisos ADB restringits</string>
+    <string name="app_management_dialog_adb_is_limited_message">El més probable és que el fabricant del vostre dispositiu hagi restringit els permisos d\'ADB. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Aquest document&lt;/a&gt;&lt;/b&gt; pot tenir una solució per al vostre sistema.</string>
+    <string name="home_adb_button_view_help">Llegeix l\'ajuda</string>
+    <string name="dialog_cannot_open_browser_title">No es pot iniciar el navegador</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> s\'ha copiat al porta-retalls.]]></string>
+    <string name="home_learn_more_title">Coneix Shizuku</string>
+    <string name="home_learn_more_description">Aprèn a desenvolupar-te amb Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku s\'ha d\'executar com a root</string>
+    <string name="settings_translation_contributors">Col·laborador de traducció</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">Participar en la traducció</string>
+    <string name="settings_translation_summary">Ajuda\'ns a traduir %s al teu idioma</string>
+    <string name="dialog_adb_port">número de port</string>
+    <string name="adb_pairing">Maridatge</string>
+    <string name="dialog_adb_pairing_title">Vincula amb el dispositiu</string>
+    <string name="dialog_adb_pairing_paring_code">Codi d\'aparellament</string>
+    <string name="starter">Inicieu el programa</string>
+    <string name="dialog_adb_invalid_port">El port és un nombre enter que va de l\'1 al 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Comenceu mitjançant la depuració sense fil]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[A Android 11 o superior, podeu activar la depuració sense fil i iniciar Shizuku directament des del vostre dispositiu sense connectar-vos a un ordinador; primer consulteu la <a href=\"%1$s\">guia pas a pas</a>.]]></string>
+    <string name="action_stop">Atura Shizuku</string>
+    <string name="dialog_stop_message">El servei Shizuku s\'aturarà.</string>
+    <string name="paring_code_is_wrong">El codi de vinculació és incorrecte.</string>
+    <string name="cannot_connect_port">No es pot connectar al servei de depuració sense fil.</string>
+    <string name="adb_pairing_requires_multi_window">Introduïu primer el mode de pantalla dividida (multifinestra).</string>
+    <string name="adb_error_key_store">No es pot generar la clau per a la depuració sense fil. \nAixò pot ser perquè el mecanisme KeyStore d\'aquest dispositiu està trencat.</string>
+    <string name="adb_pair_required">Si us plau, seguiu primer els passos de vinculació.</string>
+    <string name="adb_pairing_requires_multi_window_reason">El sistema requereix que el diàleg de vinculació sigui visible en tot moment, i l\'ús del mode de pantalla dividida és l\'única manera de fer que aquesta aplicació i el diàleg del sistema siguin visibles alhora.</string>
+    <string name="dialog_adb_discovery">Cercant servei de depuració sense fil</string>
+    <string name="dialog_adb_discovery_message">Activeu \"Depuració sense fil\" a \"Opcions de desenvolupador\". La \"depuració sense fil\" es desactiva automàticament quan canvia la xarxa.
 \n
-\nTingueu en compte que no desactiveu les \"Opcions de desenvolupador\" ni la \"depuració USB\", o Shizuku s\'aturarà.</string> <string name="home_wireless_adb_description_pre_11">Abans d\'Android 11, cal connectar-se a un ordinador per habilitar la depuració sense fil.</string> <string name="dialog_requesting_legacy_button_open_shizuku">Obre Shizuku</string> <string name="paring_code_is_wrong">El codi de vinculació és incorrecte.</string> <string name="dialog_adb_pairing_paring_code">Codi d\'aparellament</string> <string name="dialog_adb_pairing_discovery">S\'està buscant el servei d\'aparellament</string> <string name="dialog_adb_pairing_title">Vincula amb el dispositiu</string> <string name="adb_pairing">Maridatge</string> <string name="dialog_adb_invalid_port">El port és un nombre enter que va de l\'1 al 65535.</string> <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Si us plau, proveu de desactivar i activar \"Depuració sense fil\" si continua cercant.</string> <string name="dialog_adb_discovery">Cercant servei de depuració sense fil</string> <string name="home_wireless_adb_view_guide_button">Guia pas a pas</string> <string name="home_wireless_adb_title">Comenceu mitjançant la depuració sense fil</string> <string name="home_adb_dialog_view_command_button_send">Enviar</string> <string name="home_adb_dialog_view_command_copy_button">Còpia</string> <string name="home_adb_button_view_command">Veure comanda</string> <string name="home_adb_button_view_help">Llegeix l\'ajuda</string> <string name="home_adb_title">Comenceu connectant-vos a un ordinador</string>
+\nTingueu en compte que no desactiveu les \"Opcions de desenvolupador\" ni la \"depuració USB\", o Shizuku s\'aturarà.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Si us plau, proveu de desactivar i activar \"Depuració sense fil\" si continua cercant.</string>
+    <string name="dialog_adb_pairing_discovery">S\'està buscant el servei d\'aparellament</string>
+    <string name="dialog_wireless_adb_not_enabled">La depuració sense fils no està activada.
+\nTingues en compte que abans d\'Android 11, s\'ha de connectar un ordinador per habilitar la depuració sense fil.</string>
+    <string name="dialog_adb_pairing_message">Si us plau, seguiu els passos següents per començar a vincular: "Opcions de desenvolupador - Depuració sense fils - Vincula el dispositiu mitjançant el codi de vinculació".
+\n
+\nUn cop comenci el procés d\'aparellament, podreu introduir el codi d\'aparellament.</string>
+    <string name="development_settings">Opcions de desenvolupador</string>
+    <string name="settings_start_on_boot_summary">Per als dispositius arrelats, Shizuku es pot iniciar a l\'arrencada</string>
+    <string name="settings_start_on_boot">Intenta arrencar</string>
+    <string name="permission_warning_template"><![CDATA[Vols permetre <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">sempre permès</string>
+    <string name="grant_dialog_button_deny">rebutjar</string>
+    <string name="home_terminal_title">Ús de Shizuku en una aplicació de terminal</string>
+    <string name="home_terminal_page_title">Ús al terminal</string>
+    <string name="home_terminal_description">Executeu ordres mitjançant Shizuku a l\'aplicació Terminal</string>
+    <string name="terminal_tutorial_1">Primer, exporteu el fitxer a qualsevol ubicació que vulgueu. Trobareu dos fitxers, %1$s i %2$s.</string>
+    <string name="terminal_tutorial_1_description">Si ja existeixen fitxers amb el mateix nom a la carpeta seleccionada, se suprimiran. \n\nLa funció d\'exportació utilitza SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Exportar fitxer</string>
+    <string name="terminal_tutorial_2">A continuació, utilitzeu qualsevol editor de text per obrir i editar %1$s.</string>
+    <string name="terminal_tutorial_2_description">Per exemple, si voleu utilitzar Shizuku a %1$s, hauríeu de substituir %2$s per %3$s (%4$s és el nom del paquet de %1$s).</string>
+    <string name="terminal_tutorial_3">Finalment, movent el fitxer a una ubicació on l\'aplicació Terminal hi pugui accedir, podeu utilitzar %1$s per executar ordres a través de Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Alguns consells: concediu permís d\'execució a %1$s i afegiu-lo a %2$s i podreu utilitzar %1$s directament.</string>
+    <string name="rish_description"><![CDATA[
+passar%1$s, podeu connectar-vos i interactuar amb l\'intèrpret d\'ordres executat per Shizuku des de qualsevol aplicació de terminal.
+<p>relacionats%1$sCom utilitzar-lo, feu clic per llegir el document.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Vincula Shizuku amb el teu dispositiu</string>
+    <string name="adb_pairing_tutorial_content_steps">Introduïu "Opcions de desenvolupador - Depuració sense fil". Toqueu "Combina el dispositiu amb el codi" i veureu un codi de sis dígits.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Introduïu el codi a la notificació per completar l\'aparellament.</string>
+    <string name="adb_pairing_tutorial_content_finish">Torna a Shizuku i activa Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Parellament de depuració sense fil</string>
+    <string name="notification_adb_pairing_input_paring_code">Introduïu el codi de vinculació</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Cercant serveis de matchmaking</string>
+    <string name="notification_adb_pairing_service_found_title">S\'ha trobat un servei coincident</string>
+    <string name="notification_adb_pairing_stop_searching">Atura la cerca</string>
+    <string name="notification_adb_pairing_working_title">Parellament en curs</string>
+    <string name="notification_adb_pairing_succeed_title">Maridatge reeixit</string>
+    <string name="notification_adb_pairing_succeed_text">Ara podeu iniciar el servei Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">S\'ha produït un error en l\'aparellament</string>
+    <string name="notification_adb_pairing_retry">Torna-ho a provar</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">El procés de vinculació requereix que interactueu amb les notificacions de Shizuku; si us plau, permeteu que Shizuku publiqui notificacions.</string>
+    <string name="notification_settings">Configuració de notificacions</string>
+    <string name="adb_pairing_tutorial_content_miui">Els usuaris de Xiaomi HyperOS han de canviar l\'estil de notificació a "estil natiu" des de "Notificacions i barra d\'estat - Configuració de visualització de notificacions" a la configuració del sistema.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">En cas contrari, és possible que no pugueu introduir el codi de vinculació de la notificació.</string>
+    <string name="adb_pairing_tutorial_content_notification">Una notificació de Shizuku us ajudarà a completar l\'aparellament.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Tingueu en compte que el costat esquerre de l\'opció "Depuració sense fil" es pot fer clic, fent clic a sobre s\'obrirà una pàgina nova. Només encendre l\'interruptor de la dreta és un error.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Abans d\'Android 11, cal connectar-se a un ordinador per habilitar la depuració sense fil.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Guia pas a pas</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku requereix accés a la xarxa local, que està controlada per permisos de xarxa.</string>
+    <string name="adb_pairing_button_grant_local_network">Concediu permisos de xarxa local</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Desactiveu l\'optimització de la bateria per a Shizuku en alguns sistemes que no permeten que les aplicacions accedeixin a la xarxa quan són invisibles, fins i tot si l\'aplicació utilitza serveis en primer pla com a estàndard.</string>
+    <string name="settings_dynamic_color">Selecció de colors dinàmica</string>
+    <string name="home_app_management_empty">Encara no hi ha aplicacions autoritzades</string>
+    <string name="home_adb_is_limited_title">Cal fer passos addicionals</string>
+    <string name="home_adb_is_limited_description">El fabricant del vostre dispositiu ha restringit els permisos ADB i les aplicacions que utilitzen Shizuku no funcionaran correctament. \n\nEn general, aquesta restricció es pot aixecar ajustant algunes opcions a "Opcions de desenvolupador". Si us plau, llegiu l\'ajuda per saber com. \n\nPotser haureu de reiniciar Shizuku perquè l\'operació tingui efecte.</string>
+    <string name="about_reference"><![CDATA[Aquest projecte fa referència als canvis fets a Shizuku per <b><a href="%1$s">aquest projecte</a></b>]]></string>
 </resources>

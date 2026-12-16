@@ -1,3 +1,129 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<resources> <string name="home_wireless_adb_title">Iniciar desde depuración inalámbrica</string> <string name="home_adb_dialog_view_command_button_send">Enviar</string> <string name="home_adb_dialog_view_command_copy_button">Copiar</string> <string name="home_adb_dialog_view_command_message">&lt;font face=monospace&gt;%1$s&lt;/font&gt;&lt;br&gt;&lt;br&gt;* Esto tiene otras consideraciones, por favor confirme que ha leído la información de ayuda primero.</string> <string name="home_adb_button_view_help">Ver ayuda</string> <string name="home_adb_button_view_command">Ver comando</string> <string name="home_adb_description">Para dispositivos sin root, usted necesita ADB para ejecutar Shizuku (requiere una conexión a un ordenador). Este proceso se debe repetir cada vez que el dispositivo sea reiniciando. &lt;b&gt;&lt;a href=\"%1$s\"&gt;obtener más ayuda&lt;/a&gt;&lt;/b&gt;.</string> <string name="home_status_service_version">Versión %2$s, %1$s</string> <string name="home_status_service_not_running">%1$s no está activo</string> <string name="home_status_service_is_running">%1$s está activo</string> <string name="dialog_requesting_legacy_button_open_shizuku">Abrir Shizuku</string> <string name="action_about">Acerca de</string> <string name="development_settings">Opciones de desarrollador</string> <string name="adb_pairing_requires_multi_window_reason">El sistema requiere que el cuadro de diálogo de emparejamiento esté siempre visible, el uso del modo de pantalla dividida es la única forma de permitir que esta aplicación y el cuadro de diálogo del sistema estén visibles al mismo tiempo.</string> <string name="adb_pairing_requires_multi_window">Ingrese primero al modo de pantalla dividida (ventanas múltiples).</string> <string name="dialog_adb_invalid_port">El puerto es un número entero comprendido entre 1 y 65535.</string> <string name="dialog_adb_port">Puerto</string> <string name="dialog_adb_discovery">Buscando servicio de depuración inalámbrica</string> <string name="home_adb_title">Empiece por conectarse a su computador</string> <string name="translation_contributors">—Peter Cuevas</string> <string name="home_status_service_version_update">Versión %2$s, %1$s&lt;br&gt;Reinicie para actualizar a la versión %3$s</string>
+<resources>
+    <string name="permission_label">Usa Shizuku</string>
+    <string name="permission_description">Permite que la aplicación use Shizuku.</string>
+    <string name="home_status_service_is_running">%1$s está activo</string>
+    <string name="home_status_service_version">Versión %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[Versión %2$s, %1$s<br>Reinicie para actualizar a la versión %3$s]]></string>
+    <string name="home_status_service_not_running">%1$s no está activo</string>
+    <string name="home_root_button_start">puesta en marcha</string>
+    <string name="home_root_button_restart">Reanudar</string>
+    <string name="home_root_title"><![CDATA[Inicie directamente en un dispositivo rooteado]]></string>
+    <string name="home_adb_title"><![CDATA[Comience a usar ADB en su computadora]]></string>
+    <string name="home_adb_description"><![CDATA[Para dispositivos sin root, puede conectar el teléfono a la computadora y usar ADB para iniciar Shizuku. Si necesitas hacerlo nuevamente después de reiniciar el dispositivo, <b><a href=\"%1$s\">lee la ayuda</a></b>.]]></string>
+    <string name="home_root_description"><![CDATA[Para dispositivos rooteados, puede hacer clic en el botón a continuación para iniciar Shizuku directamente. Además, Shizuku puede iniciarse automáticamente al iniciar. Si no tiene efecto, verifique si su sistema o herramientas de terceros restringen Shizuku. Puedes consultar %s.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Copiar</string>
+    <string name="home_adb_dialog_view_command_button_send">Enviar</string>
+    <string name="home_adb_button_view_command">Ver comando</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Hay algunas otras notas, asegúrese de leer la ayuda.]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s no soporta el Shizuku moderno</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[El antiguo Shizuku quedó obsoleto en marzo de 2019. Además, el antiguo Shizuku no funcionará en versiones más nuevas de Android. <p>Solicite una actualización al desarrollador de <b>%1$s</b>.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s está solicitando la vieja Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> admite Shizuku moderno, pero solicita el Shizuku antiguo. Esto puede deberse a que Shizuku no se está ejecutando; verifíquelo en la aplicación Shizuku. <p>El antiguo Shizuku quedó obsoleto en marzo de 2019.]]></string>
+    <string name="home_app_management_title">Gestión de aplicaciones</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d aplicaciones autorizadas]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Las aplicaciones que solicitaron o reclamaron Shizuku aparecerán aquí; toque para administrar las aplicaciones autorizadas</string>
+    <string name="toast_copied_to_clipboard">%s\nha sido copiado al portapapeles.</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Abrir Shizuku</string>
+    <string name="action_about">Acerca de</string>
+    <string name="about_view_source_code"><![CDATA[Ver código fuente en %s]]></string>
+    <string name="settings_title">configuración</string>
+    <string name="start_with_root_failed">El servicio no se puede iniciar porque no se han otorgado permisos de root o el dispositivo no tiene root.</string>
+    <string name="notification_channel_service_status">Estado de inicio del servicio</string>
+    <string name="notification_service_starting">El servicio de Shizuku está comenzando...</string>
+    <string name="notification_service_start_failed">No se pudo iniciar el servicio Shizuku.</string>
+    <string name="notification_service_start_no_root">La solicitud de privilegios de root falló.</string>
+    <string name="notification_working">En el trabajo…</string>
+    <string name="settings_language">idioma</string>
+    <string name="settings_user_interface">Apariencia de la interfaz</string>
+    <string name="settings_startup">puesta en marcha</string>
+    <string name="app_management_dialog_adb_is_limited_title">Permisos ADB restringidos</string>
+    <string name="app_management_dialog_adb_is_limited_message">Lo más probable es que el fabricante de su dispositivo haya restringido los permisos de ADB. &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;Este documento&lt;/a&gt;&lt;/b&gt; puede tener una solución para su sistema.</string>
+    <string name="home_adb_button_view_help">Ver ayuda</string>
+    <string name="dialog_cannot_open_browser_title">No se puede iniciar el navegador</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> se ha copiado al portapapeles.]]></string>
+    <string name="home_learn_more_title">Conozca a Shizuku</string>
+    <string name="home_learn_more_description">Aprende a desarrollarte con Shizuku</string>
+    <string name="app_management_item_summary_requires_root">* Shizuku necesita ser ejecutado como root</string>
+    <string name="settings_translation_contributors">Colaborador de traducción</string>
+    <string name="translation_contributors">—Peter Cuevas</string>
+    <string name="settings_translation">Participar en la traducción.</string>
+    <string name="settings_translation_summary">Ayúdanos a traducir %s a tu idioma</string>
+    <string name="dialog_adb_port">Puerto</string>
+    <string name="adb_pairing">par</string>
+    <string name="dialog_adb_pairing_title">Emparejar con dispositivo</string>
+    <string name="dialog_adb_pairing_paring_code">código de emparejamiento</string>
+    <string name="starter">Iniciar el programa</string>
+    <string name="dialog_adb_invalid_port">El puerto es un número entero comprendido entre 1 y 65535.</string>
+    <string name="home_wireless_adb_title"><![CDATA[Iniciar desde depuración inalámbrica]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[En Android 11 o superior, puedes habilitar la depuración inalámbrica e iniciar Shizuku directamente desde tu dispositivo sin conectarte a una computadora. Primero consulta la <a href=\"%1$s\">guía paso a paso</a>.]]></string>
+    <string name="action_stop">Detener a Shizuku</string>
+    <string name="dialog_stop_message">Se suspenderá el servicio de Shizuku.</string>
+    <string name="paring_code_is_wrong">Código de emparejamiento incorrecto.</string>
+    <string name="cannot_connect_port">No se puede conectar al servicio de depuración inalámbrica.</string>
+    <string name="adb_pairing_requires_multi_window">Ingrese primero al modo de pantalla dividida (ventanas múltiples).</string>
+    <string name="adb_error_key_store">No se puede generar la clave para la depuración inalámbrica. \nEsto puede deberse a que el mecanismo KeyStore de este dispositivo está roto.</string>
+    <string name="adb_pair_required">Siga primero los pasos de emparejamiento.</string>
+    <string name="adb_pairing_requires_multi_window_reason">El sistema requiere que el cuadro de diálogo de emparejamiento esté siempre visible, el uso del modo de pantalla dividida es la única forma de permitir que esta aplicación y el cuadro de diálogo del sistema estén visibles al mismo tiempo.</string>
+    <string name="dialog_adb_discovery">Buscando servicio de depuración inalámbrica</string>
+    <string name="dialog_adb_discovery_message">Habilite la función "Depuración inalámbrica" ​​en "Opciones de desarrollador". La "depuración inalámbrica" ​​se desactiva automáticamente cuando cambia la red.
+\n
+\nNota: No desactive las "Opciones de desarrollador" ni la "Depuración de USB", de lo contrario se detendrá Shizuku.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Si continúa buscando, intente deshabilitar y habilitar la "Depuración inalámbrica".</string>
+    <string name="dialog_adb_pairing_discovery">Buscando servicios de emparejamiento</string>
+    <string name="dialog_wireless_adb_not_enabled">La depuración inalámbrica no está habilitada.
+\nTenga en cuenta que antes de Android 11, se debe conectar una computadora para habilitar la depuración inalámbrica.</string>
+    <string name="dialog_adb_pairing_message">Siga los pasos a continuación para iniciar el emparejamiento: "Opciones de desarrollador - Depuración inalámbrica - Emparejar dispositivo mediante código de emparejamiento".
+\n
+\nUna vez que comience el proceso de emparejamiento, podrá ingresar el código de emparejamiento.</string>
+    <string name="development_settings">Opciones de desarrollador</string>
+    <string name="settings_start_on_boot_summary">Para dispositivos rooteados, Shizuku se puede iniciar en el arranque</string>
+    <string name="settings_start_on_boot">Intenta arrancar</string>
+    <string name="permission_warning_template"><![CDATA[¿Permitir <b>%1$s</b>%2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">siempre permitido</string>
+    <string name="grant_dialog_button_deny">rechazar</string>
+    <string name="home_terminal_title">Usando Shizuku en una aplicación de terminal</string>
+    <string name="home_terminal_page_title">Uso en terminales</string>
+    <string name="home_terminal_description">Ejecute comandos a través de Shizuku en la aplicación Terminal</string>
+    <string name="terminal_tutorial_1">Primero, exporte el archivo a cualquier ubicación que desee. Encontrarás dos archivos, %1$s y %2$s.</string>
+    <string name="terminal_tutorial_1_description">Si ya existen archivos con el mismo nombre en la carpeta seleccionada, se eliminarán. \n\nLa función de exportación utiliza SAF (Storage Access Framework).</string>
+    <string name="terminal_export_files">Exportar archivo</string>
+    <string name="terminal_tutorial_2">Luego, usa cualquier editor de texto para abrir y editar %1$s.</string>
+    <string name="terminal_tutorial_2_description">Por ejemplo, si quieres usar Shizuku en %1$s, debes reemplazar %2$s con %3$s (%4$s es el nombre del paquete de %1$s).</string>
+    <string name="terminal_tutorial_3">Finalmente, al mover el archivo a una ubicación donde la aplicación Terminal pueda acceder a él, puede usar %1$s para ejecutar comandos a través de Shizuku.</string>
+    <string name="terminal_tutorial_3_description">Algunos consejos: Otorga permiso de ejecución a %1$s y agrégalo a %2$s y podrás usar %1$s directamente.</string>
+    <string name="rish_description"><![CDATA[
+aprobar%1$s, puedes conectarte e interactuar con el shell ejecutado por Shizuku desde cualquier aplicación de terminal.
+<p>relacionado%1$sCómo usarlo, haga clic para leer el documento.
+]]></string>
+    <string name="adb_pairing_tutorial_title">Empareja Shizuku con tu dispositivo</string>
+    <string name="adb_pairing_tutorial_content_steps">Ingrese "Opciones de desarrollador - Depuración inalámbrica". Toca "Emparejar dispositivo con código" y verás un código de seis dígitos.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Ingrese el código en la notificación para completar el emparejamiento.</string>
+    <string name="adb_pairing_tutorial_content_finish">Regresa con Shizuku y activa Shizuku.</string>
+    <string name="notification_channel_adb_pairing">Emparejamiento de depuración inalámbrica</string>
+    <string name="notification_adb_pairing_input_paring_code">Introduce el código de emparejamiento</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Buscando servicios de emparejamiento</string>
+    <string name="notification_adb_pairing_service_found_title">Servicio coincidente encontrado</string>
+    <string name="notification_adb_pairing_stop_searching">detener la búsqueda</string>
+    <string name="notification_adb_pairing_working_title">Emparejamiento en progreso</string>
+    <string name="notification_adb_pairing_succeed_title">Emparejamiento exitoso</string>
+    <string name="notification_adb_pairing_succeed_text">Ahora puedes iniciar el servicio Shizuku.</string>
+    <string name="notification_adb_pairing_failed_title">El emparejamiento falló</string>
+    <string name="notification_adb_pairing_retry">Intentar otra vez</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">El proceso de emparejamiento requiere que interactúes con las notificaciones de Shizuku; permite que Shizuku publique notificaciones.</string>
+    <string name="notification_settings">Configuración de notificaciones</string>
+    <string name="adb_pairing_tutorial_content_miui">Los usuarios de Xiaomi HyperOS deben cambiar el estilo de notificación a "estilo nativo" desde "Barra de estado y notificaciones - Configuración de visualización de notificaciones" en la configuración del sistema.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">De lo contrario, es posible que no pueda ingresar el código de emparejamiento de la notificación.</string>
+    <string name="adb_pairing_tutorial_content_notification">Una notificación de Shizuku te ayudará a completar el emparejamiento.</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">Tenga en cuenta que se puede hacer clic en el lado izquierdo de la opción "Depuración inalámbrica", al hacer clic en él se abrirá una nueva página. Simplemente encender el interruptor de la derecha es un error.</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Antes de Android 11, se requería una conexión a una computadora para habilitar la depuración inalámbrica.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Guía paso a paso</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku requiere acceso a la red local, que está controlada por permisos de red.</string>
+    <string name="adb_pairing_button_grant_local_network">Conceder permisos de red local</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Desactive la optimización de la batería para Shizuku en algunos sistemas que no permiten que las aplicaciones accedan a la red cuando son invisibles, incluso si la aplicación utiliza servicios en primer plano como estándar.</string>
+    <string name="settings_dynamic_color">Selección de color dinámica</string>
+    <string name="home_app_management_empty">Aún no hay aplicaciones autorizadas</string>
+    <string name="home_adb_is_limited_title">Necesitas tomar medidas adicionales</string>
+    <string name="home_adb_is_limited_description">El fabricante de su dispositivo ha restringido los permisos ADB y las aplicaciones que usan Shizuku no funcionarán correctamente. \n\nPor lo general, esta restricción se puede eliminar ajustando algunas opciones en "Opciones de desarrollador". Lea la ayuda para saber cómo hacerlo. \n\nEs posible que tengas que reiniciar Shizuku para que la operación surta efecto.</string>
+    <string name="about_reference"><![CDATA[Este proyecto hace referencia a los cambios realizados en Shizuku por <b><a href="%1$s">este proyecto</a></b>]]></string>
 </resources>

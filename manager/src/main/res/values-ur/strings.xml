@@ -1,2 +1,129 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_label">Shizuku استعمال کریں</string>
+    <string name="permission_description">ایپ کو Shizuku استعمال کرنے کی اجازت دیں۔</string>
+    <string name="home_status_service_is_running">%1$s چل رہا ہے۔</string>
+    <string name="home_status_service_version">ورژن %2$s, %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[ورژن %2$s، %1$s<br>ورژن %3$s میں اپ گریڈ کرنے کے لیے دوبارہ شروع کریں]]></string>
+    <string name="home_status_service_not_running">%1$s نہیں چل رہا ہے۔</string>
+    <string name="home_root_button_start">شروع کریں</string>
+    <string name="home_root_button_restart">دوبارہ شروع کریں۔</string>
+    <string name="home_root_title"><![CDATA[جڑ والے ڈیوائس پر براہ راست لانچ کریں۔]]></string>
+    <string name="home_adb_title"><![CDATA[اپنے کمپیوٹر پر ADB کا استعمال شروع کریں۔]]></string>
+    <string name="home_adb_description"><![CDATA[روٹ کے بغیر آلات کے لیے، آپ اپنے فون کو کمپیوٹر سے جوڑ سکتے ہیں اور Shizuku شروع کرنے کے لیے ADB استعمال کر سکتے ہیں۔ اگر آپ کو آلہ دوبارہ شروع کرنے کی ضرورت ہے، تو براہ کرم <b><a href=\"%1$s\">مدد پڑھیں</a></b>۔]]></string>
+    <string name="home_root_description"><![CDATA[جڑ والے آلات کے لیے، آپ Shizuku کو براہ راست شروع کرنے کے لیے نیچے کے بٹن پر کلک کر سکتے ہیں۔ اس کے علاوہ، Shizuku بوٹ پر خود بخود شروع کیا جا سکتا ہے۔ اگر یہ اثر انداز نہیں ہوتا ہے، تو براہ کرم چیک کریں کہ آیا آپ کا سسٹم یا تھرڈ پارٹی ٹول Shizuku کو محدود کرتا ہے۔ آپ %s کا حوالہ دے سکتے ہیں۔]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">کاپی</string>
+    <string name="home_adb_dialog_view_command_button_send">بھیجیں</string>
+    <string name="home_adb_button_view_command">ہدایات دیکھیں</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* کچھ اور نوٹس ہیں، براہ کرم یقینی بنائیں کہ آپ نے مدد پڑھی ہے۔]]></string>
+    <string name="dialog_legacy_not_support_title">%1$s جدید Shizuku کو سپورٹ نہیں کرتا</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[پرانے Shizuku کو مارچ 2019 میں فرسودہ کر دیا گیا تھا۔ مزید برآں، پرانا Shizuku Android کے نئے ورژنز پر کام نہیں کرے گا۔ <p>براہ کرم <b>%1$s</b> کے ڈیولپر سے اپ ڈیٹ کے لیے پوچھیں۔]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s میراث کی درخواست کر رہا ہے Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> جدید Shizuku کو سپورٹ کرتا ہے، لیکن یہ وراثت Shizuku کی درخواست کر رہا ہے۔ اس کی وجہ یہ ہو سکتی ہے کہ Shizuku نہیں چل رہا ہے، براہ کرم Shizuku ایپ میں چیک کریں۔ <p>پرانی طرز Shizuku کو مارچ 2019 میں فرسودہ کر دیا گیا تھا۔]]></string>
+    <string name="home_app_management_title">درخواست کا انتظام</string>
+    <plurals name="home_app_management_authorized_apps_count"><item quantity="other"><![CDATA[%d ایپس کی اجازت ہے۔]]></item></plurals>
+    <string name="home_app_management_view_authorized_apps">Shizuku کی درخواست یا دعویٰ کرنے والی ایپس یہاں ظاہر ہوں گی، مجاز ایپس کا نظم کرنے کے لیے تھپتھپائیں</string>
+    <string name="toast_copied_to_clipboard">%s\nکو کلپ بورڈ پر کاپی کر دیا گیا ہے۔</string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku کھولیں</string>
+    <string name="action_about">کے بارے میں</string>
+    <string name="about_view_source_code"><![CDATA[%s پر سورس کوڈ دیکھیں]]></string>
+    <string name="settings_title">قائم کریں</string>
+    <string name="start_with_root_failed">سروس شروع نہیں کی جا سکتی کیونکہ روٹ کی اجازت نہیں دی گئی ہے یا ڈیوائس میں روٹ نہیں ہے۔</string>
+    <string name="notification_channel_service_status">سروس کے آغاز کی حیثیت</string>
+    <string name="notification_service_starting">Shizuku سروس شروع ہو رہی ہے...</string>
+    <string name="notification_service_start_failed">Shizuku سروس شروع کرنے میں ناکام۔</string>
+    <string name="notification_service_start_no_root">روٹ مراعات کی درخواست ناکام ہوگئی۔</string>
+    <string name="notification_working">کام پر…</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_user_interface">انٹرفیس کی ظاہری شکل</string>
+    <string name="settings_startup">شروع کریں</string>
+    <string name="app_management_dialog_adb_is_limited_title">ADB کی اجازتیں محدود ہیں۔</string>
+    <string name="app_management_dialog_adb_is_limited_message">یہ سب سے زیادہ امکان ہے کہ آپ کے آلہ بنانے والے نے ADB کی اجازتوں کو محدود کر دیا ہے۔ &lt;p&gt;&lt;b&gt;&lt;a href=\"%1$s\"&gt;اس دستاویز&lt;/a&gt;&lt;/b&gt; میں آپ کے سسٹم کا حل ہوسکتا ہے۔</string>
+    <string name="home_adb_button_view_help">مدد پڑھیں</string>
+    <string name="dialog_cannot_open_browser_title">براؤزر شروع کرنے سے قاصر</string>
+    <string name="toast_copied_to_clipboard_with_text"><![CDATA[<b>%s</b> کو کلپ بورڈ میں کاپی کر دیا گیا ہے۔]]></string>
+    <string name="home_learn_more_title">Shizuku سمجھیں</string>
+    <string name="home_learn_more_description">Shizuku کے ساتھ ترقی کرنے کا طریقہ سیکھیں</string>
+    <string name="app_management_item_summary_requires_root">* روٹ Shizuku کے طور پر انجام دینے کی ضرورت ہے</string>
+    <string name="settings_translation_contributors">ترجمہ کنٹریبیوٹر</string>
+    <string name="translation_contributors"/>
+    <string name="settings_translation">ترجمہ میں حصہ لیں۔</string>
+    <string name="settings_translation_summary">%s کو اپنی زبان میں ترجمہ کرنے میں ہماری مدد کریں۔</string>
+    <string name="dialog_adb_port">پورٹ نمبر</string>
+    <string name="adb_pairing">جوڑی</string>
+    <string name="dialog_adb_pairing_title">ڈیوائس کے ساتھ جوڑیں۔</string>
+    <string name="dialog_adb_pairing_paring_code">جوڑی کوڈ</string>
+    <string name="starter">پروگرام شروع کریں۔</string>
+    <string name="dialog_adb_invalid_port">پورٹ نمبر 1 سے 65535 تک کا عدد ہے۔</string>
+    <string name="home_wireless_adb_title"><![CDATA[وائرلیس ڈیبگنگ کے ذریعے لانچ کریں۔]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Android 11 یا اس سے اعلی پر، آپ وائرلیس ڈیبگنگ کو فعال کر سکتے ہیں اور کمپیوٹر سے منسلک کیے بغیر Shizuku کو براہ راست اپنے آلے سے لانچ کر سکتے ہیں، پہلے <a href=\"%1$s\">مرحلہ وار گائیڈ</a> دیکھیں۔]]></string>
+    <string name="action_stop">روکیں Shizuku</string>
+    <string name="dialog_stop_message">Shizuku سروس بند کر دی جائے گی۔</string>
+    <string name="paring_code_is_wrong">غلط جوڑا بنانے کا کوڈ۔</string>
+    <string name="cannot_connect_port">وائرلیس ڈیبگنگ سروس سے منسلک ہونے سے قاصر۔</string>
+    <string name="adb_pairing_requires_multi_window">براہ کرم پہلے اسپلٹ اسکرین (ملٹی ونڈو) وضع میں داخل ہوں۔</string>
+    <string name="adb_error_key_store">وائرلیس ڈیبگنگ کے لیے کلید بنانے سے قاصر۔ \nایسا اس لیے ہو سکتا ہے کہ اس ڈیوائس پر کی اسٹور میکانزم ٹوٹ گیا ہے۔</string>
+    <string name="adb_pair_required">براہ کرم پہلے جوڑا بنانے کے مراحل سے گزریں۔</string>
+    <string name="adb_pairing_requires_multi_window_reason">سسٹم کا تقاضہ ہے کہ جوڑا بنانے والا ڈائیلاگ ہر وقت دکھائی دے، اور اس ایپ اور سسٹم ڈائیلاگ دونوں کو ایک ہی وقت میں مرئی بنانے کا واحد طریقہ اسپلٹ اسکرین موڈ کا استعمال ہے۔</string>
+    <string name="dialog_adb_discovery">وائرلیس ڈیبگنگ سروسز کی تلاش</string>
+    <string name="dialog_adb_discovery_message">براہ کرم "ڈویلپر آپشنز" میں "وائرلیس ڈیبگنگ" فیچر کو فعال کریں۔ نیٹ ورک تبدیل ہونے پر "وائرلیس ڈیبگنگ" خود بخود غیر فعال ہو جاتی ہے۔
+\n
+\nنوٹ: براہ کرم "ڈیولپر کے اختیارات" یا "USB ڈیبگنگ" کو غیر فعال نہ کریں، ورنہ Shizuku روک دیا جائے گا۔</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">اگر آپ تلاش کرتے رہتے ہیں تو، "وائرلیس ڈیبگنگ" کو غیر فعال اور فعال کرنے کی کوشش کریں۔</string>
+    <string name="dialog_adb_pairing_discovery">میچ میکنگ سروسز کی تلاش</string>
+    <string name="dialog_wireless_adb_not_enabled">وائرلیس ڈیبگنگ فعال نہیں ہے۔
+\nبراہ کرم نوٹ کریں کہ Android 11 سے پہلے، وائرلیس ڈیبگنگ کو فعال کرنے کے لیے کمپیوٹر کا منسلک ہونا ضروری ہے۔</string>
+    <string name="dialog_adb_pairing_message">جوڑا بنانا شروع کرنے کے لیے براہ کرم نیچے دیے گئے مراحل پر عمل کریں: "ڈیولپر کے اختیارات - وائرلیس ڈیبگنگ - پیئرنگ کوڈ کا استعمال کرتے ہوئے ڈیوائس کو جوڑیں"۔
+\n
+\nجوڑا بنانے کا عمل شروع ہونے کے بعد، آپ جوڑا بنانے کا کوڈ درج کر سکیں گے۔</string>
+    <string name="development_settings">ڈویلپر کے اختیارات</string>
+    <string name="settings_start_on_boot_summary">جڑ والے آلات کے لیے، Shizuku کو بوٹ پر شروع کیا جا سکتا ہے۔</string>
+    <string name="settings_start_on_boot">بوٹ کرنے کی کوشش کریں۔</string>
+    <string name="permission_warning_template"><![CDATA[<b>%1$s</b>%2$s کی اجازت دیں؟]]></string>
+    <string name="grant_dialog_button_allow_always">ہمیشہ اجازت ہے</string>
+    <string name="grant_dialog_button_deny">مسترد</string>
+    <string name="home_terminal_title">ٹرمینل ایپلی کیشنز میں Shizuku استعمال کریں۔</string>
+    <string name="home_terminal_page_title">ٹرمینل میں استعمال کریں۔</string>
+    <string name="home_terminal_description">ٹرمینل ایپ میں Shizuku کے ذریعے کمانڈ چلائیں۔</string>
+    <string name="terminal_tutorial_1">سب سے پہلے، فائل کو کسی بھی مقام پر ایکسپورٹ کریں۔ آپ کو دو فائلیں ملیں گی، %1$s اور %2$s۔</string>
+    <string name="terminal_tutorial_1_description">اگر اسی نام کی فائلیں منتخب فولڈر میں پہلے سے موجود ہیں، تو وہ حذف ہو جائیں گی۔ \n\nایکسپورٹ فنکشن SAF (اسٹوریج ایکسیس فریم ورک) کا استعمال کرتا ہے۔</string>
+    <string name="terminal_export_files">فائل برآمد کریں۔</string>
+    <string name="terminal_tutorial_2">پھر، %1$s کو کھولنے اور ترمیم کرنے کے لیے کوئی بھی ٹیکسٹ ایڈیٹر استعمال کریں۔</string>
+    <string name="terminal_tutorial_2_description">مثال کے طور پر، اگر آپ Shizuku کو %1$s میں استعمال کرنا چاہتے ہیں، تو آپ کو %2$s کو %3$s سے بدلنا چاہیے (%4$s %1$s کے پیکیج کا نام ہے)۔</string>
+    <string name="terminal_tutorial_3">آخر میں، فائل کو ایسے مقام پر منتقل کر کے جہاں ٹرمینل ایپلیکیشن اس تک رسائی حاصل کر سکتی ہے، آپ Shizuku کے ذریعے کمانڈ چلانے کے لیے %1$s استعمال کر سکتے ہیں۔</string>
+    <string name="terminal_tutorial_3_description">کچھ تجاویز: %1$s کو اجازت دیں اور اسے %2$s میں شامل کریں اور آپ %1$s کو براہ راست استعمال کر سکیں گے۔</string>
+    <string name="rish_description"><![CDATA[
+پاس%1$s، آپ کسی بھی ٹرمینل ایپلیکیشن سے Shizuku کے ذریعے چلائے جانے والے شیل سے رابطہ اور تعامل کر سکتے ہیں۔
+<p>متعلقہ%1$sاس کا استعمال کیسے کریں، دستاویز کو پڑھنے کے لیے کلک کریں۔
+]]></string>
+    <string name="adb_pairing_tutorial_title">Shizuku کو اپنے آلے کے ساتھ جوڑیں۔</string>
+    <string name="adb_pairing_tutorial_content_steps">"ڈیولپر کے اختیارات - وائرلیس ڈیبگنگ" درج کریں۔ "کوڈ کے ساتھ ڈیوائس جوڑیں" کو تھپتھپائیں اور آپ کو چھ ہندسوں کا کوڈ نظر آئے گا۔</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">جوڑا بنانے کے لیے نوٹیفکیشن میں کوڈ درج کریں۔</string>
+    <string name="adb_pairing_tutorial_content_finish">Shizuku پر واپس جائیں اور Shizuku شروع کریں۔</string>
+    <string name="notification_channel_adb_pairing">وائرلیس ڈیبگنگ جوڑی</string>
+    <string name="notification_adb_pairing_input_paring_code">جوڑا بنانے کا کوڈ درج کریں۔</string>
+    <string name="notification_adb_pairing_searching_for_service_title">میچ میکنگ سروسز کی تلاش</string>
+    <string name="notification_adb_pairing_service_found_title">مماثل سروس مل گئی۔</string>
+    <string name="notification_adb_pairing_stop_searching">تلاش بند کرو</string>
+    <string name="notification_adb_pairing_working_title">جوڑا بنانا جاری ہے۔</string>
+    <string name="notification_adb_pairing_succeed_title">جوڑا بنانا کامیاب</string>
+    <string name="notification_adb_pairing_succeed_text">اب آپ Shizuku سروس شروع کر سکتے ہیں۔</string>
+    <string name="notification_adb_pairing_failed_title">جوڑا بنانا ناکام ہو گیا۔</string>
+    <string name="notification_adb_pairing_retry">دوبارہ کوشش کریں۔</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">جوڑا بنانے کے عمل کے لیے آپ کو Shizuku کی اطلاعات کے ساتھ تعامل کرنے کی ضرورت ہے، براہ کرم Shizuku کو اطلاعات پوسٹ کرنے کی اجازت دیں۔</string>
+    <string name="notification_settings">اطلاع کی ترتیبات</string>
+    <string name="adb_pairing_tutorial_content_miui">Xiaomi HyperOS کے صارفین کو سسٹم کی ترتیبات میں "اطلاعات اور اسٹیٹس بار - نوٹیفکیشن ڈسپلے سیٹنگز" سے نوٹیفکیشن اسٹائل کو "مقامی انداز" میں تبدیل کرنے کی ضرورت ہے۔</string>
+    <string name="adb_pairing_tutorial_content_miui_2">بصورت دیگر، آپ نوٹیفکیشن سے پیئرنگ کوڈ درج نہیں کر پائیں گے۔</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku کی طرف سے ایک اطلاع آپ کو جوڑا بنانے میں مدد کرے گی۔</string>
+    <string name="adb_pairing_tutorial_content_left_is_clickable">نوٹ کریں کہ "وائرلیس ڈیبگنگ" آپشن کے بائیں جانب کلک کرنے کے قابل ہے، اس پر کلک کرنے سے ایک نیا صفحہ کھل جائے گا۔ صرف دائیں طرف کا سوئچ آن کرنا ایک غلطی ہے۔</string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[اینڈرائیڈ 11 سے پہلے، وائرلیس ڈیبگنگ کو فعال کرنے کے لیے کمپیوٹر سے کنکشن کی ضرورت تھی۔]]></string>
+    <string name="home_wireless_adb_view_guide_button">مرحلہ وار گائیڈ</string>
+    <string name="adb_pairing_tutorial_content_network">Shizuku کو مقامی نیٹ ورک تک رسائی درکار ہے، جو نیٹ ورک کی اجازتوں سے کنٹرول ہوتا ہے۔</string>
+    <string name="adb_pairing_button_grant_local_network">مقامی نیٹ ورک کی اجازت دیں۔</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">کچھ سسٹمز پر Shizuku کے لیے بیٹری کی اصلاح کو غیر فعال کریں جو ایپ کو غیر مرئی ہونے پر نیٹ ورک تک رسائی کی اجازت نہیں دیتے ہیں، چاہے ایپ معیاری کے طور پر پیش منظر کی خدمات استعمال کر رہی ہو۔</string>
+    <string name="settings_dynamic_color">متحرک رنگ کا انتخاب</string>
+    <string name="home_app_management_empty">ابھی تک کوئی مجاز درخواستیں نہیں ہیں۔</string>
+    <string name="home_adb_is_limited_title">آپ کو اضافی اقدامات کرنے کی ضرورت ہے۔</string>
+    <string name="home_adb_is_limited_description">آپ کے ڈیوائس بنانے والے نے ADB تک رسائی کو محدود کر دیا ہے اور Shizuku استعمال کرنے والی ایپس ٹھیک سے کام نہیں کریں گی۔ \n\nعام طور پر، "ڈیولپر آپشنز" میں کچھ آپشنز کو ایڈجسٹ کر کے اس پابندی کو ہٹایا جا سکتا ہے۔ براہ کرم یہ جاننے کے لیے مدد پڑھیں کہ کیسے۔ \n\nآپریشن کے مؤثر ہونے کے لیے آپ کو Shizuku کو دوبارہ شروع کرنے کی ضرورت ہو سکتی ہے۔</string>
+    <string name="about_reference"><![CDATA[یہ پروجیکٹ Shizuku میں <b><a href="%1$s">اس پروجیکٹ</a></b> کی جانب سے کی گئی تبدیلیوں کا حوالہ دیتا ہے]]></string>
+</resources>

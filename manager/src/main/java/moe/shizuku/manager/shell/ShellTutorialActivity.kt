@@ -26,7 +26,6 @@ import moe.shizuku.manager.app.AppActivity
 import moe.shizuku.manager.ui.CardActionButton
 import moe.shizuku.manager.ui.CardSpacing
 import moe.shizuku.manager.ui.MiuixPage
-import moe.shizuku.manager.ui.PageListPadding
 import moe.shizuku.manager.ui.SettingsCard
 import moe.shizuku.manager.ui.ShizukuTheme
 import moe.shizuku.manager.ui.TopBarGlassAction
@@ -71,8 +70,10 @@ class ShellTutorialActivity : AppActivity() {
             }
 
             fun writeToDocument(name: String) {
-                DocumentsContract.createDocument(contentResolver, doc, "application/octet-stream", name)?.runCatching {
-                    cr.openOutputStream(this)?.let { assets.open(name).copyTo(it) }
+                DocumentsContract.createDocument(contentResolver, doc, "application/octet-stream", name)?.let { uri ->
+                    val _ = runCatching {
+                        cr.openOutputStream(uri)?.let { assets.open(name).copyTo(it) }
+                    }
                 }
             }
 
@@ -115,12 +116,12 @@ private fun ShellTutorialScreen(onBack: () -> Unit, onExport: () -> Unit) {
                 onClick = onBack,
             )
         },
-    ) { scene, topPadding, scrollBehavior, backdrop ->
+    ) { pagePadding, scrollBehavior, backdrop ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .pageScroll(scrollBehavior),
-            contentPadding = PageListPadding(topPadding),
+            contentPadding = pagePadding,
             verticalArrangement = Arrangement.spacedBy(CardSpacing),
         ) {
             item(key = "intro") {
