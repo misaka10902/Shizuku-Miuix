@@ -16,7 +16,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -29,15 +28,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
-import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.glass.GlassDialogDefaults
+import top.yukonga.miuix.kmp.glass.glassDialogSurface
 import top.yukonga.miuix.kmp.glass.glassPanel
+import top.yukonga.miuix.kmp.layout.DialogMotion
+import top.yukonga.miuix.kmp.material.GlassMaterials
 import top.yukonga.miuix.kmp.material.GlassShape
+import top.yukonga.miuix.kmp.overlay.OverlayDialog
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -125,9 +128,8 @@ abstract class MiuixDialogFragment : DialogFragment() {
 }
 
 /**
- * Hosts the official miuix [GlassDialog]. The enter/exit transition is the one built into the
- * dialog itself: it is driven by [show] and reports completion through `onDismissFinished`, so the
- * host only has to flip the flag and wait.
+ * Hosts the official miuix [OverlayDialog] with glass surface. The enter/exit transition is
+ * driven by [show] and reports completion through `onDismissFinished`.
  *
  * [backdrop] stays optional. A window that owns the whole screen (a permission request, a
  * standalone dialog fragment) has no page layer behind it; passing a layer backdrop there would
@@ -139,27 +141,32 @@ fun MiuixGlassDialog(
     onDismissRequest: () -> Unit,
     show: Boolean = true,
     title: String? = null,
+    summary: String? = null,
     backdrop: Backdrop? = null,
     onDismissFinished: (() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
-    Scaffold(
-        containerColor = Color.Transparent,
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-    ) { _ ->
-        GlassDialog(
-            onDismissRequest = onDismissRequest,
-            show = show,
+    val isDark = MiuixTheme.colorScheme.background.luminance() < 0.5f
+    val dialogMaterial = remember(isDark) { GlassMaterials.dialogGlass(isDark).copy(blurRadius = 12.dp) }
+    OverlayDialog(
+        show = show,
+        title = title,
+        summary = summary,
+        onDismissRequest = onDismissRequest,
+        onDismissFinished = onDismissFinished,
+        motion = DialogMotion.Default,
+        surface = glassDialogSurface(
             backdrop = backdrop,
-            title = title,
-            onDismissFinished = { onDismissFinished?.invoke() },
-            content = content,
-        )
-    }
+            material = dialogMaterial,
+            stroke = GlassDialogDefaults.stroke(),
+            containerColor = GlassDialogDefaults.containerColor(),
+        ),
+        content = content,
+    )
 }
 
 /**
- * [GlassDialog] for dialogs that live inside a page instead of their own window. Callers keep it
+ * Glass dialog for dialogs that live inside a page instead of their own window. Callers keep it
  * composed and toggle [show]; the dialog animates itself in and out, so no `if (show)` wrapper is
  * allowed around it.
  */
@@ -172,12 +179,20 @@ fun AnimatedGlassDialog(
     summary: String? = null,
     content: @Composable () -> Unit,
 ) {
-    GlassDialog(
-        onDismissRequest = onDismissRequest,
+    val isDark = MiuixTheme.colorScheme.background.luminance() < 0.5f
+    val dialogMaterial = remember(isDark) { GlassMaterials.dialogGlass(isDark).copy(blurRadius = 12.dp) }
+    OverlayDialog(
         show = show,
-        backdrop = backdrop,
         title = title,
         summary = summary,
+        onDismissRequest = onDismissRequest,
+        motion = DialogMotion.Default,
+        surface = glassDialogSurface(
+            backdrop = backdrop,
+            material = dialogMaterial,
+            stroke = GlassDialogDefaults.stroke(),
+            containerColor = GlassDialogDefaults.containerColor(),
+        ),
         content = content,
     )
 }

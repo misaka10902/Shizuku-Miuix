@@ -114,7 +114,8 @@ configurations.configureEach {
 dependencies {
     implementation platform('androidx.compose:compose-bom:2026.11.01')
     implementation 'androidx.compose.runtime:runtime-livedata'
-    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.foundation:foundation:1.13.0'
+    implementation 'androidx.compose.foundation:foundation-layout:1.13.0'
     implementation 'androidx.activity:activity-compose:1.13.0'
     implementation 'top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06'
     implementation 'top.yukonga.miuix.kmp:miuix-core-android:0.9.5-rc06'
@@ -129,6 +130,7 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
 
     implementation project(':server')
+    implementation project(':common')
     implementation project(':rish')
     implementation project(':starter')
     implementation project(':api')

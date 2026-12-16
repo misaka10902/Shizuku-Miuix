@@ -19,28 +19,26 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.systemBarsIgnoringVisibility
+import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.fromHtml
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.ButtonColors
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
@@ -92,69 +90,74 @@ fun MiuixPage(
     ) -> Unit,
 ) {
     val scheme = MiuixTheme.colorScheme
-    val sceneBackdrop = rememberLayerBackdrop()
+    val sceneBackdrop = rememberLayerBackdrop(backgroundColor = scheme.surface)
     val backdrop = rememberLayerBackdrop(backgroundColor = scheme.surface)
     val scrollBehavior = MiuixScrollBehavior()
-    var barHeight by remember { mutableIntStateOf(0) }
+    var barHeightPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
-    val state = scrollBehavior.state
-    val topPadding = with(density) { barHeight.toDp() }
-    // The list follows the collapsing bar without being recomposed: `heightOffset` is read in the
-    // layout phase, and the content is both placed higher *and* measured taller by the same amount,
-    // so its bottom edge stays on the bottom of the window instead of leaving a hole behind.
-    val followBar = Modifier.layout { measurable, constraints ->
-        val shift = state.heightOffset.roundToInt().coerceAtMost(0)
-        val room = constraints.maxHeight
-        val placeable = if (shift != 0 && room != Constraints.Infinity) {
-            measurable.measure(constraints.copy(maxHeight = room - shift))
-        } else {
-            measurable.measure(constraints)
+
+    // 有效 top padding 跟着 scrollBehavior.state.heightOffset 实时变化
+    // heightOffset 从 0（完全展开）变到 -barHeightPx（完全折叠）
+    // → 列表 padding 和标题折叠天然同频
+    val effectiveTopPadding by remember {
+        derivedStateOf {
+            val rawHeight = barHeightPx.toFloat() + scrollBehavior.state.heightOffset
+            val clamped = rawHeight.coerceAtLeast(0f)
+            with(density) { clamped.toDp() }
         }
-        val height = if (room == Constraints.Infinity) placeable.height else room
-        layout(placeable.width, height) { placeable.place(0, shift) }
     }
 
     Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets.systemBarsIgnoringVisibility,
         containerColor = scheme.surface,
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        topBar = {
+            GlassTopBarBandHost(
+                backdrop = backdrop,
+                advanced = true,
+                strength = rememberGlassTopBarBandStrength(
+                    scrollBehavior = scrollBehavior,
+                    expandable = true,
+                ),
+            ) {
+                GlassTopAppBar(
+                    title = title,
+                    largeTitle = largeTitle,
+                    expandable = true,
+                    defaultWindowInsetsPadding = false,
+                    backdrop = backdrop,
+                    progressiveBlur = false,
+                    bandBrush = GlassTopBarBandDefaults.TransparentBrush,
+                    bandOverhang = 0.dp,
+                    scrollBehavior = scrollBehavior,
+                    navigationIcon = navigationIcon,
+                    actions = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(TopBarIconDefaults.Spacing),
+                            content = actions,
+                        )
+                    },
+                    modifier = Modifier.onSizeChanged {
+                        barHeightPx = maxOf(barHeightPx, it.height)
+                    },
+                )
+            }
+        },
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .layerBackdrop(sceneBackdrop)
-                    .background(scheme.surface),
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
                     .layerBackdrop(backdrop)
-                    .then(followBar),
+                    .background(scheme.surface),
             ) {
                 androidx.compose.runtime.CompositionLocalProvider(
                     LocalSceneBackdrop provides sceneBackdrop,
                 ) {
-                    content(sceneBackdrop, topPadding, scrollBehavior, backdrop)
+                    content(sceneBackdrop, effectiveTopPadding, scrollBehavior, backdrop)
                 }
             }
-            GlassTopAppBar(
-                title = title,
-                largeTitle = largeTitle,
-                backdrop = backdrop,
-                progressiveBlur = true,
-                scrollBehavior = scrollBehavior,
-                navigationIcon = navigationIcon,
-                actions = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(TopBarIconDefaults.Spacing),
-                        content = actions,
-                    )
-                },
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .onSizeChanged { barHeight = maxOf(barHeight, it.height) },
-            )
         }
     }
 }
@@ -169,8 +172,6 @@ fun PageListPadding(topPadding: Dp): PaddingValues = PaddingValues(
 
 /**
  * Icon slot of a list row, matching `BasicComponent`: a 24.dp glyph painted with `onBackground`.
- * Callers put `Modifier.padding(end = 6.dp)` on it, which is the gap KernelSU uses between the
- * icon and the text column.
  */
 @Composable
 fun CardIcon(
@@ -186,14 +187,8 @@ fun CardIcon(
     )
 }
 
-/**
- * Gap between the icon and the text column of a list row. `BasicComponent` already inserts 8.dp
- * after its start slot; KernelSU adds another 6.dp through the icon's own padding, so the rows
- * that are laid out by hand use the same 14.dp to stay aligned with the preference rows.
- */
 private val IconTextGap: Dp = 14.dp
 
-/** Title line of a list row: `BasicComponent` uses headline1 with a medium weight. */
 @Composable
 fun CardTitle(text: String, modifier: Modifier = Modifier) {
     Text(
@@ -220,11 +215,6 @@ fun CardHeader(
     }
 }
 
-/**
- * Title plus its supporting text in one list row, mirroring `BasicComponent`: the icon sits in
- * the start slot, both texts share the same left edge, and the summary follows the title with
- * only a hair of separation.
- */
 @Composable
 fun CardHeaderBlock(
     symbol: VariableSymbol,

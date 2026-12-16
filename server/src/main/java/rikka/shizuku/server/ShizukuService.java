@@ -276,7 +276,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 .putExtra("uid", callingUid)
                 .putExtra("pid", callingPid)
                 .putExtra("requestCode", requestCode)
-                .putExtra("applicationInfo", ai);
+                .putExtra("applicationInfo", ai)
+                .putExtra("apiVersion", clientRecord.apiVersion);
         ActivityManagerApis.startActivityNoThrow(intent, null, isWorkProfileUser ? 0 : userId);
     }
 
@@ -428,7 +429,32 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
 
         for (int user : users) {
-            for (PackageInfo pi : PackageManagerApis.getInstalledPackagesNoThrow(PackageManager.GET_META_DATA | PackageManager.GET_PERMISSIONS, user)) {
+            List<PackageInfo> all = PackageManagerApis.getInstalledPackagesNoThrow(PackageManager.GET_META_DATA | PackageManager.GET_PERMISSIONS, user);
+
+            // Android 17+ fallback: shell UID has restricted PackageManager visibility,
+            // and IPackageManager.getInstalledPackages flags type changed from int to long
+            if (all == null || all.isEmpty()) {
+                try {
+                    Object ipm = Class.forName("android.app.AppGlobals").getMethod("getPackageManager").invoke(null);
+                    if (ipm != null) {
+                        long flags = (long) (PackageManager.GET_META_DATA | PackageManager.GET_PERMISSIONS);
+                        Object slice = ipm.getClass().getMethod("getInstalledPackages", long.class, int.class)
+                                .invoke(ipm, flags, user);
+                        if (slice != null) {
+                            java.util.List<?> inner = (java.util.List<?>) slice.getClass()
+                                    .getMethod("getList").invoke(slice);
+                            if (inner != null) {
+                                all = new ArrayList<>();
+                                for (Object o : inner) all.add((PackageInfo) o);
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+
+            if (all == null) all = new ArrayList<>();
+            for (PackageInfo pi : all) {
                 if (Objects.equals(MANAGER_APPLICATION_ID, pi.packageName)) continue;
                 if (pi.applicationInfo == null) continue;
 

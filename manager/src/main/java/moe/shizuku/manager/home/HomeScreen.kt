@@ -27,6 +27,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -52,6 +54,7 @@ import moe.shizuku.manager.shell.ShellTutorialActivity
 import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.starter.StarterActivity
 import moe.shizuku.manager.ui.AnimatedGlassDialog
+
 import moe.shizuku.manager.ui.CardActionButton
 import moe.shizuku.manager.ui.CardHeaderBlock
 import moe.shizuku.manager.ui.CardIcon
@@ -80,7 +83,7 @@ import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.basic.ScrollBehavior
 import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.glass.GlassIconButton
@@ -92,6 +95,7 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.icon.symbol.All
 import top.yukonga.miuix.kmp.icon.symbol.Book
+import top.yukonga.miuix.kmp.icon.symbol.Close2
 import top.yukonga.miuix.kmp.icon.symbol.Computer
 import top.yukonga.miuix.kmp.icon.symbol.Error1
 import top.yukonga.miuix.kmp.icon.symbol.HtmlViewer
@@ -105,6 +109,10 @@ import top.yukonga.miuix.kmp.icon.symbol.Wlan
 import top.yukonga.miuix.kmp.symbol.Symbol
 import top.yukonga.miuix.kmp.symbol.toImageVector
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
+import top.yukonga.miuix.kmp.theme.MiuixTheme.isDynamicColor
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
@@ -116,12 +124,9 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
     val status = statusState?.data ?: ServiceStatus()
     val grantedCount = grantedState?.data ?: 0
 
-    var menuExpanded by remember { mutableStateOf(false) }
-    var showAbout by remember { mutableStateOf(false) }
     var showAdbDiscovery by remember { mutableStateOf(false) }
     var showStop by remember { mutableStateOf(false) }
     var showAdbCommand by remember { mutableStateOf(false) }
-    val menuAnchor = rememberGlassPopupAnchor()
     val listState = rememberLazyListState()
 
     val adbPermission = status.permission
@@ -139,30 +144,27 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                     context.startActivity(Intent(context, SettingsActivity::class.java))
                 },
             )
-            GlassIconButton(
+            TopBarGlassAction(
+                symbol = MiuixIcons.Symbol.Close2,
+                description = stringResource(R.string.action_stop),
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.Confirm)
-                    menuExpanded = !menuExpanded
+                    if (Shizuku.pingBinder()) {
+                        showStop = true
+                    }
                 },
-                modifier = Modifier.glassPopupAnchor(
-                    anchor = menuAnchor,
-                    cornerRadius = GlassTopAppBarDefaults.ButtonSize / 2,
-                    floating = true,
-                ),
-            ) {
-                TopBarIcon(
-                    symbol = MiuixIcons.Symbol.More,
-                    contentDescription = null,
-                    modifier = Modifier.glassPopupAnchorContent(menuAnchor),
-                )
-            }
+            )
         },
     ) { scene, topPadding, scrollBehavior, backdrop ->
         LazyColumn(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .pageScroll(scrollBehavior),
+                .overScrollVertical(onOffsetChanged = { offset ->
+                    scrollBehavior.state.overscrollOffset = offset
+                })
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+                .scrollEndHaptic(hapticFeedbackType = HapticFeedbackType.TextHandleMove),
             contentPadding = PageListPadding(topPadding),
             verticalArrangement = Arrangement.spacedBy(CardSpacing),
         ) {
@@ -226,35 +228,6 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                 }
             }
         }
-
-        GlassMenuPopup(
-            expanded = menuExpanded,
-            anchor = menuAnchor,
-            anchorContent = {
-                TopBarIcon(
-                    symbol = MiuixIcons.Symbol.More,
-                    contentDescription = null,
-                )
-            },
-            backdrop = backdrop,
-            onDismiss = { menuExpanded = false },
-            items = listOf(
-                GlassMenuEntry(
-                    label = stringResource(R.string.action_stop),
-                    icon = MiuixIcons.Symbol.Power.toImageVector(TopBarIconDefaults.Weight),
-                    onClick = {
-                        if (Shizuku.pingBinder()) {
-                            showStop = true
-                        }
-                    },
-                ),
-                GlassMenuEntry(
-                    label = stringResource(R.string.action_about),
-                    icon = MiuixIcons.Symbol.Info.toImageVector(),
-                    onClick = { showAbout = true },
-                ),
-            ),
-        )
 
         AnimatedGlassDialog(
             show = showStop,
@@ -357,8 +330,6 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
                 }
         }
 
-        AboutDialog(show = showAbout, backdrop = backdrop, onDismiss = { showAbout = false })
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             AdbDiscoveryDialog(
                 show = showAdbDiscovery,
@@ -372,7 +343,6 @@ fun HomeScreen(homeModel: HomeViewModel, appsModel: AppsViewModel) {
 @Composable
 private fun ServerStatusCard(status: ServiceStatus) {
     val context = LocalContext.current
-    val scheme = MiuixTheme.colorScheme
     val ok = status.isRunning
     val isRoot = status.uid == 0
     val user = if (isRoot) "root" else "ADB"
@@ -402,18 +372,6 @@ private fun ServerStatusCard(status: ServiceStatus) {
         ""
     }
 
-    if (!ok) {
-        SettingsCard(contentPadding = PaddingValues(0.dp)) {
-            BasicComponent(title = title)
-        }
-        return
-    }
-
-    // Same geometry as the KernelSU home status card: the 110.dp outline check badge is
-    // pinned to the bottom end corner and pushed out by (27.dp, 31.dp) so the card clips it,
-    // the height of the card comes from that badge through IntrinsicSize.Min.
-    val dark = scheme.surface.luminance() < 0.5f
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -425,7 +383,18 @@ private fun ServerStatusCard(status: ServiceStatus) {
             cornerRadius = 20.dp,
             insideMargin = PaddingValues(0.dp),
             colors = CardDefaults.defaultColors(
-                color = if (dark) Color(0xFF1A3825) else Color(0xFFDFFAE4),
+                color = when {
+                    ok && isDynamicColor -> colorScheme.secondaryContainerVariant
+                    ok && isSystemInDarkTheme() -> Color(0xFF1A3825)
+                    ok -> Color(0xFFDFFAE4)
+                    isDynamicColor -> colorScheme.errorContainer
+                    else -> colorScheme.error.copy(alpha = 0.16f)
+                },
+                contentColor = if (ok) {
+                    if (isDynamicColor) colorScheme.onSecondaryContainerVariant else colorScheme.onSurfaceContainer
+                } else {
+                    if (isDynamicColor) colorScheme.onErrorContainer else colorScheme.onSurfaceContainer
+                },
             ),
         ) {
             Box {
@@ -435,12 +404,29 @@ private fun ServerStatusCard(status: ServiceStatus) {
                         .offset(x = 27.dp, y = 31.dp),
                     contentAlignment = Alignment.BottomEnd,
                 ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_check_circle_outline_24dp),
-                        contentDescription = null,
-                        modifier = Modifier.size(110.dp),
-                        tint = if (dark) Color(0xFF4CD97B) else Color(0xFF36D167),
-                    )
+                    if (ok) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_check_circle_outline_24dp),
+                            contentDescription = null,
+                            modifier = Modifier.size(110.dp),
+                            tint = if (isDynamicColor) {
+                                colorScheme.primary.copy(alpha = 0.8f)
+                            } else {
+                                Color(0xFF36D167)
+                            },
+                        )
+                    } else {
+                        Icon(
+                            imageVector = MiuixIcons.Symbol.Error1.toImageVector(),
+                            contentDescription = null,
+                            modifier = Modifier.size(110.dp),
+                            tint = if (isDynamicColor) {
+                                colorScheme.error
+                            } else {
+                                colorScheme.error
+                            },
+                        )
+                    }
                 }
                 Box(
                     modifier = Modifier
@@ -453,14 +439,12 @@ private fun ServerStatusCard(status: ServiceStatus) {
                             text = title,
                             fontSize = 22.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = scheme.onSurfaceContainer,
                         )
                         if (summary.isNotEmpty()) {
                             Spacer(Modifier.height(1.dp))
                             Text(
                                 text = summary,
                                 fontSize = 15.sp,
-                                color = scheme.onSurfaceContainer,
                             )
                         }
                     }
@@ -568,16 +552,6 @@ private fun StartRootCard(restart: Boolean, onClick: () -> Unit) {
                 "<b><a href=\"https://dontkillmyapp.com/\">Don't kill my app!</a></b>",
             ),
         )
-        if (Shizuku.pingBinder()) {
-            append("<p>")
-            append(
-                context.getString(
-                    R.string.home_root_description_sui,
-                    "<b><a href=\"${Helps.SUI.get()}\">Sui</a></b>",
-                    "Sui",
-                ),
-            )
-        }
     }
     SettingsCard {
         CardHeaderBlock(
@@ -674,67 +648,5 @@ private fun LearnMoreCard(onClick: () -> Unit) {
             },
             onClick = onClick,
         )
-    }
-}
-
-@Composable
-private fun AboutDialog(show: Boolean, backdrop: Backdrop, onDismiss: () -> Unit) {
-    val context = LocalContext.current
-    val icon = remember {
-        runCatching {
-            AppIconCache.getOrLoadBitmap(
-                context,
-                context.applicationInfo,
-                Process.myUid() / 100000,
-                context.resources.getDimensionPixelOffset(R.dimen.default_app_icon_size),
-            )?.asImageBitmap()
-        }.getOrNull()
-    }
-    val versionName = remember {
-        runCatching {
-            context.packageManager.getPackageInfo(context.packageName, 0).versionName
-        }.getOrNull()
-    }
-
-    AnimatedGlassDialog(
-        show = show,
-        onDismissRequest = onDismiss,
-        backdrop = backdrop,
-        title = stringResource(R.string.app_name),
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            if (icon != null) {
-                Image(
-                    bitmap = icon,
-                    contentDescription = null,
-                    modifier = Modifier.size(56.dp),
-                )
-            }
-            Text(
-                text = versionName ?: "",
-                style = MiuixTheme.textStyles.footnote1,
-                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-            )
-            Text(
-                text = htmlText(
-                    context.getString(
-                        R.string.about_view_source_code,
-                        "<b><a href=\"https://github.com/RikkaApps/Shizuku\">GitHub</a></b>",
-                    ),
-                ),
-                style = MiuixTheme.textStyles.body2,
-                color = MiuixTheme.colorScheme.onSurfaceContainerVariant,
-            )
-            GlassDialogButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = stringResource(android.R.string.ok),
-                    style = MiuixTheme.textStyles.button,
-                )
-            }
-        }
     }
 }

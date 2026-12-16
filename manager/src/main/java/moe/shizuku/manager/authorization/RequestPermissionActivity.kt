@@ -1,10 +1,9 @@
 package moe.shizuku.manager.authorization
 
 import android.content.pm.ApplicationInfo
-import android.content.pm.PackageManager
 import android.os.Bundle
-import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.core.view.WindowCompat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,22 +12,25 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppActivity
+import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.ui.MiuixGlassDialog
 import moe.shizuku.manager.ui.ShizukuTheme
-import moe.shizuku.manager.ui.enableBlurBehind
 import moe.shizuku.manager.ui.htmlToPlainText
 import moe.shizuku.manager.utils.Logger.LOGGER
+import rikka.core.res.resolveColor
+import rikka.html.text.HtmlCompat
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
 import rikka.shizuku.server.ktx.workerHandler
+import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
@@ -59,13 +61,8 @@ class RequestPermissionActivity : AppActivity() {
         if (settled) return
         settled = true
         dispatchResult(requestUid, requestPid, requestCode, allowed, onetime)
-        // The result is already delivered; the window closes once the exit animation is over.
         dialogVisible = false
         window?.decorView?.postDelayed({ finish() }, 900)
-    }
-
-    private fun checkSelfPermission(): Boolean {
-        return Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED
     }
 
     private fun waitForBinder(): Boolean {
@@ -89,10 +86,23 @@ class RequestPermissionActivity : AppActivity() {
         }
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        val uid = intent?.getIntExtra("uid", -1) ?: -1
+        val pid = intent?.getIntExtra("pid", -1) ?: -1
+        val requestCode = intent?.getIntExtra("requestCode", -1) ?: -1
+        if (!settled && uid != -1 && pid != -1 && requestCode != -1) {
+            settle(uid, pid, requestCode, allowed = false, onetime = true)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        window?.enableBlurBehind()
+        // 全屏透明 + EdgeToEdge，让 OverlayDialog 的 scrim 覆盖状态栏/导航栏
+        window?.statusBarColor = android.graphics.Color.TRANSPARENT
+        window?.navigationBarColor = android.graphics.Color.TRANSPARENT
+        WindowCompat.setDecorFitsSystemWindows(window, false)
 
         if (!waitForBinder()) {
             finish()
@@ -105,20 +115,6 @@ class RequestPermissionActivity : AppActivity() {
         val ai = intent.getParcelableExtra<ApplicationInfo>("applicationInfo")
         if (uid == -1 || pid == -1 || ai == null) {
             finish()
-            return
-        }
-
-        if (!checkSelfPermission()) {
-            showPanel(
-                title = getString(R.string.app_management_dialog_adb_is_limited_title),
-                message = htmlToPlainText(
-                    getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()),
-                ),
-                primaryText = getString(android.R.string.ok),
-                onPrimary = { settle(uid, pid, requestCode, allowed = false, onetime = true) },
-                secondaryText = null,
-                onSecondary = {},
-            )
             return
         }
 
@@ -165,25 +161,26 @@ class RequestPermissionActivity : AppActivity() {
             ComposeView(this).apply {
                 setContent {
                     ShizukuTheme {
-                        MiuixGlassDialog(
-                            onDismissRequest = onSecondary,
-                            show = dialogVisible,
-                            title = title,
-                            onDismissFinished = { if (!isFinishing) finish() },
-                        ) {
-                            PermissionDialogContent(
-                                message = message,
-                                primaryText = primaryText,
-                                onPrimary = onPrimary,
-                                secondaryText = secondaryText,
-                                onSecondary = onSecondary,
-                            )
+                        Scaffold(containerColor = Color.Transparent) {
+                            MiuixGlassDialog(
+                                onDismissRequest = onSecondary,
+                                show = dialogVisible,
+                                title = title,
+                                onDismissFinished = { if (!isFinishing) finish() },
+                            ) {
+                                PermissionDialogContent(
+                                    message = message,
+                                    primaryText = primaryText,
+                                    onPrimary = onPrimary,
+                                    secondaryText = secondaryText,
+                                    onSecondary = onSecondary,
+                                )
+                            }
                         }
                     }
                 }
             },
         )
-        window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
     }
 }
 

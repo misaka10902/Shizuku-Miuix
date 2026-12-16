@@ -1,10 +1,16 @@
 package moe.shizuku.manager.settings
 
 import android.content.ComponentName
+import android.os.Process
 import android.text.TextUtils
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,32 +18,48 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ktx.isComponentEnabled
 import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.receiver.BootCompleteReceiver
+import moe.shizuku.manager.ui.AnimatedGlassDialog
 import moe.shizuku.manager.ui.CardSpacing
 import moe.shizuku.manager.ui.MiuixPage
 import moe.shizuku.manager.ui.PageListPadding
+import moe.shizuku.manager.ui.SettingsCard
 import moe.shizuku.manager.ui.SettingsGroup
 import moe.shizuku.manager.ui.TopBarGlassAction
+import moe.shizuku.manager.ui.htmlText
 import moe.shizuku.manager.ui.htmlToPlainText
-import moe.shizuku.manager.ui.pageScroll
+import moe.shizuku.manager.utils.AppIconCache
 import moe.shizuku.manager.utils.CustomTabsHelper
 import rikka.material.app.LocaleDelegate
 import rikka.shizuku.manager.ShizukuLocales
 import top.yukonga.miuix.kmp.basic.BasicComponent
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.blur.Backdrop
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 import java.util.Locale
 import moe.shizuku.manager.ShizukuSettings.LANGUAGE as KEY_LANGUAGE
 import moe.shizuku.manager.ShizukuSettings.NIGHT_MODE as KEY_NIGHT_MODE
@@ -46,6 +68,7 @@ import moe.shizuku.manager.ShizukuSettings.NIGHT_MODE as KEY_NIGHT_MODE
 fun SettingsScreen(activity: SettingsActivity, onBack: () -> Unit) {
     val context = LocalContext.current
     var nightMode by remember { mutableIntStateOf(ShizukuSettings.getNightMode()) }
+    var showAbout by remember { mutableStateOf(false) }
 
     MiuixPage(
         title = stringResource(R.string.settings_title),
@@ -57,13 +80,75 @@ fun SettingsScreen(activity: SettingsActivity, onBack: () -> Unit) {
             )
         },
     ) { scene, topPadding, scrollBehavior, backdrop ->
+        val haptic = LocalHapticFeedback.current
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .pageScroll(scrollBehavior),
+                .overScrollVertical(onOffsetChanged = { offset ->
+                    scrollBehavior.state.overscrollOffset = offset
+                })
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+                .scrollEndHaptic(hapticFeedbackType = HapticFeedbackType.TextHandleMove),
             contentPadding = PageListPadding(topPadding),
             verticalArrangement = Arrangement.spacedBy(CardSpacing),
         ) {
+            item(key = "ui_theme_canvas") {
+                val isFollowSystem = nightMode == AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                val systemDark = isSystemInDarkTheme()
+                val effectiveDark = when {
+                    nightMode == AppCompatDelegate.MODE_NIGHT_YES -> true
+                    nightMode == AppCompatDelegate.MODE_NIGHT_NO -> false
+                    else -> systemDark
+                }
+                ThemeModeSelector(
+                    darkSelected = effectiveDark,
+                    onPick = { dark ->
+                        val pickedMode = if (dark) {
+                            AppCompatDelegate.MODE_NIGHT_YES
+                        } else {
+                            AppCompatDelegate.MODE_NIGHT_NO
+                        }
+                        if (pickedMode != nightMode) {
+                            ShizukuSettings.getPreferences()
+                                .edit()
+                                .putInt(KEY_NIGHT_MODE, pickedMode)
+                                .apply()
+                            nightMode = pickedMode
+                        }
+                    },
+                )
+            }
+
+            item(key = "ui_switches") {
+                SettingsGroup {
+                    val isFollowSystem = nightMode == AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                    val systemDark = isSystemInDarkTheme()
+                    SwitchPreference(
+                        title = stringResource(R.string.follow_system),
+                        checked = isFollowSystem,
+                        onCheckedChange = { checked ->
+                            val newMode = if (checked) {
+                                AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                            } else {
+                                if (systemDark) {
+                                    AppCompatDelegate.MODE_NIGHT_YES
+                                } else {
+                                    AppCompatDelegate.MODE_NIGHT_NO
+                                }
+                            }
+                            if (ShizukuSettings.getNightMode() != newMode) {
+                                ShizukuSettings.getPreferences()
+                                    .edit()
+                                    .putInt(KEY_NIGHT_MODE, newMode)
+                                    .apply()
+                                nightMode = newMode
+                            }
+                        },
+                    )
+                    DynamicColorPreference()
+                }
+            }
+
             item(key = "startup") {
                 SettingsGroup(title = stringResource(R.string.settings_startup)) {
                     StartOnBootPreference()
@@ -98,25 +183,17 @@ fun SettingsScreen(activity: SettingsActivity, onBack: () -> Unit) {
                 }
             }
 
-            item(key = "ui") {
-                SettingsGroup(title = stringResource(R.string.settings_user_interface)) {
-                    NightModePreference(
-                        nightMode = nightMode,
-                        backdrop = backdrop,
-                        onNightModeChange = { value ->
-                            // The palette is applied in composition, so nothing is recreated here:
-                            // the switch itself cross-fades to the new palette.
-                            ShizukuSettings.getPreferences()
-                                .edit()
-                                .putInt(KEY_NIGHT_MODE, value)
-                                .apply()
-                            nightMode = value
-                        },
+            item(key = "about") {
+                SettingsGroup {
+                    ArrowPreference(
+                        title = stringResource(R.string.action_about),
+                        onClick = { showAbout = true },
                     )
-                    DynamicColorPreference()
                 }
             }
         }
+
+        AboutDialog(show = showAbout, backdrop = backdrop, onDismiss = { showAbout = false })
     }
 }
 
@@ -151,7 +228,6 @@ private fun DynamicColorPreference() {
 
     SwitchPreference(
         title = stringResource(R.string.settings_dynamic_color),
-        summary = stringResource(R.string.settings_dynamic_color_summary),
         checked = enabled,
         onCheckedChange = { value ->
             ShizukuSettings.setUsingSystemColor(value)
@@ -207,31 +283,63 @@ private fun LanguagePreference(activity: SettingsActivity, backdrop: Backdrop) {
 }
 
 @Composable
-private fun NightModePreference(
-    nightMode: Int,
-    backdrop: Backdrop,
-    onNightModeChange: (Int) -> Unit,
-) {
+private fun AboutDialog(show: Boolean, backdrop: Backdrop, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val entries = stringArrayResource(R.array.night_mode)
-    val values = remember {
-        val array = context.resources.obtainTypedArray(R.array.night_mode_value)
-        val result = IntArray(array.length()) { array.getInt(it, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM) }
-        array.recycle()
-        result
+    val icon = remember {
+        runCatching {
+            AppIconCache.getOrLoadBitmap(
+                context,
+                context.applicationInfo,
+                Process.myUid() / 100000,
+                context.resources.getDimensionPixelOffset(R.dimen.default_app_icon_size),
+            )?.asImageBitmap()
+        }.getOrNull()
     }
-    val selectedIndex = values.indexOf(nightMode).let { if (it < 0) values.lastIndex else it }
+    val versionName = remember {
+        runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        }.getOrNull()
+    }
 
-    GlassDropdownPreference(
-        items = entries.toList(),
-        selectedIndex = selectedIndex,
-        title = stringResource(R.string.dark_theme),
+    AnimatedGlassDialog(
+        show = show,
+        onDismissRequest = onDismiss,
         backdrop = backdrop,
-        onSelectedIndexChange = { index ->
-            val value = values.getOrNull(index) ?: nightMode
-            if (ShizukuSettings.getNightMode() != value) {
-                onNightModeChange(value)
+        title = stringResource(R.string.app_name),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (icon != null) {
+                Image(
+                    bitmap = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(56.dp),
+                )
             }
-        },
-    )
+            Text(
+                text = versionName ?: "",
+                style = MiuixTheme.textStyles.footnote1,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            )
+            Text(
+                text = htmlText(
+                    context.getString(
+                        R.string.about_view_source_code,
+                        "<b><a href=\"https://github.com/RikkaApps/Shizuku\">GitHub</a></b>",
+                    ),
+                ),
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceContainerVariant,
+            )
+            GlassDialogButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(android.R.string.ok),
+                    style = MiuixTheme.textStyles.button,
+                )
+            }
+        }
+    }
 }

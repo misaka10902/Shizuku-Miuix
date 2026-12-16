@@ -33,7 +33,6 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import moe.shizuku.manager.Helps
@@ -89,7 +88,7 @@ class ApplicationManagementActivity : AppActivity() {
             return
         }
 
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        viewModel.load()
 
         viewModel.packages.observe(this) {
             if (it.status == Status.ERROR) {
@@ -98,9 +97,6 @@ class ApplicationManagementActivity : AppActivity() {
                 Toast.makeText(this, Objects.toString(tr, "unknown"), Toast.LENGTH_SHORT).show()
                 tr?.printStackTrace()
             }
-        }
-        if (viewModel.packages.value == null) {
-            viewModel.load()
         }
 
         setContentView(
@@ -117,11 +113,6 @@ class ApplicationManagementActivity : AppActivity() {
         )
 
         Shizuku.addBinderDeadListener(binderDeadListener)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        viewModel.load(true)
     }
 
     override fun onDestroy() {

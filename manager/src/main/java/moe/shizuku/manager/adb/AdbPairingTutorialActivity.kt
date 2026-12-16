@@ -1,16 +1,42 @@
 package moe.shizuku.manager.adb
 
+import android.Manifest
 import android.app.AppOpsManager
 import android.app.ForegroundServiceStartNotAllowedException
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
+import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.view.WindowCompat
+import moe.shizuku.manager.AppConstants
+import moe.shizuku.manager.R
+import moe.shizuku.manager.app.AppActivity
+import moe.shizuku.manager.ui.MiuixPage
+import moe.shizuku.manager.ui.TopBarGlassAction
+import moe.shizuku.manager.ui.pageScroll
+import moe.shizuku.manager.ui.htmlText
+import moe.shizuku.manager.ui.CardActionButton
+import moe.shizuku.manager.ui.CardSpacing
+import moe.shizuku.manager.ui.PageListPadding
+import moe.shizuku.manager.ui.SettingsCard
+import moe.shizuku.manager.ui.ShizukuTheme
+import rikka.compatibility.DeviceCompatibility
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -18,76 +44,109 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
-import moe.shizuku.manager.AppConstants
-import moe.shizuku.manager.R
-import moe.shizuku.manager.app.AppActivity
-import moe.shizuku.manager.ui.CardActionButton
-import moe.shizuku.manager.ui.CardSpacing
-import moe.shizuku.manager.ui.MiuixPage
-import moe.shizuku.manager.ui.PageListPadding
-import moe.shizuku.manager.ui.SettingsCard
-import moe.shizuku.manager.ui.ShizukuTheme
-import moe.shizuku.manager.ui.TopBarGlassAction
-import moe.shizuku.manager.ui.htmlText
-import moe.shizuku.manager.ui.pageScroll
-import rikka.compatibility.DeviceCompatibility
-import top.yukonga.miuix.kmp.basic.HorizontalDivider
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @RequiresApi(Build.VERSION_CODES.R)
 class AdbPairingTutorialActivity : AppActivity() {
 
-    private var notificationEnabled by mutableStateOf(false)
+    companion object {
+        private const val ANDROID_17_API = 37
+        private const val ACCESS_LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
+        private const val REQUEST_LOCAL_NETWORK_PERMISSION = 1001
+    }
+
+    private var localNetworkPermissionRequested = false
+
+    private var state by mutableStateOf(PairingTutorialState())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
-        notificationEnabled = isNotificationEnabled()
+        syncState()
+        startPairingIfReady()
 
-        if (notificationEnabled) {
-            startPairingService()
+        setContent {
+            ShizukuTheme {
+                PairingTutorialScreen(
+                    state = state,
+                    isMiui = DeviceCompatibility.isMiui(),
+                    onBack = { finish() },
+                    onDeveloperOptions = { openDeveloperOptions() },
+                    onNotificationAction = { openNotificationSettings() },
+                    onRequestLocalNetworkPermission = {
+                        localNetworkPermissionRequested = false
+                        ensureLocalNetworkPermissionOrStartPairing()
+                    },
+                )
+            }
         }
-
-        setContentView(
-            ComposeView(this).apply {
-                setContent {
-                    ShizukuTheme {
-                        PairingTutorialScreen(
-                            notificationEnabled = notificationEnabled,
-                            isMiui = DeviceCompatibility.isMiui(),
-                            onBack = { finish() },
-                            onDeveloperOptions = { openDeveloperOptions() },
-                            onNotificationAction = { openNotificationSettings() },
-                        )
-                    }
-                }
-            },
-        )
     }
 
     override fun onResume() {
         super.onResume()
 
-        val newNotificationEnabled = isNotificationEnabled()
-        if (newNotificationEnabled != notificationEnabled) {
-            notificationEnabled = newNotificationEnabled
-            if (newNotificationEnabled) {
-                startPairingService()
-            }
+        val oldState = state
+        syncState()
+        if (
+            state.notificationEnabled &&
+            state.localNetworkPermissionGranted &&
+            (!oldState.notificationEnabled || !oldState.localNetworkPermissionGranted || state.pairingServiceStartFailed)
+        ) {
+            startPairingService()
+        }
+    }
+
+    private fun localNetworkPermission(): String? = when {
+        Build.VERSION.SDK_INT >= ANDROID_17_API -> ACCESS_LOCAL_NETWORK
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> Manifest.permission.NEARBY_WIFI_DEVICES
+        else -> null
+    }
+
+    private fun hasLocalNetworkPermission(): Boolean {
+        val permission = localNetworkPermission() ?: return true
+        return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun ensureLocalNetworkPermissionOrStartPairing() {
+        val permission = localNetworkPermission()
+        if (permission == null || checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) {
+            syncState()
+            startPairingService()
+            return
+        }
+        if (localNetworkPermissionRequested) {
+            syncState()
+            return
+        }
+        localNetworkPermissionRequested = true
+        requestPermissions(arrayOf(permission), REQUEST_LOCAL_NETWORK_PERMISSION)
+        syncState()
+    }
+
+    private fun startPairingIfReady() {
+        if (state.notificationEnabled) {
+            ensureLocalNetworkPermissionOrStartPairing()
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQUEST_LOCAL_NETWORK_PERMISSION) {
+            return
+        }
+        localNetworkPermissionRequested = false
+        syncState()
+        if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            startPairingService()
         }
     }
 
@@ -97,7 +156,7 @@ class AdbPairingTutorialActivity : AppActivity() {
         intent.putExtra(":settings:fragment_args_key", "toggle_adb_wireless")
         try {
             startActivity(intent)
-        } catch (e: ActivityNotFoundException) {
+        } catch (_: ActivityNotFoundException) {
         }
     }
 
@@ -106,7 +165,7 @@ class AdbPairingTutorialActivity : AppActivity() {
         intent.putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
         try {
             startActivity(intent)
-        } catch (e: ActivityNotFoundException) {
+        } catch (_: ActivityNotFoundException) {
         }
     }
 
@@ -121,6 +180,7 @@ class AdbPairingTutorialActivity : AppActivity() {
         val intent = AdbPairingService.startIntent(this)
         try {
             startForegroundService(intent)
+            state = state.copy(pairingServiceStartFailed = false)
         } catch (e: Throwable) {
             Log.e(AppConstants.TAG, "startForegroundService", e)
 
@@ -130,21 +190,38 @@ class AdbPairingTutorialActivity : AppActivity() {
                 val mode = getSystemService(AppOpsManager::class.java)
                     .noteOpNoThrow("android:start_foreground", android.os.Process.myUid(), packageName, null, null)
                 if (mode == AppOpsManager.MODE_ERRORED) {
-                    Toast.makeText(this, "OP_START_FOREGROUND is denied. What are you doing?", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "OP_START_FOREGROUND is denied.", Toast.LENGTH_LONG).show()
                 }
                 startService(intent)
+                state = state.copy(pairingServiceStartFailed = false)
+            } else {
+                state = state.copy(pairingServiceStartFailed = true)
             }
         }
     }
+
+    private fun syncState() {
+        state = state.copy(
+            notificationEnabled = isNotificationEnabled(),
+            localNetworkPermissionGranted = hasLocalNetworkPermission(),
+        )
+    }
 }
+
+data class PairingTutorialState(
+    val notificationEnabled: Boolean = false,
+    val localNetworkPermissionGranted: Boolean = true,
+    val pairingServiceStartFailed: Boolean = false,
+)
 
 @Composable
 private fun PairingTutorialScreen(
-    notificationEnabled: Boolean,
+    state: PairingTutorialState,
     isMiui: Boolean,
     onBack: () -> Unit,
     onDeveloperOptions: () -> Unit,
     onNotificationAction: () -> Unit,
+    onRequestLocalNetworkPermission: () -> Unit,
 ) {
     MiuixPage(
         title = stringResource(R.string.adb_pairing),
@@ -163,7 +240,29 @@ private fun PairingTutorialScreen(
             contentPadding = PageListPadding(topPadding),
             verticalArrangement = Arrangement.spacedBy(CardSpacing),
         ) {
-            if (notificationEnabled) {
+            if (!state.notificationEnabled) {
+                item(key = "blocked") {
+                    SettingsCard {
+                        Section(
+                            text = stringResource(
+                                R.string.adb_pairing_tutorial_content_notification_blocked,
+                            ),
+                            actionText = stringResource(R.string.notification_settings),
+                            onAction = onNotificationAction,
+                        )
+                    }
+                }
+            } else if (!state.localNetworkPermissionGranted) {
+                item(key = "local-network-needed") {
+                    SettingsCard {
+                        Section(
+                            text = stringResource(R.string.adb_pairing_tutorial_content_network),
+                            actionText = stringResource(R.string.adb_pairing_button_grant_local_network),
+                            onAction = onRequestLocalNetworkPermission,
+                        )
+                    }
+                }
+            } else {
                 item(key = "notification") {
                     SettingsCard {
                         Section(
@@ -210,18 +309,6 @@ private fun PairingTutorialScreen(
                                 text = "③ " + stringResource(R.string.adb_pairing_tutorial_content_finish),
                             )
                         }
-                    }
-                }
-            } else {
-                item(key = "blocked") {
-                    SettingsCard {
-                        Section(
-                            text = stringResource(
-                                R.string.adb_pairing_tutorial_content_notification_blocked,
-                            ),
-                            actionText = stringResource(R.string.notification_settings),
-                            onAction = onNotificationAction,
-                        )
                     }
                 }
             }

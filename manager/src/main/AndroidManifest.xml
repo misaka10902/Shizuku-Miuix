@@ -4,11 +4,25 @@
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="moe.shizuku.manager.permission.MANAGER" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"
+        tools:ignore="LeanbackUsesWifi" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <uses-permission
+        android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="33" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission
         android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="moe.shizuku.manager.permission.API_V23"
+        tools:node="remove" />
 
     <uses-feature
         android:name="android.software.leanback"
@@ -63,11 +77,10 @@
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning"
         tools:remove="android:appComponentFactory"
-        tools:targetApi="33">
+        tools:targetApi="37">
 
         <activity
             android:name=".MainActivity"
-            android:configChanges="uiMode"
             android:banner="@mipmap/banner"
             android:exported="true">
             <intent-filter>
@@ -82,19 +95,15 @@
         </activity>
         <activity
             android:name=".management.ApplicationManagementActivity"
-            android:configChanges="uiMode"
             android:label="@string/home_app_management_title" />
         <activity
             android:name=".adb.AdbPairingTutorialActivity"
-            android:configChanges="uiMode"
             android:label="@string/adb_pairing" />
         <activity
             android:name=".shell.ShellTutorialActivity"
-            android:configChanges="uiMode"
             android:label="@string/home_terminal_title" />
         <activity
             android:name=".settings.SettingsActivity"
-            android:configChanges="uiMode"
             android:exported="false"
             android:label="@string/settings_title">
             <intent-filter>
@@ -103,11 +112,9 @@
         </activity>
         <activity
             android:name=".starter.StarterActivity"
-            android:configChanges="uiMode"
             android:label="@string/starter" />
         <activity
             android:name=".authorization.RequestPermissionActivity"
-            android:configChanges="uiMode"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="true"
@@ -121,7 +128,6 @@
         </activity>
         <activity
             android:name=".legacy.ShellRequestHandlerActivity"
-            android:configChanges="uiMode"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="true"
@@ -134,7 +140,6 @@
         </activity>
         <activity
             android:name=".legacy.LegacyIsNotSupportedActivity"
-            android:configChanges="uiMode"
             android:excludeFromRecents="true"
             android:exported="true"
             android:permission="moe.shizuku.manager.permission.API"
@@ -151,6 +156,32 @@
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="shortService" />
+
+        <service
+            android:name=".adb.AdbPairingNotificationListener"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".starter.SelfStarterService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+
+        <service
+            android:name=".watchdog.WatchdogService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Monitors the ADB-started Shizuku binder and restarts it when the binder dies." />
+        </service>
 
         <receiver
             android:name=".receiver.BootCompleteReceiver"
@@ -173,6 +204,63 @@
             tools:ignore="ExportedReceiver">
             <intent-filter>
                 <action android:name="rikka.shizuku.intent.action.REQUEST_BINDER" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receiver.BootStartActionReceiver"
+            android:directBootAware="true"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.NotifAttemptReceiver"
+            android:directBootAware="true"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.NotifCancelReceiver"
+            android:directBootAware="true"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.ManualStartReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.START" />
+                <action android:name="moe.shizuku.privileged.api.START" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receiver.ManualStopReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.STOP" />
+                <action android:name="moe.shizuku.privileged.api.STOP" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receiver.UserPresentRestartReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.USER_PRESENT" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receiver.WirelessAdbStateReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.wifi.STATE_CHANGE" />
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
             </intent-filter>
         </receiver>
 

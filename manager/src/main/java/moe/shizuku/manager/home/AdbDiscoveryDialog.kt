@@ -108,21 +108,6 @@ fun AdbDiscoveryDialog(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            if (currentPort != -1) {
-                GlassDialogButton(
-                    onClick = {
-                        start(context, EnvironmentUtils.getAdbTcpPort())
-                        onDismiss()
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    role = GlassDialogButtonRole.Primary,
-                ) {
-                    Text(
-                        text = currentPort.toString(),
-                        style = MiuixTheme.textStyles.button,
-                    )
-                }
-            }
             GlassDialogButton(
                 onClick = { openDeveloperSettings(context) },
                 modifier = Modifier.fillMaxWidth(),
